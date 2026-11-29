@@ -191,6 +191,14 @@
       .auto-row:hover td{background:var(--green-soft)}
       .auto-row .auto-label{font-weight:700}
       .auto-row .auto-note{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-top:2px}
+      /* Dòng sổ tự điền từ Phiếu chi / Giấy đề nghị chi (mục Chứng từ): nền ấm nhẹ để
+         phân biệt với dòng gõ tay (trắng), dòng số dư đầu kỳ (vàng) và dòng Thu đảng
+         phí tháng (xanh lá); kèm ghi chú nhỏ “Tự điền từ chứng từ”, không có nút
+         Sửa / Xóa — muốn sửa thì sửa ở chứng từ gốc, sổ tự cập nhật theo */
+      .ct-row td{background:#faf5e9}
+      .ct-row:hover td{background:#faf5e9}
+      .ct-auto-note{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-top:2px}
+      .ct-auto-hint{font-size:12.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
       tfoot td{padding:12px 14px;font-weight:700;background:#fbf7ec;border-top:1px solid var(--line)}
       .money{font-weight:700;white-space:nowrap}
 
@@ -1092,6 +1100,7 @@
               <li>Mỗi lần thu hoặc chi tiền mặt đều ghi ngay một dòng, kèm số Phiếu thu / Phiếu chi tương ứng.</li>
               <li>Cột Tồn là số tiền mặt Thủ quỹ đang giữ sau giao dịch đó; cuối tháng đối chiếu số tồn với tiền mặt thực tế.</li>
               <li>Chỉ ghi khoản chi đã có Giấy đề nghị chi được Bí thư duyệt và Phiếu chi kèm theo.</li>
+              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm; muốn sửa dòng đó thì sửa ở chứng từ gốc, sổ tự cập nhật theo.</li>
               <li>Cần sổ giấy để điền tay: bấm nút “Xuất Excel mẫu để điền tay (A4 ngang)” ở dưới để tải file Excel mẫu sổ quỹ (đã điền sẵn số dư đầu kỳ, 15 dòng trống có kẻ ô, dòng Tổng cộng có công thức), in trên khổ A4 nằm ngang rồi ghi tay.</li>
             </ul>
           </div>
@@ -1148,6 +1157,7 @@
               <li>Thu đảng phí ghi theo số đã đối chiếu trên Cổng, phần trích giữ lại tại Chi bộ ghi đúng tỉ lệ quy định.</li>
               <li>Mỗi khoản chi ghi kèm số Phiếu chi và khoản chi theo bảng Tra cứu khoản chi để cuối kỳ lập báo cáo.</li>
               <li>Khoản chi vượt định mức của Quy chế chỉ ghi khi đã có ý kiến đồng ý của Bí thư trên Giấy đề nghị chi.</li>
+              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm; muốn sửa dòng đó thì sửa ở chứng từ gốc, sổ tự cập nhật theo.</li>
               <li>Cần sổ giấy để điền tay: bấm nút “Xuất Excel mẫu để điền tay (A4 ngang)” ở dưới để tải file Excel mẫu sổ thu – chi (đã điền sẵn số dư đầu kỳ, 15 dòng trống có kẻ ô, dòng Tổng cộng có công thức), in trên khổ A4 nằm ngang rồi ghi tay.</li>
             </ul>
           </div>
@@ -2138,16 +2148,26 @@
             if (firstBad) { firstBad.focus(); firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); }
             return;
           }
-          var saved;
+          var saved, prevDoc = null;
           if (editingId) {
             for (var i = 0; i < docs.length; i++) {
-              if (docs[i].id === editingId) { docs[i].data = data; saved = docs[i]; break; }
+              if (docs[i].id === editingId) {
+                try { prevDoc = JSON.parse(JSON.stringify(docs[i])); } catch (e) { prevDoc = null; }
+                docs[i].data = data; saved = docs[i]; break;
+              }
             }
           } else {
             saved = { id: "ct" + Date.now().toString(36), type: type, data: data };
             docs.unshift(saved);
           }
           persist();
+          /* Phiếu chi / Giấy đề nghị chi vừa lưu: mục sổ sách tự điền (hoặc cập nhật)
+             dòng Chi tương ứng vào Sổ quỹ và Sổ thu – chi qua điểm móc do mục đó
+             đăng ký — một khoản chi chỉ có đúng một dòng ở mỗi sổ. Phiếu thu không
+             tự điền vào sổ. */
+          if ((type === "phieuchi" || type === "denghi") && saved && typeof window.__chiboLedgerDocSaved === "function") {
+            try { window.__chiboLedgerDocSaved(saved, prevDoc); } catch (e) {}
+          }
           formWrap.innerHTML = "";
           editingId = null;
           renderAll();
@@ -2253,6 +2273,12 @@
               docs = docs.filter(function (d) { return d.id !== id; });
               persist();
               renderAll();
+              /* Phiếu chi / Giấy đề nghị chi vừa xóa: dòng sổ tự điền của khoản chi
+                 đó cũng tự xóa (hoặc quay về số liệu của chứng từ còn lại trong
+                 cùng khoản chi) qua điểm móc của mục sổ sách. */
+              if ((doc.type === "phieuchi" || doc.type === "denghi") && typeof window.__chiboLedgerDocDeleted === "function") {
+                try { window.__chiboLedgerDocDeleted(doc); } catch (e) {}
+              }
             } else {
               btn.setAttribute("data-armed", "1");
               btn.textContent = "Bấm lại để xóa";
@@ -3412,6 +3438,185 @@
           });
           return true;
         }
+        /* ---------- Tự điền vào hai sổ từ Phiếu chi / Giấy đề nghị chi ----------
+           Khi cô lưu một Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ, khoản chi
+           đó tự hiện thành MỘT dòng Chi trong Sổ quỹ và MỘT dòng Chi trong Sổ
+           thu – chi — cô không phải vào hai thẻ sổ gõ lại. Sửa chứng từ thì hai
+           dòng sổ tự cập nhật theo; xóa chứng từ thì hai dòng sổ tự xóa theo
+           (nếu khoản chi còn Giấy đề nghị chi thì dòng quay về số liệu của giấy
+           đề nghị). Phiếu thu KHÔNG tự điền vào sổ.
+           Gộp nhóm một khoản chi: Giấy đề nghị chi và Phiếu chi ghi “Căn cứ” là số
+           của giấy đề nghị đó thuộc cùng một nhóm (khóa nhóm = số giấy đề nghị đã
+           chuẩn hóa). Nhóm có Phiếu chi thì dòng sổ lấy theo Phiếu chi (ngày chi,
+           số phiếu, nội dung, số tiền thực chi); nhóm mới có Giấy đề nghị chi thì
+           lấy theo giấy đề nghị (ngày lập, lý do chi, số tiền đề nghị, Số phiếu để
+           trống — hoặc lấy số Phiếu chi cô đã ghi ở phần Thủ quỹ của giấy đề nghị);
+           khi Phiếu chi đến sau, nó gắn vào đúng dòng đã có và điền thêm số phiếu
+           chi, không tạo dòng thứ hai.
+           Dòng tự điền là dòng thật trong DB của hai sổ (gắn thêm _ctGroup để biết
+           thuộc khoản chi nào, _ctAuto = true nếu do trang tự tạo) nên được tính
+           vào cột Tồn, dòng Tổng cộng, thẻ tồn ở Tổng quan, nút “Lấy dữ liệu hệ
+           thống” của Báo cáo và các file Excel xuất ra như dòng thường. Trên bảng,
+           dòng này có ghi chú “Tự điền từ chứng từ” và KHÔNG có nút Sửa / Xóa.
+           Chống nhân đôi số liệu đã có: việc tự điền CHỈ chạy khi cô lưu / xóa một
+           chứng từ (qua hai điểm móc __chiboLedgerDocSaved /
+           __chiboLedgerDocDeleted do mục Chứng từ gọi), KHÔNG chạy khi mở trang —
+           nên các chứng từ đã lưu từ trước không tự sinh dòng mới. Khi tự điền mà
+           trong sổ đã có sẵn một dòng gõ tay của đúng khoản chi đó (khớp theo số
+           phiếu chi ở Sổ quỹ; khớp theo ngày + số tiền + nội dung ở Sổ thu – chi)
+           thì trang GẮN dòng đã có vào khoản chi (đánh dấu _ctAttached) thay vì
+           thêm dòng mới — ví dụ dòng chi 220.000 đ nước uống họp Chi bộ ngày
+           03/11/2026 (PC-01/2026, ĐN-01/2026) vẫn chỉ có đúng một dòng ở mỗi sổ.
+           Dòng vốn là gõ tay được gắn vào: nếu sau này chứng từ của khoản chi bị
+           xóa hết, trang chỉ gỡ dấu gắn, dòng gõ tay vẫn ở lại sổ như cũ; chỉ dòng
+           do trang tự tạo (_ctAuto) mới bị xóa theo chứng từ. */
+        var CT_LEDGER_KEY = "chibo_tanbinh2_chungtu_v1";
+        function ctReadDocs() {
+          try {
+            var r = window.localStorage.getItem(CT_LEDGER_KEY);
+            var p = r ? JSON.parse(r) : [];
+            return Object.prototype.toString.call(p) === "[object Array]" ? p : [];
+          } catch (e) { return []; }
+        }
+        function ctNormSo(s) {
+          return String(s == null ? "" : s).trim().toLowerCase().replace(/đ/g, "d").replace(/\s+/g, "");
+        }
+        function ctGroupKey(doc) {
+          if (!doc || !doc.data) return "";
+          if (doc.type === "denghi") return "g:" + ctNormSo(doc.data.so);
+          if (doc.type === "phieuchi") {
+            var cc = ctNormSo(doc.data.cancu);
+            if (cc) return "g:" + cc;
+            return "g:pc:" + ctNormSo(doc.data.so);
+          }
+          return "";
+        }
+        function ctKhoanName(v) {
+          if (v === "khac" || v === "" || v == null) return "Khoản khác";
+          return KHOAN_NAMES[Number(v)] || "Khoản khác";
+        }
+        function ctNormText(s) {
+          return stripDiac(String(s == null ? "" : s).toLowerCase()).replace(/\s+/g, " ").trim();
+        }
+        function ctCanonical(members) {
+          var pc = null, dn = null;
+          members.forEach(function (d) {
+            if (d.type === "phieuchi" && !pc) pc = d;
+            if (d.type === "denghi" && !dn) dn = d;
+          });
+          var src = pc || dn;
+          if (!src) return null;
+          var dt = src.data;
+          var content = pc
+            ? (String(dt.noidung || "").trim() || ctKhoanName(dt.khoan))
+            : (String(dt.lydo || "").trim() || ctKhoanName(dt.khoan));
+          return {
+            ngay: String(dt.ngay || ""),
+            sophieu: pc ? String(dt.so || "") : String((dn && dn.data.tqSoPhieu) || ""),
+            content: content,
+            khoan: ctKhoanName(dt.khoan),
+            amount: parseMoney(dt.sotien),
+            ids: members.map(function (d) { return d.id; })
+          };
+        }
+        function ctFindLinked(key, gkey) {
+          for (var i = 0; i < DB[key].length; i++) {
+            if (DB[key][i]._ctGroup === gkey) return DB[key][i];
+          }
+          return null;
+        }
+        function ctFindManualMatch(key, canon) {
+          var cands = [];
+          DB[key].forEach(function (r) { if (!r._ctGroup) cands.push(r); });
+          var i, r;
+          /* Sổ quỹ: trùng theo số phiếu chi (số phiếu là mã riêng của khoản chi) */
+          if (key === "soquy" && canon.sophieu) {
+            for (i = 0; i < cands.length; i++) {
+              r = cands[i];
+              if (parseMoney(r.chi) > 0 && ctNormSo(r.sophieu) === ctNormSo(canon.sophieu)) return r;
+            }
+          }
+          /* Cả hai sổ: trùng theo ngày + số tiền chi + nội dung */
+          for (i = 0; i < cands.length; i++) {
+            r = cands[i];
+            var rc = key === "soquy" ? r.diengiai : r.noidung;
+            if (r.ngay === canon.ngay && parseMoney(r.chi) === canon.amount && canon.amount > 0 &&
+              ctNormText(rc) === ctNormText(canon.content)) return r;
+          }
+          /* Dự phòng: đúng một dòng gõ tay cùng ngày + cùng số tiền chi thì đó là
+             khoản chi này (nội dung gõ ở sổ và ở chứng từ có thể khác chữ đôi chút) */
+          var same = cands.filter(function (x) {
+            return x.ngay === canon.ngay && parseMoney(x.chi) === canon.amount && canon.amount > 0;
+          });
+          if (same.length === 1) return same[0];
+          return null;
+        }
+        function ctApplyCanon(key, row, canon) {
+          row.ngay = canon.ngay;
+          row.thu = "0";
+          row.chi = String(canon.amount);
+          if (key === "soquy") { row.sophieu = canon.sophieu; row.diengiai = canon.content; }
+          else { row.noidung = canon.content; row.khoan = canon.khoan; }
+        }
+        function ctSyncGroup(gkey) {
+          if (!gkey) return false;
+          var all = ctReadDocs();
+          var members = all.filter(function (d) {
+            return (d.type === "denghi" || d.type === "phieuchi") && ctGroupKey(d) === gkey;
+          });
+          var changed = false;
+          ["soquy", "sothuchi"].forEach(function (key) {
+            var linked = ctFindLinked(key, gkey);
+            if (!members.length) {
+              if (linked) {
+                if (linked._ctAuto) {
+                  DB[key] = DB[key].filter(function (r) { return r !== linked; });
+                } else {
+                  delete linked._ctGroup;
+                  delete linked._ctAttached;
+                  delete linked._ctDocs;
+                }
+                changed = true;
+              }
+              return;
+            }
+            var canon = ctCanonical(members);
+            if (!canon) return;
+            if (linked) {
+              ctApplyCanon(key, linked, canon);
+              linked._ctDocs = canon.ids;
+              changed = true;
+            } else {
+              var m = ctFindManualMatch(key, canon);
+              if (m) {
+                ctApplyCanon(key, m, canon);
+                m._ctGroup = gkey;
+                m._ctAttached = true;
+                m._ctDocs = canon.ids;
+                changed = true;
+              } else {
+                var row = { id: newId(), _ctGroup: gkey, _ctAuto: true, _ctDocs: canon.ids };
+                row._seq = seq;
+                ctApplyCanon(key, row, canon);
+                DB[key].push(row);
+                changed = true;
+              }
+            }
+          });
+          if (changed) { persist(); renderAll2(); }
+          return changed;
+        }
+        window.__chiboLedgerDocSaved = function (newDoc, oldDoc) {
+          var keys = {};
+          if (oldDoc) { var k1 = ctGroupKey(oldDoc); if (k1) keys[k1] = true; }
+          if (newDoc) { var k2 = ctGroupKey(newDoc); if (k2) keys[k2] = true; }
+          Object.keys(keys).forEach(function (k) { ctSyncGroup(k); });
+        };
+        window.__chiboLedgerDocDeleted = function (oldDoc) {
+          var k = ctGroupKey(oldDoc);
+          if (k) ctSyncGroup(k);
+        };
+
         function renderLedger(key, ids, emptyText, midCells, openMidCells, autoMidCells) {
           var rows = sortedLedger(DB[key]);
           var body = document.getElementById(ids.body);
@@ -3453,13 +3658,15 @@
             html += rows.map(function (r) {
               var thu = parseMoney(r.thu), chi = parseMoney(r.chi);
               totThu += thu; totChi += chi; run += thu - chi;
-              return "<tr>" +
+              return '<tr' + (r._ctGroup ? ' class="ct-row"' : "") + ">" +
                 '<td data-label="Ngày">' + fmtDate(r.ngay) + "</td>" +
                 midCells(r) +
                 '<td class="num" data-label="Thu (đ)">' + (thu ? fmt(thu) : "–") + "</td>" +
                 '<td class="num" data-label="Chi (đ)">' + (chi ? fmt(chi) : "–") + "</td>" +
                 '<td class="num money" data-label="Tồn (đ)">' + fmt(run) + "</td>" +
-                '<td class="actions-cell" data-label="">' + rowActions(key, r.id) + "</td>" +
+                '<td class="actions-cell" data-label="">' + (r._ctGroup
+                  ? '<span class="ct-auto-hint">Sửa tại mục Chứng từ</span>'
+                  : rowActions(key, r.id)) + "</td>" +
                 "</tr>";
             }).join("");
           }
@@ -3484,7 +3691,7 @@
             "Chưa có giao dịch tiền mặt nào được ghi vào sổ quỹ.",
             function (r) {
               return '<td data-label="Số phiếu">' + esc(r.sophieu) + "</td>" +
-                '<td data-label="Diễn giải">' + esc(r.diengiai) + "</td>";
+                '<td data-label="Diễn giải">' + esc(r.diengiai) + (r._ctGroup ? '<span class="ct-auto-note">Tự điền từ chứng từ</span>' : "") + "</td>";
             },
             function () {
               return '<td data-label="Số phiếu"></td>' +
@@ -3500,7 +3707,7 @@
             { body: "stc-body", thu: "stc-tot-thu", chi: "stc-tot-chi", ton: "stc-tot-ton", bal: "bal-sothuchi", note: "stc-tondau-note" },
             "Chưa có nghiệp vụ thu – chi nào được ghi vào sổ.",
             function (r) {
-              return '<td data-label="Nội dung thu – chi">' + esc(r.noidung) + "</td>" +
+              return '<td data-label="Nội dung thu – chi">' + esc(r.noidung) + (r._ctGroup ? '<span class="ct-auto-note">Tự điền từ chứng từ</span>' : "") + "</td>" +
                 '<td data-label="Khoản chi">' + esc(r.khoan || "") + "</td>";
             },
             function () {
@@ -4981,6 +5188,8 @@
           var rec = null;
           DB[key].forEach(function (r) { if (r.id === id) rec = r; });
           if (!rec) return;
+          /* Dòng tự điền từ chứng từ không sửa / xóa ngay ở sổ — sửa ở chứng từ gốc */
+          if (rec._ctGroup) return;
           if (btn.getAttribute("data-rowact") === "edit") {
             openForm(key, rec);
           } else if (btn.getAttribute("data-rowact") === "del") {
