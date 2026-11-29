@@ -184,6 +184,13 @@
       .open-row td{background:var(--gold-soft);font-weight:600}
       .open-row:hover td{background:var(--gold-soft)}
       .open-row .open-label{font-weight:700}
+      /* Dòng tự động “Thu đảng phí tháng …” trong hai sổ: tô xanh lá nhạt để phân biệt
+         với dòng số dư đầu kỳ (vàng) và các dòng gõ tay (trắng); dòng này chỉ hiển thị,
+         số tiền lấy từ mục Đối chiếu Cổng, không có nút Sửa / Xóa */
+      .auto-row td{background:var(--green-soft)}
+      .auto-row:hover td{background:var(--green-soft)}
+      .auto-row .auto-label{font-weight:700}
+      .auto-row .auto-note{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-top:2px}
       tfoot td{padding:12px 14px;font-weight:700;background:#fbf7ec;border-top:1px solid var(--line)}
       .money{font-weight:700;white-space:nowrap}
 
@@ -1030,7 +1037,7 @@
           </div>
           <div class="card" style="margin-top:22px">
             <h3>Tiền đảng phí tháng tự cộng vào tồn</h3>
-            <p>Tổng tiền tháng nhập ở trên là phần Chi bộ giữ lại (Cổng đã trừ phần trích nộp cấp trên) nên trang tự cộng số tiền đó vào cả hai sổ theo công thức: <strong>Tồn = Số dư đầu kỳ + Tổng tiền đảng phí tháng + Thu khác − Chi</strong>. Cô chỉ cần nhập Tổng tiền tháng ở mục này và nhập Số dư đầu kỳ ở mỗi sổ — hai thẻ Tồn quỹ tiền mặt và Tồn sổ thu – chi ở mục Tổng quan cùng cột Tồn trong hai sổ tự lên đúng số, không cần bấm thêm nút nào và trang không ghi thêm dòng Thu nào vào sổ. Ba thẻ ngay dưới ô Tổng tiền tháng ở trên hiện theo tỉ lệ 50%: tổng số tiền đảng viên đã nộp trong tháng (suy ra từ tỉ lệ 50%), Chi bộ giữ lại (50%) — chính là Tổng tiền tháng đã nhập — và Trích nộp cấp trên (50%) — bằng số giữ lại, do Cổng trừ trước khi phân bổ về.</p>
+            <p>Tổng tiền tháng nhập ở trên là phần Chi bộ giữ lại (Cổng đã trừ phần trích nộp cấp trên) nên trang tự cộng số tiền đó vào cả hai sổ theo công thức: <strong>Tồn = Số dư đầu kỳ + Tổng tiền đảng phí tháng + Thu khác − Chi</strong>. Cô chỉ cần nhập Tổng tiền tháng ở mục này và nhập Số dư đầu kỳ ở mỗi sổ — hai thẻ Tồn quỹ tiền mặt và Tồn sổ thu – chi ở mục Tổng quan cùng cột Tồn trong hai sổ tự lên đúng số, không cần bấm thêm nút nào — số tiền đó hiện thành dòng “Thu đảng phí tháng …” ngay dưới dòng số dư đầu kỳ trong cả hai sổ để cô nhìn thấy khoản thu này ngay trong sổ. Ba thẻ ngay dưới ô Tổng tiền tháng ở trên hiện theo tỉ lệ 50%: tổng số tiền đảng viên đã nộp trong tháng (suy ra từ tỉ lệ 50%), Chi bộ giữ lại (50%) — chính là Tổng tiền tháng đã nhập — và Trích nộp cấp trên (50%) — bằng số giữ lại, do Cổng trừ trước khi phân bổ về.</p>
           </div>
         </section>
 
@@ -3310,7 +3317,9 @@
         /* Tiền đảng phí tháng trên Cổng: Tổng tiền tháng cô nhập ở mục Đối chiếu
            (dcTong.money) CHÍNH LÀ phần Chi bộ giữ lại (50%) — số tiền giao dịch
            “Phân bổ đảng phí” trên Cổng chuyển về cho Chi bộ sau khi đã trừ phần trích
-           nộp. Số này cộng NGUYÊN vào tồn của hai sổ, không ghi dòng Thu nào vào sổ:
+           nộp. Số này cộng NGUYÊN vào tồn của hai sổ và hiện thành một dòng tự động
+           “Thu đảng phí tháng …” ngay dưới dòng số dư đầu kỳ trong bảng của hai sổ —
+           dòng chỉ để hiển thị, không lưu thành dòng gõ tay, và chỉ tính một lần:
            Tồn = Số dư đầu kỳ + Tổng tiền tháng + Thu khác − Chi.
            TUYỆT ĐỐI không chia đôi số này: portalKeep = portalRemit = chính số đã nhập;
            tổng số tiền đảng viên đã nộp trong tháng (portalTotal) = số đã nhập × 2,
@@ -3364,13 +3373,19 @@
           });
           return true;
         }
-        function renderLedger(key, ids, emptyText, midCells, openMidCells) {
+        function renderLedger(key, ids, emptyText, midCells, openMidCells, autoMidCells) {
           var rows = sortedLedger(DB[key]);
           var body = document.getElementById(ids.body);
           var td = (DB.tonDau && DB.tonDau[key]) ? DB.tonDau[key] : null;
           var openAmt = td ? (Number(td.amount) || 0) : 0;
           var portalAmt = portalMoney();
-          var run = openAmt + portalAmt, totThu = 0, totChi = 0;
+          var hasPortal = !!(DB.dcTong && DB.dcTong.month) && portalAmt > 0;
+          /* Cột Tồn và dòng Tổng cộng cộng dồn theo đúng các dòng hiện trong bảng:
+             dòng số dư đầu kỳ, rồi dòng tự động “Thu đảng phí tháng …” ngay dưới nó
+             (chỉ hiển thị, số tiền và tháng lấy từ mục Đối chiếu Cổng, không lưu
+             thành dòng gõ tay), rồi các dòng gõ tay. Tiền đảng phí tháng chỉ tính
+             MỘT lần qua dòng tự động đó — không cộng thêm ở ngoài bảng nữa. */
+          var run = openAmt, totThu = 0, totChi = 0;
           var html = "";
           if (td) {
             html += '<tr class="open-row">' +
@@ -3382,7 +3397,18 @@
               '<td class="actions-cell" data-label=""></td>' +
               "</tr>";
           }
-          if (!rows.length && !td) {
+          if (hasPortal) {
+            run += portalAmt; totThu += portalAmt;
+            html += '<tr class="auto-row">' +
+              '<td data-label="Ngày">Tháng ' + dcMonthLabel(DB.dcTong.month) + "</td>" +
+              autoMidCells(dcMonthLabel(DB.dcTong.month)) +
+              '<td class="num" data-label="Thu (đ)">' + fmt(portalAmt) + "</td>" +
+              '<td class="num" data-label="Chi (đ)">—</td>' +
+              '<td class="num money" data-label="Tồn (đ)">' + fmt(run) + "</td>" +
+              '<td class="actions-cell" data-label=""></td>' +
+              "</tr>";
+          }
+          if (!rows.length && !td && !hasPortal) {
             html = '<tr class="empty-row"><td colspan="7">' + emptyText + "</td></tr>";
           } else {
             html += rows.map(function (r) {
@@ -3399,7 +3425,7 @@
             }).join("");
           }
           body.innerHTML = html;
-          document.getElementById(ids.thu).textContent = fmt(totThu + portalAmt);
+          document.getElementById(ids.thu).textContent = fmt(totThu);
           document.getElementById(ids.chi).textContent = fmt(totChi);
           document.getElementById(ids.ton).textContent = fmt(run);
           var bal = document.getElementById(ids.bal);
@@ -3408,7 +3434,7 @@
           if (note) {
             var parts = [];
             if (td) parts.push("Số dư đầu kỳ đang áp dụng: " + fmt(openAmt) + " đ — tiền tồn các tháng trước chuyển sang, áp dụng từ tháng " + dcMonthLabel(td.month) + ". Số này hiện ở dòng đầu tiên của sổ và đã cộng vào cột Tồn, dòng Tổng cộng" + (ids.bal ? " và thẻ tồn ở mục Tổng quan" : "") + ". Muốn đổi số, bấm nút “Nhập / Sửa số dư đầu kỳ” — số mới thay số cũ, không cộng dồn.");
-            if (portalAmt > 0) parts.push("Đảng phí tháng " + dcMonthLabel(DB.dcTong.month) + " trên Cổng: " + fmt(portalAmt) + " đ (phần Chi bộ giữ lại) đã tự cộng vào cột Tồn, dòng Tổng cộng" + (ids.bal ? " và thẻ tồn ở mục Tổng quan" : "") + " theo công thức: Tồn = Số dư đầu kỳ + Đảng phí tháng trên Cổng + Thu khác − Chi. Sửa Tổng tiền tháng ở mục Đối chiếu Cổng thì số tồn tự đổi theo, không cần bấm thêm nút nào.");
+            if (portalAmt > 0) parts.push("Đảng phí tháng " + dcMonthLabel(DB.dcTong.month) + " trên Cổng: " + fmt(portalAmt) + " đ (phần Chi bộ giữ lại) hiện thành dòng “Thu đảng phí tháng " + dcMonthLabel(DB.dcTong.month) + "” ngay dưới dòng số dư đầu kỳ trong sổ — dòng này tự cộng theo công thức từ Đối chiếu Cổng, cô không cần gõ tay — và đã tính vào cột Tồn, dòng Tổng cộng" + (ids.bal ? " và thẻ tồn ở mục Tổng quan" : "") + " theo công thức: Tồn = Số dư đầu kỳ + Đảng phí tháng trên Cổng + Thu khác − Chi. Đổi tháng hoặc sửa Tổng tiền tháng ở mục Đối chiếu Cổng thì dòng này và số tồn tự đổi theo, không cần bấm thêm nút nào.");
             note.style.display = parts.length ? "block" : "none";
             if (parts.length) note.textContent = parts.join(" ");
           }
@@ -3424,6 +3450,10 @@
             function () {
               return '<td data-label="Số phiếu"></td>' +
                 '<td data-label="Diễn giải"><span class="open-label">Tồn tháng trước chuyển sang</span></td>';
+            },
+            function (label) {
+              return '<td data-label="Số phiếu"></td>' +
+                '<td data-label="Diễn giải"><span class="auto-label">Thu đảng phí tháng ' + label + ' (Chi bộ giữ lại 50%)</span><span class="auto-note">Tự cộng theo công thức từ Đối chiếu Cổng</span></td>';
             });
         }
         function renderSothuchi() {
@@ -3437,6 +3467,10 @@
             function () {
               return '<td data-label="Nội dung thu – chi"><span class="open-label">Tồn tháng trước chuyển sang</span></td>' +
                 '<td data-label="Khoản chi"></td>';
+            },
+            function (label) {
+              return '<td data-label="Nội dung thu – chi"><span class="auto-label">Thu đảng phí tháng ' + label + ' (Chi bộ giữ lại 50%)</span><span class="auto-note">Tự cộng theo công thức từ Đối chiếu Cổng</span></td>' +
+                '<td data-label="Khoản chi">—</td>';
             });
         }
 
