@@ -269,6 +269,39 @@
       .baocao-note.ok{background:var(--green-soft);border-color:#bcdcc6}
       .baocao-note.warn{background:var(--red-soft);border-color:#e3b8b8}
       .baocao-note.warn strong{color:var(--red-dark)}
+      /* Dòng chọn kỳ báo cáo (hai ô chọn ngày) ngay trên mẫu Báo cáo thu – chi:
+         ngày chọn xong hiện vào dòng “Kỳ báo cáo: từ ngày … đến ngày …” trong mẫu,
+         trong bản in A4 và trong sheet Báo cáo của file Excel xuất ra. */
+      .baocao-period{
+        display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;
+        box-shadow:var(--shadow-sm);padding:13px 18px;margin-top:14px;
+      }
+      .baocao-period .bp-label{font-weight:700;font-size:14.5px}
+      .baocao-period label{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600}
+      /* Khung chọn ngày đúng dạng cô gửi: khung bo tròn rộng, nền sáng, ngày hiện
+         dạng ngày/tháng/năm ở bên trái, biểu tượng lịch ở bên phải trong khung;
+         bấm vào bất cứ chỗ nào trong khung (hoặc vào biểu tượng lịch) là mở bảng
+         chọn ngày/tháng/năm — phần mở bảng do JS gọi showPicker khi trình duyệt có. */
+      .baocao-period input[type="date"]{
+        font-family:inherit;font-size:16px;color:var(--ink);cursor:pointer;
+        border:1px solid var(--line);border-radius:14px;background:#fffdf6;
+        padding:11px 16px;min-height:3rem;min-width:196px;
+        box-shadow:var(--shadow-sm);
+        transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+      }
+      .baocao-period input[type="date"]:hover{border-color:#d9c48d;background:#fff}
+      .baocao-period input[type="date"]:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(168,132,47,.22)}
+      .baocao-period input[type="date"]::-webkit-date-and-time-value{text-align:left}
+      .baocao-period input[type="date"]::-webkit-calendar-picker-indicator{
+        width:20px;height:20px;margin-left:10px;padding:2px;
+        cursor:pointer;opacity:.85;
+      }
+      .baocao-period input[type="date"]::-webkit-calendar-picker-indicator:hover{opacity:1}
+      @media (max-width:720px){
+        .baocao-period input[type="date"]{min-width:168px;flex:1}
+        .baocao-period label{flex:1;min-width:230px}
+      }
 
       /* Export cards */
       .export-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
@@ -1451,6 +1484,11 @@
               <button class="btn solid" data-print="doc-baocao">In Báo cáo (A4)</button>
             </div>
           </div>
+          <div class="baocao-period" role="group" aria-label="Chọn kỳ báo cáo">
+            <span class="bp-label">Kỳ báo cáo:</span>
+            <label for="baocao-from">Từ ngày <input type="date" id="baocao-from" aria-label="Kỳ báo cáo từ ngày" /></label>
+            <label for="baocao-to">đến ngày <input type="date" id="baocao-to" aria-label="Kỳ báo cáo đến ngày" /></label>
+          </div>
           <div class="hint baocao-note" id="baocao-note" style="display:none" role="status"></div>
           <div class="doc doc-baocao" id="doc-baocao">
             <div class="doc-org">
@@ -1458,7 +1496,7 @@
               <span class="org-line2">Chi bộ Tiểu học Tân Bình 2</span>
             </div>
             <h4 class="doc-title">Báo cáo thu – chi quỹ Chi bộ</h4>
-            <p class="doc-sub">Kỳ báo cáo: từ ngày <span class="dots w60"></span> đến ngày <span class="dots w60"></span></p>
+            <p class="doc-sub">Kỳ báo cáo: từ ngày <span id="baocao-from-text">....................</span> đến ngày <span id="baocao-to-text">....................</span></p>
             <table class="report-table" style="width:100%;border-collapse:collapse;font-size:15px">
               <thead>
                 <tr>
@@ -2701,7 +2739,7 @@
         /* ---------- Lưu trữ trong trình duyệt (4 mục sổ sách) ---------- */
         var KEY = "chibo_tanbinh2_sosach_v1";
         var storeOK = true;
-        var DB = { doichieu: [], soquy: [], sothuchi: [], dangvien: [], dcTong: null, tonDau: { soquy: null, sothuchi: null }, duaVaoSo: {}, phiThang: {}, roleFixPhucDong: false };
+        var DB = { doichieu: [], soquy: [], sothuchi: [], dangvien: [], dcTong: null, tonDau: { soquy: null, sothuchi: null }, duaVaoSo: {}, phiThang: {}, roleFixPhucDong: false, baocaoKy: null };
         try {
           var raw = window.localStorage.getItem(KEY);
           if (raw) {
@@ -2711,6 +2749,7 @@
                 if (Object.prototype.toString.call(parsed[k]) === "[object Array]") DB[k] = parsed[k];
               });
               if (parsed.roleFixPhucDong === true) DB.roleFixPhucDong = true;
+              if (parsed.baocaoKy && typeof parsed.baocaoKy === "object" && /^\d{4}-\d{2}-\d{2}$/.test(String(parsed.baocaoKy.from || "")) && /^\d{4}-\d{2}-\d{2}$/.test(String(parsed.baocaoKy.to || ""))) DB.baocaoKy = { from: String(parsed.baocaoKy.from), to: String(parsed.baocaoKy.to) };
               if (parsed.dcTong && typeof parsed.dcTong === "object" && parsed.dcTong.month) DB.dcTong = parsed.dcTong;
               if (parsed.tonDau && typeof parsed.tonDau === "object") {
                 ["soquy", "sothuchi"].forEach(function (k) {
@@ -4137,6 +4176,7 @@
           renderDangvien();
           renderPhiThang();
           fillDoiChieu();
+          renderBaocaoPeriod();
         }
 
         /* ---------- Sự kiện: nút Thêm, Sửa, Xóa ---------- */
@@ -4757,7 +4797,8 @@
         }
         function packBaoCaoSheet(name, title, orgFull) {
           var sh = newSheet(name, [76, 24], false);
-          sHead(sh, title, DB.dcTong ? "Tháng " + dcMonthLabel(DB.dcTong.month) : "", orgFull);
+          var bpk = getBaocaoPeriod();
+          sHead(sh, title, "Kỳ báo cáo: từ ngày " + fmtDate(bpk.from) + " đến ngày " + fmtDate(bpk.to), orgFull);
           packBaoCaoRows(sh);
           sSign(sh, [{ label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 1, to: 1 }, { label: "KẾ TOÁN", name: "Lê Thị Cẩm Vân", from: 2, to: 2 }]);
           return sh;
@@ -5083,6 +5124,73 @@
             note.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
         }
+        /* ---------- Kỳ báo cáo: hai ô chọn ngày trên mẫu Báo cáo thu – chi ----------
+           Ngày cô chọn ở hai ô date picker (baocao-from / baocao-to) lưu vào DB.baocaoKy
+           trong cùng khóa sổ sách nên đi theo mọi đường lưu của trang: lưu trình duyệt,
+           sao lưu / khôi phục và đồng bộ Drive file chung. Chưa chọn lần nào thì gợi ý
+           sẵn ngày đầu và ngày cuối của tháng đang chọn ở mục Đối chiếu Cổng (chưa nhập
+           tháng đối chiếu thì lấy tháng hiện tại). Ngày đang dùng hiện vào dòng “Kỳ báo
+           cáo: từ ngày … đến ngày …” trong mẫu trên trang — bản in A4 sao y mẫu đó nên
+           có đủ ngày — và vào dòng phụ đề của sheet Báo cáo trong file Excel xuất ra.
+           Nút “Lấy dữ liệu hệ thống” (fillBaocao) chỉ ghi các ô data-sys, không đụng
+           tới hai ngày này. */
+        function baocaoPad2(n) { return (n < 10 ? "0" : "") + n; }
+        function baocaoDefaultPeriod() {
+          var ym = (DB.dcTong && DB.dcTong.month) ? String(DB.dcTong.month) : currentMonthValue();
+          var p = ym.split("-");
+          var y = parseInt(p[0], 10), m = parseInt(p[1], 10);
+          if (!y || !m) { var d0 = new Date(); y = d0.getFullYear(); m = d0.getMonth() + 1; }
+          var dim = new Date(y, m, 0).getDate();
+          var pre = y + "-" + baocaoPad2(m) + "-";
+          return { from: pre + "01", to: pre + baocaoPad2(dim) };
+        }
+        function getBaocaoPeriod() {
+          if (DB.baocaoKy && /^\d{4}-\d{2}-\d{2}$/.test(String(DB.baocaoKy.from || "")) && /^\d{4}-\d{2}-\d{2}$/.test(String(DB.baocaoKy.to || ""))) {
+            return { from: String(DB.baocaoKy.from), to: String(DB.baocaoKy.to) };
+          }
+          return baocaoDefaultPeriod();
+        }
+        function baocaoPeriodText(fromISO, toISO) {
+          var ft = document.getElementById("baocao-from-text");
+          var tt = document.getElementById("baocao-to-text");
+          if (ft) ft.textContent = fromISO ? fmtDate(fromISO) : "....................";
+          if (tt) tt.textContent = toISO ? fmtDate(toISO) : "....................";
+        }
+        function renderBaocaoPeriod() {
+          var per = getBaocaoPeriod();
+          var fi = document.getElementById("baocao-from");
+          var ti = document.getElementById("baocao-to");
+          if (fi && document.activeElement !== fi && fi.value !== per.from) fi.value = per.from;
+          if (ti && document.activeElement !== ti && ti.value !== per.to) ti.value = per.to;
+          baocaoPeriodText(per.from, per.to);
+        }
+        function onBaocaoPeriodChange() {
+          var fi = document.getElementById("baocao-from");
+          var ti = document.getElementById("baocao-to");
+          if (!fi || !ti) return;
+          if (fi.value && ti.value) {
+            DB.baocaoKy = { from: fi.value, to: ti.value };
+            persist();
+            baocaoPeriodText(fi.value, ti.value);
+          } else {
+            baocaoPeriodText(fi.value || "", ti.value || "");
+          }
+        }
+        var baocaoFromInp = document.getElementById("baocao-from");
+        var baocaoToInp = document.getElementById("baocao-to");
+        if (baocaoFromInp) { baocaoFromInp.addEventListener("change", onBaocaoPeriodChange); baocaoFromInp.addEventListener("input", onBaocaoPeriodChange); }
+        if (baocaoToInp) { baocaoToInp.addEventListener("change", onBaocaoPeriodChange); baocaoToInp.addEventListener("input", onBaocaoPeriodChange); }
+        /* Bấm vào bất cứ chỗ nào trong khung ngày (không chỉ biểu tượng lịch) cũng mở
+           bảng chọn ngày/tháng/năm; trình duyệt không có showPicker thì bấm biểu
+           tượng lịch vẫn mở như mặc định. Lỗi do bấm trùng biểu tượng lịch (bảng
+           chọn đã mở sẵn) được bỏ qua lặng lẽ. */
+        [baocaoFromInp, baocaoToInp].forEach(function (inp) {
+          if (!inp) return;
+          inp.addEventListener("click", function () {
+            try { if (typeof inp.showPicker === "function") inp.showPicker(); } catch (e) {}
+          });
+        });
+
         var baocaoFillBtn = document.getElementById("baocao-fill-btn");
         if (baocaoFillBtn) baocaoFillBtn.addEventListener("click", fillBaocao);
 
@@ -5095,7 +5203,7 @@
            trang ghi ra (hoặc bản trên Drive của chính trang) nên đã đúng cấu
            trúc; chỉ kiểm tra kiểu cơ bản như lúc mở trang. */
         window.__chiboReloadSosach = function () {
-          var fresh = { doichieu: [], soquy: [], sothuchi: [], dangvien: [], dcTong: null, tonDau: { soquy: null, sothuchi: null }, duaVaoSo: {}, phiThang: {}, roleFixPhucDong: false };
+          var fresh = { doichieu: [], soquy: [], sothuchi: [], dangvien: [], dcTong: null, tonDau: { soquy: null, sothuchi: null }, duaVaoSo: {}, phiThang: {}, roleFixPhucDong: false, baocaoKy: null };
           try {
             var r = window.localStorage.getItem(KEY);
             var p = r ? JSON.parse(r) : null;
@@ -5110,6 +5218,7 @@
               if (p.duaVaoSo && typeof p.duaVaoSo === "object") fresh.duaVaoSo = p.duaVaoSo;
               if (p.phiThang && typeof p.phiThang === "object") fresh.phiThang = p.phiThang;
               if (p.roleFixPhucDong === true) fresh.roleFixPhucDong = true;
+              if (p.baocaoKy && typeof p.baocaoKy === "object" && /^\d{4}-\d{2}-\d{2}$/.test(String(p.baocaoKy.from || "")) && /^\d{4}-\d{2}-\d{2}$/.test(String(p.baocaoKy.to || ""))) fresh.baocaoKy = { from: String(p.baocaoKy.from), to: String(p.baocaoKy.to) };
             }
           } catch (e) {}
           DB.doichieu = fresh.doichieu;
@@ -5121,6 +5230,7 @@
           DB.duaVaoSo = fresh.duaVaoSo;
           DB.phiThang = fresh.phiThang;
           DB.roleFixPhucDong = fresh.roleFixPhucDong;
+          DB.baocaoKy = fresh.baocaoKy;
           renderAll2();
         };
 
@@ -5487,6 +5597,9 @@
           var hd = document.getElementById("hop-date");
           var hm = document.getElementById("hop-month");
           if (hd || hm) extra.hop = { date: hd ? hd.value : "", month: hm ? hm.value : "" };
+          var bf = document.getElementById("baocao-from");
+          var bt = document.getElementById("baocao-to");
+          if (bf && bt && bf.value && bt.value) extra.baocaoKy = { from: bf.value, to: bt.value };
           var bc = {};
           document.querySelectorAll("#doc-baocao [data-sys]").forEach(function (el) {
             bc[el.getAttribute("data-sys")] = el.textContent;
@@ -5672,6 +5785,12 @@
                 var hd = document.getElementById("hop-date");
                 if (hm && ex.hop.month) { hm.value = ex.hop.month; hm.dispatchEvent(new Event("change")); }
                 if (hd && ex.hop.date) { hd.value = ex.hop.date; hd.dispatchEvent(new Event("change")); }
+              }
+              if (ex.baocaoKy && ex.baocaoKy.from && ex.baocaoKy.to) {
+                var bf2 = document.getElementById("baocao-from");
+                var bt2 = document.getElementById("baocao-to");
+                if (bf2) { bf2.value = ex.baocaoKy.from; bf2.dispatchEvent(new Event("change")); }
+                if (bt2) { bt2.value = ex.baocaoKy.to; bt2.dispatchEvent(new Event("change")); }
               }
               if (ex.baocao) {
                 document.querySelectorAll("#doc-baocao [data-sys]").forEach(function (el) {
