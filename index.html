@@ -1515,7 +1515,7 @@
               </tbody>
             </table>
             <p style="margin-top:10px">Ghi chú: Trích nộp cấp trên trong kỳ (50% tổng đảng phí trên Cổng): <strong data-sys="chinop" contenteditable="true"></strong> — phần này Cổng đã trừ trước khi phân bổ tiền về cho Chi bộ, không đi qua quỹ Chi bộ nên không tính vào Tổng chi ở trên.</p>
-            <p class="date-line">Tân Long, ngày <span class="dots w60"></span> tháng <span class="dots w60"></span> năm <span class="dots w60"></span></p>
+            <p class="date-line">Tân Long, ngày <span id="baocao-sign-d"><span class="dots w60"></span></span> tháng <span id="baocao-sign-m"><span class="dots w60"></span></span> năm <span id="baocao-sign-y"><span class="dots w60"></span></span></p>
             <div class="sign-row">
               <div class="sign-cell"><div class="sign-role">Bí thư Chi bộ</div><div class="sign-note">(Ký, ghi rõ họ tên)</div><div class="sign-space"></div><p>Nguyễn Thị Hồng Thủy</p></div>
               <div class="sign-cell"><div class="sign-role">Giám sát</div><div class="sign-note">(Ký, ghi rõ họ tên)</div><div class="sign-space"></div><p>Phạm Văn Khá</p></div>
@@ -5132,6 +5132,8 @@
            tháng đối chiếu thì lấy tháng hiện tại). Ngày đang dùng hiện vào dòng “Kỳ báo
            cáo: từ ngày … đến ngày …” trong mẫu trên trang — bản in A4 sao y mẫu đó nên
            có đủ ngày — và vào dòng phụ đề của sheet Báo cáo trong file Excel xuất ra.
+           Ngày kết thúc kỳ còn tự điền vào dòng “Tân Long, ngày …” phía trên khối ký
+           của mẫu Báo cáo (xem renderBaocaoSignDate ở dưới).
            Nút “Lấy dữ liệu hệ thống” (fillBaocao) chỉ ghi các ô data-sys, không đụng
            tới hai ngày này. */
         function baocaoPad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -5150,11 +5152,36 @@
           }
           return baocaoDefaultPeriod();
         }
+        /* Dòng “Tân Long, ngày … tháng … năm …” phía trên khối ký của mẫu Báo cáo
+           thu – chi: tự điền theo ngày kết thúc kỳ báo cáo (ô “đến ngày”) — cô đổi
+           ngày kết thúc kỳ thì dòng này đổi theo, cả trên mẫu ở trang lẫn bản in
+           A4 (bản in sao y mẫu trên trang). Chưa có ngày kết thúc (ô bị xóa trống)
+           thì giữ nguyên dòng chấm trống như cũ để viết tay. Số đã điền hiện chữ
+           thường, không gạch chấm — đúng quy ước của trang: chỉ ô trống mới có
+           đường chấm để viết tay. */
+        function renderBaocaoSignDate(toISO) {
+          var dEl = document.getElementById("baocao-sign-d");
+          var mEl = document.getElementById("baocao-sign-m");
+          var yEl = document.getElementById("baocao-sign-y");
+          if (!dEl || !mEl || !yEl) return;
+          var mt = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(toISO || ""));
+          if (!mt) {
+            var dots = '<span class="dots w60"></span>';
+            if (dEl.innerHTML !== dots) dEl.innerHTML = dots;
+            if (mEl.innerHTML !== dots) mEl.innerHTML = dots;
+            if (yEl.innerHTML !== dots) yEl.innerHTML = dots;
+            return;
+          }
+          dEl.textContent = String(parseInt(mt[3], 10));
+          mEl.textContent = String(parseInt(mt[2], 10));
+          yEl.textContent = mt[1];
+        }
         function baocaoPeriodText(fromISO, toISO) {
           var ft = document.getElementById("baocao-from-text");
           var tt = document.getElementById("baocao-to-text");
           if (ft) ft.textContent = fromISO ? fmtDate(fromISO) : "....................";
           if (tt) tt.textContent = toISO ? fmtDate(toISO) : "....................";
+          renderBaocaoSignDate(toISO);
         }
         function renderBaocaoPeriod() {
           var per = getBaocaoPeriod();
