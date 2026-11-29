@@ -193,8 +193,9 @@
       .auto-row .auto-note{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-top:2px}
       /* Dòng sổ tự điền từ Phiếu chi / Giấy đề nghị chi (mục Chứng từ): nền ấm nhẹ để
          phân biệt với dòng gõ tay (trắng), dòng số dư đầu kỳ (vàng) và dòng Thu đảng
-         phí tháng (xanh lá); kèm ghi chú nhỏ “Tự điền từ chứng từ”, không có nút
-         Sửa / Xóa — muốn sửa thì sửa ở chứng từ gốc, sổ tự cập nhật theo */
+         phí tháng (xanh lá); kèm ghi chú nhỏ “Tự điền từ chứng từ” và nút Sửa giống
+         hệt dòng gõ tay để cô sửa ngay trong sổ (ví dụ thêm số Phiếu chi) — dòng này
+         không có nút Xóa, muốn xóa thì xóa ở chứng từ gốc, dòng tự mất theo */
       .ct-row td{background:#faf5e9}
       .ct-row:hover td{background:#faf5e9}
       .ct-auto-note{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-top:2px}
@@ -1100,7 +1101,7 @@
               <li>Mỗi lần thu hoặc chi tiền mặt đều ghi ngay một dòng, kèm số Phiếu thu / Phiếu chi tương ứng.</li>
               <li>Cột Tồn là số tiền mặt Thủ quỹ đang giữ sau giao dịch đó; cuối tháng đối chiếu số tồn với tiền mặt thực tế.</li>
               <li>Chỉ ghi khoản chi đã có Giấy đề nghị chi được Bí thư duyệt và Phiếu chi kèm theo.</li>
-              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm; muốn sửa dòng đó thì sửa ở chứng từ gốc, sổ tự cập nhật theo.</li>
+              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ — ví dụ thêm số Phiếu chi vào dòng mới có Giấy đề nghị chi; số phiếu cô gõ tay vào được giữ nguyên, không bị lần đồng bộ sau từ Giấy đề nghị chi ghi đè. Sửa ở chứng từ gốc thì sổ vẫn tự cập nhật theo các ô cô chưa sửa tay.</li>
               <li>Cần sổ giấy để điền tay: bấm nút “Xuất Excel mẫu để điền tay (A4 ngang)” ở dưới để tải file Excel mẫu sổ quỹ (đã điền sẵn số dư đầu kỳ, 15 dòng trống có kẻ ô, dòng Tổng cộng có công thức), in trên khổ A4 nằm ngang rồi ghi tay.</li>
             </ul>
           </div>
@@ -1157,7 +1158,7 @@
               <li>Thu đảng phí ghi theo số đã đối chiếu trên Cổng, phần trích giữ lại tại Chi bộ ghi đúng tỉ lệ quy định.</li>
               <li>Mỗi khoản chi ghi kèm số Phiếu chi và khoản chi theo bảng Tra cứu khoản chi để cuối kỳ lập báo cáo.</li>
               <li>Khoản chi vượt định mức của Quy chế chỉ ghi khi đã có ý kiến đồng ý của Bí thư trên Giấy đề nghị chi.</li>
-              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm; muốn sửa dòng đó thì sửa ở chứng từ gốc, sổ tự cập nhật theo.</li>
+              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ; ô cô đã sửa tay trong sổ được giữ nguyên khi sổ đồng bộ lại từ chứng từ. Sửa ở chứng từ gốc thì sổ vẫn tự cập nhật theo các ô cô chưa sửa tay.</li>
               <li>Cần sổ giấy để điền tay: bấm nút “Xuất Excel mẫu để điền tay (A4 ngang)” ở dưới để tải file Excel mẫu sổ thu – chi (đã điền sẵn số dư đầu kỳ, 15 dòng trống có kẻ ô, dòng Tổng cộng có công thức), in trên khổ A4 nằm ngang rồi ghi tay.</li>
             </ul>
           </div>
@@ -1903,7 +1904,8 @@
             guide: [
               "Người đề nghị là người trực tiếp phụ trách việc cần chi (Thủ quỹ, Kế toán hoặc Chi ủy viên được phân công việc đó) — ghi họ tên và chức vụ.",
               "Chọn đúng khoản chi để trang đối chiếu với định mức Quy chế; số tiền vượt định mức phải có ý kiến đồng ý của Bí thư mới được chi (Điều 8).",
-              "Phần duyệt ở cuối form chỉ điền khi đã có ý kiến thật của Kế toán và Bí thư; chưa duyệt thì để trống."
+              "Phần duyệt ở cuối form chỉ điền khi đã có ý kiến thật của Kế toán và Bí thư; chưa duyệt thì để trống.",
+              "Lưu Giấy đề nghị chi xong, trang tự tạo sẵn một Phiếu chi gắn với giấy này (đã điền sẵn ngày, người nhận, nội dung, khoản chi, số tiền — chỉ chưa có số). Khi chi thật, bấm Sửa trên thẻ Phiếu chi đó để điền số PC."
             ],
             fields: [
               { k: "so", label: "Số Giấy đề nghị chi", req: 1, hint: "Đánh số liên tục trong năm, ví dụ: ĐN-01, ĐN-02…" },
@@ -2149,6 +2151,7 @@
             return;
           }
           var saved, prevDoc = null;
+          var editingIdWasUsed = editingId;
           if (editingId) {
             for (var i = 0; i < docs.length; i++) {
               if (docs[i].id === editingId) {
@@ -2161,6 +2164,17 @@
             docs.unshift(saved);
           }
           persist();
+          /* Giấy đề nghị chi MỚI lưu: tự tạo sẵn một Phiếu chi gắn với giấy đó
+             (Căn cứ = số giấy đề nghị; điền sẵn ngày lập, người đề nghị làm
+             người nhận, nội dung chi, khoản chi, số tiền; Số phiếu để trống)
+             để cô chỉ việc bấm Sửa trên thẻ Phiếu chi và điền số PC khi chi
+             thật. Đã có Phiếu chi nào ghi Căn cứ là số giấy này thì không tạo
+             thêm. Phiếu tự tạo dùng chung đúng một dòng sổ với giấy đề nghị
+             theo khóa nhóm của mục sổ sách, không sinh dòng sổ thứ hai. */
+          if (type === "denghi" && !editingIdWasUsed && saved) {
+            var autoPc = autoCreatePcForDn(saved);
+            if (autoPc) persist();
+          }
           /* Phiếu chi / Giấy đề nghị chi vừa lưu: mục sổ sách tự điền (hoặc cập nhật)
              dòng Chi tương ứng vào Sổ quỹ và Sổ thu – chi qua điểm móc do mục đó
              đăng ký — một khoản chi chỉ có đúng một dòng ở mỗi sổ. Phiếu thu không
@@ -2172,6 +2186,51 @@
           editingId = null;
           renderAll();
           if (alsoPrint && saved) openExportDialog(saved);
+        }
+
+        /* ---------- Tự tạo Phiếu chi từ Giấy đề nghị chi ----------
+           Chuẩn hóa số chứng từ để so khớp Căn cứ của Phiếu chi với số Giấy
+           đề nghị chi (không phân biệt hoa/thường, khoảng trắng, dấu đ). */
+        function normSoCt(s) {
+          return String(s == null ? "" : s).trim().toLowerCase().replace(/đ/g, "d").replace(/\s+/g, "");
+        }
+        /* Tạo Phiếu chi tự động cho một Giấy đề nghị chi vừa lưu mới: Căn cứ là
+           số giấy đề nghị; ngày, người nhận (lấy người đề nghị), nội dung chi
+           (lấy lý do chi), khoản chi và số tiền lấy từ giấy đề nghị; Số phiếu
+           để trống chờ cô điền khi chi thật. Chứng từ được đánh dấu
+           _autoFromDn = id của giấy đề nghị để hiện ghi chú trên thẻ và để xóa
+           giấy đề nghị thì xóa theo (trừ khi phiếu đã có số PC — xem trình xử
+           lý Xóa). Đã có Phiếu chi nào ghi Căn cứ là số giấy này thì không tạo
+           thêm, tránh trùng. Trả về phiếu vừa tạo hoặc null. */
+        function autoCreatePcForDn(dnDoc) {
+          if (!dnDoc || dnDoc.type !== "denghi") return null;
+          var dnSo = String(dnDoc.data.so || "").trim();
+          if (!dnSo) return null;
+          var key = normSoCt(dnSo);
+          for (var i = 0; i < docs.length; i++) {
+            if (docs[i].type === "phieuchi" && normSoCt(docs[i].data.cancu) === key) return null;
+          }
+          var dt = dnDoc.data;
+          var amt = parseMoney(dt.sotien);
+          var pc = {
+            id: "ct" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            type: "phieuchi",
+            _autoFromDn: dnDoc.id,
+            data: {
+              so: "",
+              ngay: dt.ngay || "",
+              nguoiNhan: dt.nguoi || "",
+              khoan: dt.khoan,
+              noidung: String(dt.lydo || "").trim() || khoanName(dt.khoan),
+              cancu: dnSo,
+              sotien: String(amt),
+              bangchu: soThanhChu(amt),
+              kemtheo: autoKemTheoPC(dnSo),
+              ctStatus: "du"
+            }
+          };
+          docs.unshift(pc);
+          return pc;
         }
 
         /* ---------- Danh sách + Sổ theo dõi ---------- */
@@ -2206,7 +2265,8 @@
               return '<div class="ct-item">' +
                 '<span class="ct-badge b-' + d.type + '">' + TYPE_NAME[d.type] + "</span>" +
                 '<div class="ct-info"><strong>Số ' + esc(d.data.so || "—") + (d.data.ngay ? " · " + fmtDate(d.data.ngay) : "") + "</strong>" +
-                "<span>" + esc(docTitle(d)) + " — " + esc(docPerson(d)) + "</span></div>" +
+                "<span>" + esc(docTitle(d)) + " — " + esc(docPerson(d)) + "</span>" +
+                (d._autoFromDn ? '<span class="ct-auto-note">' + (String(d.data.so || "").trim() ? "Tự tạo từ Giấy đề nghị chi" : "Tự tạo từ Giấy đề nghị chi — bấm Sửa để điền số PC") + "</span>" : "") + "</div>" +
                 '<div class="ct-amount">' + fmt(d.data.sotien) + " đ</div>" +
                 '<div class="ct-actions">' +
                 '<button class="primary" data-act="print" data-id="' + d.id + '">Xuất chứng từ để in</button>' +
@@ -2270,7 +2330,18 @@
           else if (act === "edit") { openForm(doc.type, doc); window.scrollTo({ top: 0, behavior: "smooth" }); }
           else if (act === "del") {
             if (btn.getAttribute("data-armed") === "1") {
-              docs = docs.filter(function (d) { return d.id !== id; });
+              /* Xóa Giấy đề nghị chi: Phiếu chi tự tạo từ giấy đó cũng xóa theo
+                 nếu còn chưa có số PC (chưa thành chứng từ chi thật). Phiếu tự
+                 tạo ĐÃ có số PC thì giữ lại — phiếu và dòng sổ của nó ở lại. */
+              var autoPcsGone = [];
+              if (doc.type === "denghi") {
+                docs.forEach(function (d) {
+                  if (d.type === "phieuchi" && d._autoFromDn === doc.id && !String(d.data.so || "").trim()) autoPcsGone.push(d);
+                });
+              }
+              var goneIds = {};
+              autoPcsGone.forEach(function (d) { goneIds[d.id] = true; });
+              docs = docs.filter(function (d) { return d.id !== id && !goneIds[d.id]; });
               persist();
               renderAll();
               /* Phiếu chi / Giấy đề nghị chi vừa xóa: dòng sổ tự điền của khoản chi
@@ -2278,6 +2349,9 @@
                  cùng khoản chi) qua điểm móc của mục sổ sách. */
               if ((doc.type === "phieuchi" || doc.type === "denghi") && typeof window.__chiboLedgerDocDeleted === "function") {
                 try { window.__chiboLedgerDocDeleted(doc); } catch (e) {}
+                autoPcsGone.forEach(function (pc) {
+                  try { window.__chiboLedgerDocDeleted(pc); } catch (e) {}
+                });
               }
             } else {
               btn.setAttribute("data-armed", "1");
@@ -3026,6 +3100,17 @@
           var form = wrap.querySelector("[data-form2]");
           if (!form) return;
           var data = {}, ok = true, firstBad = null;
+          var oldRec = null;
+          if (cfg.editingId) {
+            for (var oi = 0; oi < DB[key].length; oi++) {
+              if (DB[key][oi].id === cfg.editingId) { oldRec = DB[key][oi]; break; }
+            }
+          }
+          /* Dòng tự điền từ chứng từ: ô Số phiếu để trống là hợp lệ (khoản chi
+             mới có Giấy đề nghị chi, chưa có Phiếu chi) nên khi sửa dòng này ở
+             Sổ quỹ không bắt buộc điền Số phiếu như dòng gõ tay — cô điền số
+             Phiếu chi vào lúc nào cũng được. */
+          var ctRowEdit = !!(oldRec && oldRec._ctGroup);
           cfg.fields.forEach(function (f) {
             var inp = form.querySelector('[data-k="' + f.k + '"]');
             var fwrap = form.querySelector('[data-field="' + f.k + '"]');
@@ -3049,7 +3134,7 @@
             }
             data[f.k] = f.type === "money" ? String(parseMoney(val)) : val;
             var bad = false;
-            if (f.req) bad = f.type === "money" ? parseMoney(val) <= 0 : !val;
+            if (f.req && !(ctRowEdit && f.k === "sophieu")) bad = f.type === "money" ? parseMoney(val) <= 0 : !val;
             if (fwrap) fwrap.classList.toggle("invalid", bad);
             if (bad) { ok = false; if (!firstBad) firstBad = inp; }
           });
@@ -3079,8 +3164,28 @@
           if (cfg.editingId) {
             for (var i = 0; i < DB[key].length; i++) {
               if (DB[key][i].id === cfg.editingId) {
+                var prev = DB[key][i];
                 data.id = cfg.editingId;
-                data._seq = DB[key][i]._seq || 0;
+                data._seq = prev._seq || 0;
+                if (prev._ctGroup) {
+                  /* Dòng tự điền từ chứng từ: giữ nguyên các dấu gắn với chứng
+                     từ để dòng vẫn đồng bộ / tự xóa theo chứng từ như trước,
+                     đồng thời ghi nhớ vào _ctManual những ô cô vừa sửa tay
+                     khác số liệu chứng từ — các lần đồng bộ sau không ghi đè
+                     các ô đó (nhất là Số phiếu cô thêm vào dòng). */
+                  data._ctGroup = prev._ctGroup;
+                  if (prev._ctAuto) data._ctAuto = true;
+                  if (prev._ctAttached) data._ctAttached = true;
+                  if (prev._ctDocs) data._ctDocs = prev._ctDocs;
+                  var man = {};
+                  if (prev._ctManual) {
+                    Object.keys(prev._ctManual).forEach(function (mk) { man[mk] = true; });
+                  }
+                  cfg.fields.forEach(function (f) {
+                    if (String(data[f.k] == null ? "" : data[f.k]) !== String(prev[f.k] == null ? "" : prev[f.k])) man[f.k] = true;
+                  });
+                  if (Object.keys(man).length) data._ctManual = man;
+                }
                 DB[key][i] = data;
                 break;
               }
@@ -3097,6 +3202,13 @@
           renderAll2();
         }
 
+        /* Nút Sửa đơn độc — dùng cho dòng sổ tự điền từ chứng từ: giống hệt nút
+           Sửa của dòng gõ tay, chỉ khác là dòng tự điền không có nút Xóa. */
+        function rowEditButton(key, id) {
+          return '<div class="ct-actions">' +
+            '<button data-rowact="edit" data-rk="' + key + '" data-rid="' + id + '">Sửa</button>' +
+            "</div>";
+        }
         function rowActions(key, id) {
           return '<div class="ct-actions">' +
             '<button data-rowact="edit" data-rk="' + key + '" data-rid="' + id + '">Sửa</button>' +
@@ -3457,7 +3569,15 @@
            thuộc khoản chi nào, _ctAuto = true nếu do trang tự tạo) nên được tính
            vào cột Tồn, dòng Tổng cộng, thẻ tồn ở Tổng quan, nút “Lấy dữ liệu hệ
            thống” của Báo cáo và các file Excel xuất ra như dòng thường. Trên bảng,
-           dòng này có ghi chú “Tự điền từ chứng từ” và KHÔNG có nút Sửa / Xóa.
+           dòng này có ghi chú “Tự điền từ chứng từ” và nút Sửa giống hệt dòng gõ
+           tay (không có nút Xóa — xóa dòng này thì xóa ở chứng từ gốc). Bấm Sửa
+           mở đúng form sửa dòng sổ như dòng gõ tay, sửa được mọi ô; ô nào cô sửa
+           tay trong form được đánh dấu _ctManual và các lần đồng bộ sau KHÔNG ghi
+           đè ô đó — nhất là Số phiếu ở Sổ quỹ: Giấy đề nghị chi không có số phiếu
+           chi nên không được xóa số phiếu cô đã gõ tay vào dòng; riêng khi Phiếu
+           chi ĐÃ CÓ số thì số phiếu lấy theo Phiếu chi và dấu _ctManual của ô
+           Số phiếu được gỡ (Phiếu chi là căn cứ gốc của số phiếu); Phiếu chi tự
+           tạo từ Giấy đề nghị chi mà còn chưa có số thì không xóa số cô đã gõ.
            Chống nhân đôi số liệu đã có: việc tự điền CHỈ chạy khi cô lưu / xóa một
            chứng từ (qua hai điểm móc __chiboLedgerDocSaved /
            __chiboLedgerDocDeleted do mục Chứng từ gọi), KHÔNG chạy khi mở trang —
@@ -3512,6 +3632,7 @@
             : (String(dt.lydo || "").trim() || ctKhoanName(dt.khoan));
           return {
             ngay: String(dt.ngay || ""),
+            sophieuFromPc: !!(pc && String(pc.data.so || "").trim()),
             sophieu: pc ? String(dt.so || "") : String((dn && dn.data.tqSoPhieu) || ""),
             content: content,
             khoan: ctKhoanName(dt.khoan),
@@ -3551,12 +3672,33 @@
           if (same.length === 1) return same[0];
           return null;
         }
+        /* Ghi số liệu chứng từ vào dòng sổ, nhưng KHÔNG ghi đè ô nào cô đã sửa
+           tay ngay trong sổ (đánh dấu ở row._ctManual khi lưu form sửa dòng sổ).
+           Riêng Số phiếu của Sổ quỹ: khi Phiếu chi ĐÃ CÓ số thì số phiếu luôn
+           lấy theo Phiếu chi — Phiếu chi là căn cứ gốc của số phiếu, nó điền
+           vào đúng dòng này — và dấu sửa tay của ô Số phiếu được gỡ; khi nhóm
+           mới có Giấy đề nghị chi, hoặc Phiếu chi tự tạo còn chưa có số, thì
+           đồng bộ không chạm vào ô Số phiếu cô đã gõ tay. */
         function ctApplyCanon(key, row, canon) {
-          row.ngay = canon.ngay;
-          row.thu = "0";
-          row.chi = String(canon.amount);
-          if (key === "soquy") { row.sophieu = canon.sophieu; row.diengiai = canon.content; }
-          else { row.noidung = canon.content; row.khoan = canon.khoan; }
+          var man = row._ctManual || {};
+          if (!man.ngay) row.ngay = canon.ngay;
+          if (!man.thu) row.thu = "0";
+          if (!man.chi) row.chi = String(canon.amount);
+          if (key === "soquy") {
+            if (canon.sophieuFromPc) {
+              row.sophieu = canon.sophieu;
+              if (man.sophieu) {
+                delete man.sophieu;
+                if (!Object.keys(man).length) delete row._ctManual;
+              }
+            } else if (!man.sophieu) {
+              row.sophieu = canon.sophieu;
+            }
+            if (!man.diengiai) row.diengiai = canon.content;
+          } else {
+            if (!man.noidung) row.noidung = canon.content;
+            if (!man.khoan) row.khoan = canon.khoan;
+          }
         }
         function ctSyncGroup(gkey) {
           if (!gkey) return false;
@@ -3575,6 +3717,7 @@
                   delete linked._ctGroup;
                   delete linked._ctAttached;
                   delete linked._ctDocs;
+                  delete linked._ctManual;
                 }
                 changed = true;
               }
@@ -3665,7 +3808,7 @@
                 '<td class="num" data-label="Chi (đ)">' + (chi ? fmt(chi) : "–") + "</td>" +
                 '<td class="num money" data-label="Tồn (đ)">' + fmt(run) + "</td>" +
                 '<td class="actions-cell" data-label="">' + (r._ctGroup
-                  ? '<span class="ct-auto-hint">Sửa tại mục Chứng từ</span>'
+                  ? rowEditButton(key, r.id)
                   : rowActions(key, r.id)) + "</td>" +
                 "</tr>";
             }).join("");
@@ -5188,8 +5331,9 @@
           var rec = null;
           DB[key].forEach(function (r) { if (r.id === id) rec = r; });
           if (!rec) return;
-          /* Dòng tự điền từ chứng từ không sửa / xóa ngay ở sổ — sửa ở chứng từ gốc */
-          if (rec._ctGroup) return;
+          /* Dòng tự điền từ chứng từ: bấm Sửa thì sửa ngay ở sổ như dòng gõ tay;
+             riêng Xóa thì không xóa ở sổ — xóa ở chứng từ gốc, dòng tự mất theo */
+          if (rec._ctGroup && btn.getAttribute("data-rowact") !== "edit") return;
           if (btn.getAttribute("data-rowact") === "edit") {
             openForm(key, rec);
           } else if (btn.getAttribute("data-rowact") === "del") {
