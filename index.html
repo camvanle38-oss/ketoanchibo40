@@ -5671,13 +5671,18 @@
              đóng gói vào file "ke-toan-chi-bo-40-data.json" trong thư mục
              appDataFolder của CHÍNH tài khoản đang đăng nhập — tài khoản khác
              đăng nhập chỉ thấy dữ liệu của chính họ, không thấy dữ liệu này.
-           - LOG_URL: địa chỉ nhận nhật kí đăng nhập (Apps Script). Để trống
-             thì bỏ qua, không gửi, không báo lỗi; gắn URL thật ở bản sau.
+           - Nhật kí đăng nhập: ghi thẳng vào Sheet “Nhật kí Kế Toán chi bộ
+             4.0” bằng Sheets API với chính mã truy cập của tài khoản vừa
+             đăng nhập (quyền spreadsheets xin cùng lúc với quyền Drive).
+             Cách cũ gửi qua Apps Script không ghi được: yêu cầu bị trình
+             duyệt chặn ở bước kiểm tra CORS, và phía Apps Script cũng báo
+             không có quyền mở Sheet — nên đã bỏ hẳn, tránh ghi trùng 2 dòng.
            ================================================================ */
         var GOOGLE_CLIENT_ID = "993464479495-4ibi1tk2efqik9buhkem9h0hod6i2u7v.apps.googleusercontent.com";
-        var GOOGLE_SCOPE = "openid email profile https://www.googleapis.com/auth/drive.appdata";
+        var GOOGLE_SCOPE = "openid email profile https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/spreadsheets";
         var DRIVE_FILE_NAME = "ke-toan-chi-bo-40-data.json";
-        var LOG_URL = "https://script.google.com/macros/s/AKfycby7wvnQ32fBKWb4dL647KJfFdw5QKGP6krh7Lk4ku5uiB9g-2033V_B4Atdbwy8CQP0/exec";
+        var LOG_SHEET_ID = "1RZssJs_hgEWLi7BFG5sC8pbpKRJLX7yDHELgplVjOLI";
+        var LOG_SHEET_TAB = "Trang tính1";
 
         var isWeb = window.location.protocol === "http:" || window.location.protocol === "https:";
         var overlay = document.getElementById("login-overlay");
@@ -5906,16 +5911,29 @@
           return parts.day + "/" + parts.month + "/" + parts.year + " " + parts.hour + ":" + parts.minute + ":" + parts.second;
         }
         function logSignIn() {
-          if (!LOG_URL) return; /* Chưa gắn URL nhật kí thì bỏ qua, không báo lỗi */
+          /* Ghi 1 dòng vào Sheet nhật kí bằng Sheets API, dùng mã truy cập của
+             chính tài khoản vừa đăng nhập — Sheet là của tài khoản đó nên ghi
+             được ngay. Gửi xong không chờ kết quả để vào trang; ghi không được
+             (mất mạng, hết hạn mã…) thì bỏ qua lặng lẽ, không chặn đăng nhập. */
+          if (!accessToken || !LOG_SHEET_ID) return;
           try {
-            fetch(LOG_URL, {
+            var range = encodeURIComponent(LOG_SHEET_TAB + "!A:D");
+            fetch("https://sheets.googleapis.com/v4/spreadsheets/" + LOG_SHEET_ID +
+              "/values/" + range + ":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS", {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Authorization": "Bearer " + accessToken,
+                "Content-Type": "application/json"
+              },
               body: JSON.stringify({
-                time: vnTimeString(new Date()),
-                email: currentUser ? currentUser.email : "",
-                name: currentUser ? currentUser.name : "",
-                action: "Đăng nhập"
+                range: LOG_SHEET_TAB + "!A:D",
+                majorDimension: "ROWS",
+                values: [[
+                  vnTimeString(new Date()),
+                  currentUser ? currentUser.email : "",
+                  currentUser ? currentUser.name : "",
+                  "Đăng nhập"
+                ]]
               })
             }).catch(function () {});
           } catch (e) {}
