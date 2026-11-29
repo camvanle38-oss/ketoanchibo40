@@ -334,7 +334,7 @@
       #auth-bar.show{display:flex}
       #auth-info{font-size:14px;font-weight:600;color:var(--ink)}
       #auth-info strong{color:var(--red-dark)}
-      #sync-status{font-size:13px;color:var(--ink-soft)}
+      #sync-status,#last-saved{font-size:13px;color:var(--ink-soft)}
       #auth-bar .auth-spacer{flex:1}
       .btn-auth{
         border:1px solid var(--line);background:var(--surface);color:var(--red-dark);
@@ -884,7 +884,9 @@
         <div id="auth-bar">
           <span id="auth-info"></span>
           <span id="sync-status" role="status"></span>
+          <span id="last-saved" role="status"></span>
           <span class="auth-spacer"></span>
+          <button type="button" class="btn-auth" id="auth-reload-btn" style="display:none">Tải lại dữ liệu mới nhất</button>
           <button type="button" class="btn-auth" id="auth-login-btn" style="display:none">Đăng nhập bằng Google</button>
           <button type="button" class="btn-auth" id="auth-logout-btn" style="display:none">Đăng xuất</button>
         </div>
@@ -5668,9 +5670,17 @@
            Đăng nhập Google + đồng bộ dữ liệu lên Google Drive
            - Client ID là mã công khai, gắn trực tiếp vào trang.
            - Dữ liệu đồng bộ: toàn bộ khóa localStorage bắt đầu bằng "chibo_",
-             đóng gói vào file "ke-toan-chi-bo-40-data.json" trong thư mục
-             appDataFolder của CHÍNH tài khoản đang đăng nhập — tài khoản khác
-             đăng nhập chỉ thấy dữ liệu của chính họ, không thấy dữ liệu này.
+             đóng gói vào MỘT file chung "ke-toan-chi-bo-40-data.json" nằm trên
+             Google Drive của cô Vân (camvanle38@gmail.com), chia sẻ cho thầy
+             Nhi (tranvinhthiennhi505@gmail.com) quyền chỉnh sửa — hai người
+             cùng xem và cùng sửa đúng một sổ: cô làm tới đâu thầy thấy y vậy.
+             Cô Vân đăng nhập mà chưa có file chung thì trang tạo mới (lấy dữ
+             liệu từ máy hiện tại; máy trống thì lấy từ file appDataFolder cũ
+             của cô nếu còn) rồi chia sẻ cho thầy Nhi. Thầy Nhi đăng nhập mà
+             chưa thấy file chung thì trang báo rõ sổ chung chưa sẵn sàng,
+             không tự tạo file riêng. Mỗi 60 giây trang tự kiểm tra file chung
+             có mới hơn không; file ghi kèm tên người lưu gần nhất, và nếu hai
+             người cùng sửa cùng lúc thì lần lưu sau ghi đè lần lưu trước.
            - Nhật kí đăng nhập: ghi thẳng vào Sheet “Nhật kí Kế Toán chi bộ
              4.0” bằng Sheets API với chính mã truy cập của tài khoản vừa
              đăng nhập (quyền spreadsheets xin cùng lúc với quyền Drive).
@@ -5679,8 +5689,10 @@
              không có quyền mở Sheet — nên đã bỏ hẳn, tránh ghi trùng 2 dòng.
            ================================================================ */
         var GOOGLE_CLIENT_ID = "993464479495-4ibi1tk2efqik9buhkem9h0hod6i2u7v.apps.googleusercontent.com";
-        var GOOGLE_SCOPE = "openid email profile https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/spreadsheets";
+        var GOOGLE_SCOPE = "openid email profile https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets";
         var DRIVE_FILE_NAME = "ke-toan-chi-bo-40-data.json";
+        var OWNER_EMAIL = "camvanle38@gmail.com";
+        var GUEST_EMAIL = "tranvinhthiennhi505@gmail.com";
         var LOG_SHEET_ID = "1RZssJs_hgEWLi7BFG5sC8pbpKRJLX7yDHELgplVjOLI";
         var LOG_SHEET_TAB = "Trang tính1";
 
@@ -5692,6 +5704,8 @@
         var authBar = document.getElementById("auth-bar");
         var authInfo = document.getElementById("auth-info");
         var syncStatus = document.getElementById("sync-status");
+        var lastSavedEl = document.getElementById("last-saved");
+        var reloadBtn = document.getElementById("auth-reload-btn");
         var authLoginBtn = document.getElementById("auth-login-btn");
         var authLogoutBtn = document.getElementById("auth-logout-btn");
 
@@ -5703,6 +5717,10 @@
         var syncTimer = null;
         var applyingRemote = false; /* đang ghi dữ liệu từ Drive xuống — không đẩy ngược lên */
         var enteredLocalOnly = false;
+        var sharedModifiedTime = null; /* mốc sửa đổi của file chung lần cuối trang biết */
+        var lastSavedInfo = null; /* {name, email, at} — người lưu gần nhất lên sổ chung */
+        var sharedNotReady = false; /* thầy Nhi đăng nhập mà sổ chung chưa được tạo */
+        var pollTimer = null; /* hẹn giờ tự kiểm tra sổ chung mỗi 60 giây */
 
         /* ---------- Giao diện trạng thái đăng nhập ---------- */
         function showLoginStatus(msg, kind) {
@@ -5718,6 +5736,23 @@
           if (msg) showLoginStatus(msg, "warn");
         }
         function setSyncStatus(msg) { if (syncStatus) syncStatus.textContent = msg || ""; }
+        function isOwnerUser() {
+          return !!currentUser && (currentUser.email || "").toLowerCase() === OWNER_EMAIL;
+        }
+        function renderLastSaved() {
+          if (!lastSavedEl) return;
+          if (lastSavedInfo && (lastSavedInfo.name || lastSavedInfo.email)) {
+            var who = lastSavedInfo.name || lastSavedInfo.email;
+            var when = "";
+            if (lastSavedInfo.at) {
+              var d = new Date(lastSavedInfo.at);
+              if (!isNaN(d.getTime())) when = vnTimeString(d);
+            }
+            lastSavedEl.textContent = "Lần lưu gần nhất: " + who + (when ? " lúc " + when : "");
+          } else {
+            lastSavedEl.textContent = "";
+          }
+        }
         function renderAuthBar() {
           if (!authBar) return;
           authBar.classList.add("show");
@@ -5726,10 +5761,12 @@
             authInfo.querySelector("strong").textContent = (currentUser.name || "") + " (" + (currentUser.email || "") + ")";
             authLoginBtn.style.display = "none";
             authLogoutBtn.style.display = "";
+            if (reloadBtn) reloadBtn.style.display = sharedNotReady ? "none" : "";
           } else if (!isWeb) {
             authInfo.textContent = "Đang mở file trên máy — dữ liệu lưu trên máy này.";
             authLoginBtn.style.display = "none";
             authLogoutBtn.style.display = "none";
+            if (reloadBtn) reloadBtn.style.display = "none";
             setSyncStatus("");
           } else {
             authInfo.textContent = enteredLocalOnly
@@ -5737,6 +5774,7 @@
               : "Chưa đăng nhập.";
             authLoginBtn.style.display = "";
             authLogoutBtn.style.display = "none";
+            if (reloadBtn) reloadBtn.style.display = "none";
             setSyncStatus("");
           }
         }
@@ -5885,6 +5923,11 @@
           tokenExpiresAt = 0;
           currentUser = null;
           driveFileId = null;
+          sharedModifiedTime = null;
+          lastSavedInfo = null;
+          sharedNotReady = false;
+          stopSharedPolling();
+          renderLastSaved();
           if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
           if (tk && googleReady() && window.google.accounts.oauth2.revoke) {
             try { window.google.accounts.oauth2.revoke(tk, function () {}); } catch (e) {}
@@ -5979,13 +6022,33 @@
           tokenExpiresAt = 0;
           currentUser = null;
           driveFileId = null;
+          sharedModifiedTime = null;
+          lastSavedInfo = null;
+          sharedNotReady = false;
+          stopSharedPolling();
+          renderLastSaved();
           if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
           renderAuthBar();
           /* Hiện lại màn hình đăng nhập kèm nút đăng nhập (vẫn có lối vào bằng
              dữ liệu trên máy ở ngay dưới nút). */
           showOverlay("Phiên đăng nhập Google đã hết hạn. Cô đăng nhập lại để tiếp tục đồng bộ dữ liệu lên Drive.");
         }
-        function driveFindFile() {
+        function driveFindSharedFile() {
+          /* File chung: tìm theo tên trên toàn Drive của tài khoản đang đăng
+             nhập — file của chính mình (cô Vân) hoặc file được chia sẻ với
+             mình (thầy Nhi) đều thấy, không giới hạn trong appDataFolder. */
+          var q = encodeURIComponent("name = '" + DRIVE_FILE_NAME + "' and trashed = false");
+          return driveFetch("https://www.googleapis.com/drive/v3/files?q=" + q + "&fields=" + encodeURIComponent("files(id,name,modifiedTime)") + "&orderBy=modifiedTime desc")
+            .then(function (res) { return res.json(); })
+            .then(function (j) {
+              var files = (j && j.files) || [];
+              return files.length ? files[0] : null;
+            });
+        }
+        function driveFindLegacyFile() {
+          /* File riêng cũ trong appDataFolder của chính tài khoản này — chỉ
+             dùng một lần khi cô Vân tạo sổ chung mà máy đang trống, để lấy
+             dữ liệu cũ sang sổ chung, không dùng cho đồng bộ thường ngày. */
           var q = encodeURIComponent("name = '" + DRIVE_FILE_NAME + "'");
           return driveFetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=" + q + "&fields=" + encodeURIComponent("files(id,name,modifiedTime)"))
             .then(function (res) { return res.json(); })
@@ -5994,7 +6057,21 @@
               return files.length ? files[0] : null;
             });
         }
-        function driveDownload(id) {
+        function driveGetModifiedTime(id) {
+          return driveFetch("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(id) + "?fields=" + encodeURIComponent("modifiedTime"))
+            .then(function (res) { return res.json(); })
+            .then(function (j) { return (j && j.modifiedTime) || null; });
+        }
+        function driveShareWithGuest(id) {
+          /* Chia sẻ file chung cho thầy Nhi quyền chỉnh sửa. Có lỗi (ví dụ đã
+             chia sẻ rồi) thì bỏ qua, không chặn việc đồng bộ. */
+          return driveFetch("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(id) + "/permissions?sendNotificationEmail=false", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "user", role: "writer", emailAddress: GUEST_EMAIL })
+          }).then(function () {}).catch(function () {});
+        }
+        function driveDownloadFull(id) {
           return driveFetch("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(id) + "?alt=media")
             .then(function (res) { return res.text(); })
             .then(function (text) {
@@ -6002,77 +6079,197 @@
               try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
               if (!parsed || typeof parsed !== "object") return null;
               var map = (parsed.data && typeof parsed.data === "object") ? parsed.data : parsed;
-              return map;
+              var savedBy = (parsed.savedBy && typeof parsed.savedBy === "object") ? parsed.savedBy : null;
+              return { data: map, savedBy: savedBy, savedAt: parsed.savedAt || parsed.updatedAt || null };
             });
+        }
+        function driveDownload(id) {
+          return driveDownloadFull(id).then(function (r) { return r ? r.data : null; });
         }
         function driveUpload() {
           if (!accessToken) return Promise.resolve();
+          /* Thầy Nhi chưa có sổ chung thì không tự tạo file riêng, không đẩy gì lên. */
+          if (sharedNotReady) return Promise.resolve();
           if (tokenExpiresAt && Date.now() > tokenExpiresAt) { handleExpired(); return Promise.resolve(); }
-          setSyncStatus("Đang đồng bộ lên Google Drive…");
+          setSyncStatus("Đang lưu lên sổ chung…");
+          var nowIso = new Date().toISOString();
           var payload = JSON.stringify({
             app: "Ke toan Chi bo 4.0",
-            version: 1,
-            updatedAt: new Date().toISOString(),
+            version: 2,
+            updatedAt: nowIso,
+            savedAt: nowIso,
+            savedBy: {
+              name: currentUser ? currentUser.name : "",
+              email: currentUser ? currentUser.email : ""
+            },
             data: collectLocalData()
           });
+          function markSaved(j) {
+            if (j && j.modifiedTime) sharedModifiedTime = j.modifiedTime;
+            lastSavedInfo = {
+              name: currentUser ? currentUser.name : "",
+              email: currentUser ? currentUser.email : "",
+              at: nowIso
+            };
+            renderLastSaved();
+            setSyncStatus("Đã lưu lên sổ chung lúc " + vnTimeString(new Date()) + ".");
+          }
           function doUpdate(id) {
-            return driveFetch("https://www.googleapis.com/upload/drive/v3/files/" + encodeURIComponent(id) + "?uploadType=media", {
+            return driveFetch("https://www.googleapis.com/upload/drive/v3/files/" + encodeURIComponent(id) + "?uploadType=media&fields=" + encodeURIComponent("id,modifiedTime"), {
               method: "PATCH",
               headers: { "Content-Type": "application/json" },
               body: payload
             }).then(function (res) {
               if (!res.ok) throw new Error("upload-failed");
+              return res.json().catch(function () { return null; });
+            }).then(function (j) {
               driveFileId = id;
-              setSyncStatus("Đã đồng bộ lên Drive lúc " + vnTimeString(new Date()) + ".");
+              markSaved(j);
             });
           }
           function doCreate() {
+            /* Tạo file chung ở thư mục gốc Drive của tài khoản đang tạo (cô Vân)
+               — không còn nằm trong appDataFolder riêng như trước. */
             var form = new FormData();
-            form.append("metadata", new Blob([JSON.stringify({ name: DRIVE_FILE_NAME, parents: ["appDataFolder"] })], { type: "application/json" }));
+            form.append("metadata", new Blob([JSON.stringify({ name: DRIVE_FILE_NAME })], { type: "application/json" }));
             form.append("file", new Blob([payload], { type: "application/json" }));
-            return driveFetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id", {
+            return driveFetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=" + encodeURIComponent("id,modifiedTime"), {
               method: "POST",
               body: form
             }).then(function (res) { return res.json(); }).then(function (j) {
-              if (j && j.id) driveFileId = j.id;
-              setSyncStatus("Đã đồng bộ lên Drive lúc " + vnTimeString(new Date()) + ".");
+              if (j && j.id) {
+                driveFileId = j.id;
+                markSaved(j);
+                /* File chung do cô Vân tạo: chia sẻ ngay cho thầy Nhi quyền chỉnh sửa. */
+                if (isOwnerUser()) return driveShareWithGuest(j.id);
+              }
             });
           }
-          var chain = driveFileId ? doUpdate(driveFileId) : driveFindFile().then(function (f) {
+          var chain = driveFileId ? doUpdate(driveFileId) : driveFindSharedFile().then(function (f) {
             return f ? doUpdate(f.id) : doCreate();
           });
           return chain.catch(function (e) {
             if (e && e.message === "expired") return;
-            setSyncStatus("Chưa đồng bộ được lên Drive — dữ liệu vẫn lưu trên máy này, trang sẽ thử lại ở lần sửa kế tiếp.");
+            setSyncStatus("Chưa lưu được lên sổ chung — dữ liệu vẫn lưu trên máy này, trang sẽ thử lại ở lần sửa kế tiếp.");
           });
         }
-        function initialDriveSync() {
-          driveFindFile().then(function (f) {
-            var local = collectLocalData();
-            var localHas = dataMapHasContent(local);
-            if (!f) {
-              /* Chưa có file trên Drive: máy có dữ liệu thì tải lên làm bản đầu tiên */
-              if (localHas) return driveUpload();
-              setSyncStatus("Đã đăng nhập — Drive và máy đều chưa có dữ liệu.");
-              return null;
+        /* Tải file chung về, ghi nhớ người lưu gần nhất và áp dữ liệu vào trang.
+           Trả về true nếu có dữ liệu thật đã được áp. */
+        function applySharedFile(id, modifiedTime) {
+          return driveDownloadFull(id).then(function (r) {
+            if (modifiedTime) sharedModifiedTime = modifiedTime;
+            if (!r) return false;
+            if (r.savedBy) {
+              lastSavedInfo = { name: r.savedBy.name || "", email: r.savedBy.email || "", at: r.savedAt || null };
+              renderLastSaved();
             }
-            driveFileId = f.id;
-            return driveDownload(f.id).then(function (remoteMap) {
-              if (remoteMap && dataMapHasContent(remoteMap)) {
-                applyRemoteData(remoteMap);
-                setSyncStatus("Đã tải dữ liệu từ Google Drive về máy này.");
-              } else if (localHas) {
-                /* File trên Drive trống / không đọc được mà máy có dữ liệu:
-                   giữ dữ liệu trên máy và tải lên làm bản chuẩn, không ghi đè mất. */
-                return driveUpload();
-              } else {
-                setSyncStatus("Đã đăng nhập — chưa có dữ liệu nào để đồng bộ.");
+            if (dataMapHasContent(r.data)) {
+              applyRemoteData(r.data);
+              return true;
+            }
+            return false;
+          });
+        }
+        /* Kiểm tra sổ chung có mới hơn bản đang xem không — chạy tự động mỗi
+           60 giây và khi bấm nút “Tải lại dữ liệu mới nhất”. Nếu cả hai cùng
+           sửa cùng lúc thì lần lưu sau ghi đè lần lưu trước; trang luôn hiện
+           tên người lưu gần nhất để hai người biết. */
+        function checkSharedUpdates(manual) {
+          if (!accessToken) return Promise.resolve();
+          if (!driveFileId) {
+            if (!sharedNotReady) return Promise.resolve();
+            /* Thầy Nhi đang chờ sổ chung: thử tìm lại — cô Vân tạo xong là tự thấy. */
+            return driveFindSharedFile().then(function (f) {
+              if (!f) {
+                if (manual) setSyncStatus("Sổ chung chưa sẵn sàng — cô Vân cần đăng nhập trước để tạo sổ chung.");
+                return null;
               }
+              sharedNotReady = false;
+              driveFileId = f.id;
+              renderAuthBar();
+              return applySharedFile(f.id, f.modifiedTime).then(function () {
+                hideOverlay();
+                setSyncStatus("Đã cập nhật sổ mới nhất.");
+              });
+            }).catch(function () {});
+          }
+          return driveGetModifiedTime(driveFileId).then(function (mt) {
+            if (!mt) return null;
+            if (!manual && sharedModifiedTime && mt <= sharedModifiedTime) return null;
+            return applySharedFile(driveFileId, mt).then(function (applied) {
+              if (applied) setSyncStatus("Đã cập nhật sổ mới nhất.");
+              else if (manual) setSyncStatus("Đã tải lại — sổ chung chưa có dữ liệu mới hơn bản đang xem.");
               return null;
             });
           }).catch(function (e) {
             if (e && e.message === "expired") return;
-            setSyncStatus("Chưa kiểm tra được dữ liệu trên Drive — dữ liệu trên máy này vẫn dùng bình thường.");
+            if (manual) setSyncStatus("Chưa tải lại được — cô kiểm tra mạng rồi thử lại.");
+          });
+        }
+        function startSharedPolling() {
+          stopSharedPolling();
+          pollTimer = setInterval(function () { checkSharedUpdates(false); }, 60000);
+        }
+        function stopSharedPolling() {
+          if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        }
+        function initialDriveSync() {
+          driveFindSharedFile().then(function (f) {
+            if (f) {
+              /* Đã có sổ chung (của cô Vân, hoặc được chia sẻ cho thầy Nhi):
+                 tải về dùng như sổ chính của cả hai người. */
+              sharedNotReady = false;
+              driveFileId = f.id;
+              sharedModifiedTime = f.modifiedTime || null;
+              renderAuthBar();
+              return driveDownloadFull(f.id).then(function (r) {
+                if (r) {
+                  if (r.savedBy) {
+                    lastSavedInfo = { name: r.savedBy.name || "", email: r.savedBy.email || "", at: r.savedAt || null };
+                    renderLastSaved();
+                  }
+                  if (dataMapHasContent(r.data)) {
+                    applyRemoteData(r.data);
+                    setSyncStatus("Đã tải sổ chung từ Google Drive về máy này.");
+                    return null;
+                  }
+                }
+                /* Sổ chung trống / không đọc được mà máy có dữ liệu: giữ dữ
+                   liệu trên máy và tải lên làm bản chuẩn, không ghi đè mất. */
+                var local = collectLocalData();
+                if (dataMapHasContent(local)) return driveUpload();
+                setSyncStatus("Đã đăng nhập — sổ chung chưa có dữ liệu.");
+                return null;
+              }).then(function () { startSharedPolling(); });
+            }
+            if (!isOwnerUser()) {
+              /* Thầy Nhi đăng nhập mà chưa thấy sổ chung được chia sẻ: báo rõ,
+                 không tự tạo file riêng; trang vẫn tự tìm lại mỗi 60 giây. */
+              sharedNotReady = true;
+              renderAuthBar();
+              setSyncStatus("Sổ chung chưa sẵn sàng — cô Vân cần đăng nhập trước để tạo sổ chung.");
+              showOverlay("Sổ chung chưa sẵn sàng — cô Vân cần đăng nhập trước để tạo sổ chung. Trang sẽ tự thấy sổ chung ngay khi cô Vân đã tạo; thầy cũng có thể bấm “Dùng dữ liệu trên máy này” ở dưới để vào trang trước.");
+              startSharedPolling();
+              return null;
+            }
+            /* Cô Vân đăng nhập mà chưa có sổ chung: tạo mới — lấy dữ liệu từ
+               máy hiện tại; nếu máy đang trống mà file appDataFolder cũ còn
+               dữ liệu thì lấy dữ liệu cũ đó sang — rồi driveUpload tự chia sẻ
+               file cho thầy Nhi quyền chỉnh sửa. */
+            var local = collectLocalData();
+            if (dataMapHasContent(local)) {
+              return driveUpload().then(function () { startSharedPolling(); });
+            }
+            return driveFindLegacyFile().then(function (lf) {
+              if (!lf) return driveUpload();
+              return driveDownload(lf.id).then(function (legacyMap) {
+                if (legacyMap && dataMapHasContent(legacyMap)) applyRemoteData(legacyMap);
+                return driveUpload();
+              });
+            }).then(function () { startSharedPolling(); });
+          }).catch(function (e) {
+            if (e && e.message === "expired") return;
+            setSyncStatus("Chưa kiểm tra được sổ chung trên Drive — dữ liệu trên máy này vẫn dùng bình thường.");
           });
         }
 
@@ -6080,6 +6277,12 @@
         if (loginBtn) loginBtn.addEventListener("click", signIn);
         if (authLoginBtn) authLoginBtn.addEventListener("click", signIn);
         if (authLogoutBtn) authLogoutBtn.addEventListener("click", signOut);
+        if (reloadBtn) {
+          reloadBtn.addEventListener("click", function () {
+            setSyncStatus("Đang tải lại dữ liệu mới nhất từ sổ chung…");
+            checkSharedUpdates(true);
+          });
+        }
         if (localOnlyBtn) {
           localOnlyBtn.addEventListener("click", function () {
             enteredLocalOnly = true;
