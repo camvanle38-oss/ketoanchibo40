@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
       :root{
         --bg:#f6f2ea;
@@ -288,6 +289,63 @@
       .backup-status{margin-top:14px;font-size:14px;line-height:1.6;border-radius:11px;padding:12px 15px}
       .backup-status.ok{color:var(--green);font-weight:600;background:var(--green-soft);border:1px solid #bcdcc6}
       .backup-status.warn{color:var(--red);font-weight:600;background:var(--red-soft);border:1px solid #e3b8b8}
+
+      /* ---------- Đăng nhập Google & đồng bộ Drive ---------- */
+      #login-overlay{
+        position:fixed;inset:0;z-index:200;background:var(--bg);
+        display:flex;align-items:center;justify-content:center;padding:20px;
+      }
+      .login-card{
+        background:var(--surface);border:1px solid var(--line);border-radius:20px;
+        box-shadow:var(--shadow);padding:38px 36px;max-width:440px;width:100%;text-align:center;
+      }
+      .login-card .login-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+      .login-card h1{margin:8px 0 10px;font-size:27px;font-weight:800;line-height:1.25}
+      .login-card p{margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.65}
+      .btn-google{
+        display:inline-flex;align-items:center;justify-content:center;gap:11px;width:100%;
+        margin-top:24px;background:var(--red);border:1px solid var(--red-dark);color:#fff;
+        border-radius:12px;padding:13px 20px;font-size:15.5px;font-weight:700;min-height:3.1rem;
+        box-shadow:0 4px 12px rgba(158,27,27,.22);transition:background .15s ease;
+      }
+      .btn-google:hover{background:var(--red-dark)}
+      .btn-google .g-badge{
+        flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#fff;
+        display:inline-flex;align-items:center;justify-content:center;
+      }
+      .btn-google .g-badge svg{width:15px;height:15px}
+      .login-status{margin-top:16px;font-size:14px;line-height:1.6;border-radius:11px;padding:11px 14px;display:none}
+      .login-status.warn{color:var(--red);font-weight:600;background:var(--red-soft);border:1px solid #e3b8b8}
+      .login-status.info{color:#453829;background:var(--gold-soft);border:1px solid #e7d6a8}
+      .local-only-row{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
+      .local-only-btn{
+        background:none;border:none;color:var(--red-dark);font-size:14.5px;font-weight:700;
+        text-decoration:underline;text-underline-offset:3px;padding:6px 8px;min-height:2.25rem;
+      }
+      .local-only-btn:hover{color:var(--red)}
+      .local-only-note{margin-top:6px!important;font-size:13px!important}
+      /* Thanh tài khoản ở góc trên trang */
+      #auth-bar{
+        display:none;align-items:center;gap:8px 14px;flex-wrap:wrap;
+        max-width:1080px;margin:0 auto 14px;
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;
+        box-shadow:var(--shadow-sm);padding:10px 16px;
+      }
+      #auth-bar.show{display:flex}
+      #auth-info{font-size:14px;font-weight:600;color:var(--ink)}
+      #auth-info strong{color:var(--red-dark)}
+      #sync-status{font-size:13px;color:var(--ink-soft)}
+      #auth-bar .auth-spacer{flex:1}
+      .btn-auth{
+        border:1px solid var(--line);background:var(--surface);color:var(--red-dark);
+        border-radius:10px;padding:7px 15px;font-size:13.5px;font-weight:700;min-height:2.3rem;
+        transition:background .15s ease,border-color .15s ease;
+      }
+      .btn-auth:hover{background:var(--gold-soft);border-color:#d9c48d}
+      @media print{
+        #login-overlay{display:none!important}
+        #auth-bar{display:none!important}
+      }
 
       /* ---------- Dòng thứ, ngày tháng thực tế — góc trên bên phải ---------- */
       .top-date-row{
@@ -726,6 +784,34 @@
     </style>
   </head>
   <body>
+    <!-- Màn hình đăng nhập Google: chỉ hiện khi mở trang trên web (http/https);
+         mở file .html trực tiếp trên máy (file://) thì bỏ qua, vào thẳng trang. -->
+    <div id="login-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="login-kicker">Sổ sách Chi bộ</div>
+        <h1 id="login-title">Kế toán Chi bộ 4.0</h1>
+        <p>Đăng nhập bằng tài khoản Google của cô để trang tự tải dữ liệu đã lưu trên Google Drive về — đổi máy, đổi trình duyệt vẫn thấy đủ số liệu cũ.</p>
+        <button type="button" class="btn-google" id="google-login-btn">
+          <span class="g-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.2-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg></span>
+          Đăng nhập bằng Google
+        </button>
+        <p class="login-status" id="login-status" role="status"></p>
+        <div class="local-only-row">
+          <button type="button" class="local-only-btn" id="local-only-btn">Dùng dữ liệu trên máy này</button>
+          <p class="local-only-note">Vào trang không cần đăng nhập — chỉ dùng dữ liệu đã lưu trên máy / trình duyệt này, không đồng bộ qua Google Drive.</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Hiện màn hình đăng nhập ngay khi mở trên web để che trang từ đầu;
+      // mở file trên máy (file://) thì giữ nguyên, vào thẳng trang như cũ.
+      (function () {
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          var ov = document.getElementById("login-overlay");
+          if (ov) ov.style.display = "flex";
+        }
+      })();
+    </script>
     <header class="mobile-bar">
       <button class="menu-btn" id="menu-btn" aria-label="Mở menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -795,6 +881,13 @@
       </aside>
 
       <main>
+        <div id="auth-bar">
+          <span id="auth-info"></span>
+          <span id="sync-status" role="status"></span>
+          <span class="auth-spacer"></span>
+          <button type="button" class="btn-auth" id="auth-login-btn" style="display:none">Đăng nhập bằng Google</button>
+          <button type="button" class="btn-auth" id="auth-logout-btn" style="display:none">Đăng xuất</button>
+        </div>
         <div class="top-date-row">
           <span class="today-date" role="note" aria-label="Ngày tháng hôm nay">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -2576,6 +2669,17 @@
         document.getElementById("export-excel").addEventListener("click", function () {
           if (exportDoc) downloadExcel(exportDoc);
         });
+
+        /* Điểm móc cho đồng bộ Google Drive: nạp lại danh sách chứng từ từ
+           localStorage rồi vẽ lại mục Chứng từ — KHÔNG tải lại trang. */
+        window.__chiboReloadChungtu = function () {
+          try {
+            var r = window.localStorage.getItem(KEY);
+            var p = r ? JSON.parse(r) : [];
+            docs = Object.prototype.toString.call(p) === "[object Array]" ? p : [];
+          } catch (e) { docs = []; }
+          renderAll();
+        };
 
         renderAll();
       })();
@@ -4948,6 +5052,42 @@
 
         if (migrateDuaRows()) persist();
         if (migrateMemberRoles()) persist();
+
+        /* Điểm móc cho đồng bộ Google Drive: nạp lại toàn bộ dữ liệu sổ sách từ
+           localStorage vào DB (giữ nguyên tham chiếu DB mà mọi hàm đang dùng)
+           rồi vẽ lại các mục — KHÔNG tải lại trang. Dữ liệu nạp ở đây do chính
+           trang ghi ra (hoặc bản trên Drive của chính trang) nên đã đúng cấu
+           trúc; chỉ kiểm tra kiểu cơ bản như lúc mở trang. */
+        window.__chiboReloadSosach = function () {
+          var fresh = { doichieu: [], soquy: [], sothuchi: [], dangvien: [], dcTong: null, tonDau: { soquy: null, sothuchi: null }, duaVaoSo: {}, phiThang: {}, roleFixPhucDong: false };
+          try {
+            var r = window.localStorage.getItem(KEY);
+            var p = r ? JSON.parse(r) : null;
+            if (p && typeof p === "object") {
+              ["doichieu", "soquy", "sothuchi", "dangvien"].forEach(function (k) {
+                if (Object.prototype.toString.call(p[k]) === "[object Array]") fresh[k] = p[k];
+              });
+              if (p.dcTong && typeof p.dcTong === "object") fresh.dcTong = p.dcTong;
+              if (p.tonDau && typeof p.tonDau === "object") {
+                fresh.tonDau = { soquy: p.tonDau.soquy || null, sothuchi: p.tonDau.sothuchi || null };
+              }
+              if (p.duaVaoSo && typeof p.duaVaoSo === "object") fresh.duaVaoSo = p.duaVaoSo;
+              if (p.phiThang && typeof p.phiThang === "object") fresh.phiThang = p.phiThang;
+              if (p.roleFixPhucDong === true) fresh.roleFixPhucDong = true;
+            }
+          } catch (e) {}
+          DB.doichieu = fresh.doichieu;
+          DB.soquy = fresh.soquy;
+          DB.sothuchi = fresh.sothuchi;
+          DB.dangvien = fresh.dangvien;
+          DB.dcTong = fresh.dcTong;
+          DB.tonDau = fresh.tonDau;
+          DB.duaVaoSo = fresh.duaVaoSo;
+          DB.phiThang = fresh.phiThang;
+          DB.roleFixPhucDong = fresh.roleFixPhucDong;
+          renderAll2();
+        };
+
         renderAll2();
       })();
     </script>
@@ -5257,6 +5397,11 @@
           b.addEventListener("click", renderHop);
         });
 
+        /* Điểm móc cho đồng bộ Google Drive: renderHop tự đọc lại danh sách
+           Đảng viên từ localStorage mỗi lần gọi nên chỉ cần gọi lại là danh
+           sách họp cập nhật theo dữ liệu mới — KHÔNG tải lại trang. */
+        window.__chiboReloadHop = function () { renderHop(); };
+
         renderHop();
       })();
     </script>
@@ -5511,6 +5656,430 @@
             }
             if (rep && rep.text) showStatus(rep.text, true);
           } catch (e) {}
+        }
+      })();
+    </script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ================================================================
+           Đăng nhập Google + đồng bộ dữ liệu lên Google Drive
+           - Client ID là mã công khai, gắn trực tiếp vào trang.
+           - Dữ liệu đồng bộ: toàn bộ khóa localStorage bắt đầu bằng "chibo_",
+             đóng gói vào file "ke-toan-chi-bo-40-data.json" trong thư mục
+             appDataFolder của CHÍNH tài khoản đang đăng nhập — tài khoản khác
+             đăng nhập chỉ thấy dữ liệu của chính họ, không thấy dữ liệu này.
+           - LOG_URL: địa chỉ nhận nhật kí đăng nhập (Apps Script). Để trống
+             thì bỏ qua, không gửi, không báo lỗi; gắn URL thật ở bản sau.
+           ================================================================ */
+        var GOOGLE_CLIENT_ID = "993464479495-4ibi1tk2efqik9buhkem9h0hod6i2u7v.apps.googleusercontent.com";
+        var GOOGLE_SCOPE = "openid email profile https://www.googleapis.com/auth/drive.appdata";
+        var DRIVE_FILE_NAME = "ke-toan-chi-bo-40-data.json";
+        var LOG_URL = "";
+
+        var isWeb = window.location.protocol === "http:" || window.location.protocol === "https:";
+        var overlay = document.getElementById("login-overlay");
+        var loginBtn = document.getElementById("google-login-btn");
+        var localOnlyBtn = document.getElementById("local-only-btn");
+        var loginStatus = document.getElementById("login-status");
+        var authBar = document.getElementById("auth-bar");
+        var authInfo = document.getElementById("auth-info");
+        var syncStatus = document.getElementById("sync-status");
+        var authLoginBtn = document.getElementById("auth-login-btn");
+        var authLogoutBtn = document.getElementById("auth-logout-btn");
+
+        var accessToken = null;
+        var tokenExpiresAt = 0;
+        var currentUser = null; /* {name, email} */
+        var tokenClient = null;
+        var driveFileId = null;
+        var syncTimer = null;
+        var applyingRemote = false; /* đang ghi dữ liệu từ Drive xuống — không đẩy ngược lên */
+        var enteredLocalOnly = false;
+
+        /* ---------- Giao diện trạng thái đăng nhập ---------- */
+        function showLoginStatus(msg, kind) {
+          if (!loginStatus) return;
+          loginStatus.textContent = msg;
+          loginStatus.className = "login-status " + (kind || "info");
+          loginStatus.style.display = "block";
+        }
+        function hideOverlay() { if (overlay) overlay.style.display = "none"; }
+        function showOverlay(msg) {
+          if (!overlay || !isWeb) return;
+          overlay.style.display = "flex";
+          if (msg) showLoginStatus(msg, "warn");
+        }
+        function setSyncStatus(msg) { if (syncStatus) syncStatus.textContent = msg || ""; }
+        function renderAuthBar() {
+          if (!authBar) return;
+          authBar.classList.add("show");
+          if (currentUser && accessToken) {
+            authInfo.innerHTML = "Đã đăng nhập: <strong></strong>";
+            authInfo.querySelector("strong").textContent = (currentUser.name || "") + " (" + (currentUser.email || "") + ")";
+            authLoginBtn.style.display = "none";
+            authLogoutBtn.style.display = "";
+          } else if (!isWeb) {
+            authInfo.textContent = "Đang mở file trên máy — dữ liệu lưu trên máy này.";
+            authLoginBtn.style.display = "none";
+            authLogoutBtn.style.display = "none";
+            setSyncStatus("");
+          } else {
+            authInfo.textContent = enteredLocalOnly
+              ? "Đang dùng dữ liệu trên máy này (chưa đăng nhập Google)."
+              : "Chưa đăng nhập.";
+            authLoginBtn.style.display = "";
+            authLogoutBtn.style.display = "none";
+            setSyncStatus("");
+          }
+        }
+
+        /* ---------- Dữ liệu trên máy: gom / kiểm tra nội dung / áp dữ liệu Drive ---------- */
+        function collectLocalData() {
+          var out = {};
+          try {
+            for (var i = 0; i < window.localStorage.length; i++) {
+              var k = window.localStorage.key(i);
+              if (k && k.indexOf("chibo_") === 0) out[k] = window.localStorage.getItem(k);
+            }
+          } catch (e) {}
+          return out;
+        }
+        function dataMapHasContent(map) {
+          if (!map || typeof map !== "object") return false;
+          var keys = Object.keys(map);
+          for (var i = 0; i < keys.length; i++) {
+            var raw = map[keys[i]];
+            if (raw == null) continue;
+            var v = raw;
+            if (typeof raw === "string") {
+              try { v = JSON.parse(raw); } catch (e) { if (raw.length > 2) return true; continue; }
+            }
+            if (Object.prototype.toString.call(v) === "[object Array]") {
+              if (v.length) return true;
+              continue;
+            }
+            if (v && typeof v === "object") {
+              var arrKeys = ["doichieu", "soquy", "sothuchi", "dangvien"];
+              for (var j = 0; j < arrKeys.length; j++) {
+                if (Object.prototype.toString.call(v[arrKeys[j]]) === "[object Array]" && v[arrKeys[j]].length) return true;
+              }
+              if (v.dcTong) return true;
+              if (v.phiThang && Object.keys(v.phiThang).length) return true;
+              if (v.duaVaoSo && Object.keys(v.duaVaoSo).length) return true;
+              if (v.tonDau && (v.tonDau.soquy || v.tonDau.sothuchi)) return true;
+            }
+          }
+          return false;
+        }
+        function reloadAllViews() {
+          /* Các điểm móc do từng mục tự đăng ký: nạp lại dữ liệu từ localStorage
+             vào bộ nhớ của mục đó rồi vẽ lại — trang không tải lại. */
+          try { if (window.__chiboReloadSosach) window.__chiboReloadSosach(); } catch (e) {}
+          try { if (window.__chiboReloadChungtu) window.__chiboReloadChungtu(); } catch (e) {}
+          try { if (window.__chiboReloadHop) window.__chiboReloadHop(); } catch (e) {}
+        }
+        function applyRemoteData(map) {
+          applyingRemote = true;
+          try {
+            var oldKeys = [];
+            for (var i = 0; i < window.localStorage.length; i++) {
+              var k = window.localStorage.key(i);
+              if (k && k.indexOf("chibo_") === 0) oldKeys.push(k);
+            }
+            oldKeys.forEach(function (k) { window.localStorage.removeItem(k); });
+            Object.keys(map).forEach(function (k) {
+              if (k.indexOf("chibo_") !== 0) return;
+              var v = map[k];
+              window.localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
+            });
+          } catch (e) {}
+          reloadAllViews();
+          /* Các lần lưu phát sinh trong lúc vẽ lại (trang tự gieo số liệu) vẫn
+             thuộc đợt áp dữ liệu này — giữ cờ thêm một nhịp rồi mới tắt. */
+          setTimeout(function () { applyingRemote = false; }, 120);
+        }
+
+        /* ---------- Móc vào đúng chỗ trang lưu dữ liệu ----------
+           Mọi lần trang ghi vào localStorage (các hàm persist của từng mục và
+           nút Khôi phục dữ liệu đều đi qua localStorage.setItem) đều chạy qua
+           đây: nếu khóa bắt đầu bằng "chibo_" và đang đăng nhập Google thì hẹn
+           đẩy lên Drive sau 2 giây (nhiều lần ghi liên tiếp chỉ đẩy một lần). */
+        var origSetItem = Storage.prototype.setItem;
+        var origRemoveItem = Storage.prototype.removeItem;
+        Storage.prototype.setItem = function (key, value) {
+          var r = origSetItem.apply(this, arguments);
+          if (this === window.localStorage && typeof key === "string" && key.indexOf("chibo_") === 0) scheduleDriveSync();
+          return r;
+        };
+        Storage.prototype.removeItem = function (key) {
+          var r = origRemoveItem.apply(this, arguments);
+          if (this === window.localStorage && typeof key === "string" && key.indexOf("chibo_") === 0) scheduleDriveSync();
+          return r;
+        };
+        function scheduleDriveSync() {
+          if (!accessToken || applyingRemote) return;
+          if (syncTimer) clearTimeout(syncTimer);
+          syncTimer = setTimeout(function () {
+            syncTimer = null;
+            driveUpload().catch(function () {});
+          }, 2000);
+        }
+
+        /* ---------- Google Identity Services ---------- */
+        function googleReady() {
+          return !!(window.google && window.google.accounts && window.google.accounts.oauth2);
+        }
+        function waitForGoogle(cb) {
+          if (googleReady()) { cb(true); return; }
+          var waited = 0;
+          var t = setInterval(function () {
+            if (googleReady()) { clearInterval(t); cb(true); return; }
+            waited += 250;
+            if (waited >= 6000) { clearInterval(t); cb(false); }
+          }, 250);
+        }
+        function signIn() {
+          if (!isWeb) return;
+          waitForGoogle(function (ok) {
+            if (!ok) {
+              showLoginStatus("Chưa tải được thư viện Google — cô kiểm tra lại mạng rồi bấm đăng nhập lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.", "warn");
+              return;
+            }
+            try {
+              if (!tokenClient) {
+                tokenClient = window.google.accounts.oauth2.initTokenClient({
+                  client_id: GOOGLE_CLIENT_ID,
+                  scope: GOOGLE_SCOPE,
+                  callback: onTokenResponse,
+                  error_callback: function () {
+                    showLoginStatus("Đăng nhập Google chưa thành công. Cô thử lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.", "warn");
+                  }
+                });
+              }
+              tokenClient.requestAccessToken({ prompt: "" });
+            } catch (e) {
+              showLoginStatus("Chưa mở được cửa sổ đăng nhập Google. Cô thử lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.", "warn");
+            }
+          });
+        }
+        function onTokenResponse(resp) {
+          if (!resp || resp.error || !resp.access_token) {
+            showLoginStatus("Đăng nhập Google chưa thành công. Cô thử lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.", "warn");
+            return;
+          }
+          accessToken = resp.access_token;
+          tokenExpiresAt = Date.now() + (Number(resp.expires_in) || 3600) * 1000;
+          afterSignIn();
+        }
+        function signOut() {
+          var tk = accessToken;
+          accessToken = null;
+          tokenExpiresAt = 0;
+          currentUser = null;
+          driveFileId = null;
+          if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+          if (tk && googleReady() && window.google.accounts.oauth2.revoke) {
+            try { window.google.accounts.oauth2.revoke(tk, function () {}); } catch (e) {}
+          }
+          /* Chỉ xóa phiên đăng nhập — dữ liệu trên máy giữ nguyên. */
+          renderAuthBar();
+        }
+
+        /* ---------- Sau khi đăng nhập: lấy hồ sơ, ghi nhật kí, đồng bộ Drive ---------- */
+        function vnTimeString(d) {
+          var parts = {};
+          try {
+            new Intl.DateTimeFormat("vi-VN", {
+              timeZone: "Asia/Ho_Chi_Minh", hourCycle: "h23",
+              day: "2-digit", month: "2-digit", year: "numeric",
+              hour: "2-digit", minute: "2-digit", second: "2-digit"
+            }).formatToParts(d).forEach(function (p) { parts[p.type] = p.value; });
+          } catch (e) { parts = {}; }
+          function p2(n) { return (n < 10 ? "0" : "") + n; }
+          if (!parts.day) {
+            return p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear() + " " +
+              p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds());
+          }
+          return parts.day + "/" + parts.month + "/" + parts.year + " " + parts.hour + ":" + parts.minute + ":" + parts.second;
+        }
+        function logSignIn() {
+          if (!LOG_URL) return; /* Chưa gắn URL nhật kí thì bỏ qua, không báo lỗi */
+          try {
+            fetch(LOG_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                time: vnTimeString(new Date()),
+                email: currentUser ? currentUser.email : "",
+                name: currentUser ? currentUser.name : "",
+                action: "Đăng nhập"
+              })
+            }).catch(function () {});
+          } catch (e) {}
+        }
+        function afterSignIn() {
+          fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+            headers: { Authorization: "Bearer " + accessToken }
+          }).then(function (res) {
+            if (res.status === 401) { handleExpired(); throw new Error("expired"); }
+            return res.json();
+          }).then(function (info) {
+            currentUser = { name: (info && info.name) || "", email: (info && info.email) || "" };
+            enteredLocalOnly = false;
+            renderAuthBar();
+            hideOverlay();
+            setSyncStatus("Đang kiểm tra dữ liệu trên Google Drive…");
+            logSignIn();
+            initialDriveSync();
+          }).catch(function (e) {
+            if (e && e.message === "expired") return;
+            /* Có token nhưng chưa lấy được hồ sơ (mạng chập chờn): vẫn cho vào
+               trang, phần đồng bộ sẽ thử lại ở lần lưu dữ liệu kế tiếp. */
+            currentUser = { name: "", email: "" };
+            renderAuthBar();
+            hideOverlay();
+            setSyncStatus("Đã đăng nhập Google — đang chờ đồng bộ Drive.");
+            initialDriveSync();
+          });
+        }
+
+        /* ---------- Drive: tìm / tải xuống / tải lên file dữ liệu ---------- */
+        function driveFetch(url, options) {
+          options = options || {};
+          options.headers = options.headers || {};
+          options.headers.Authorization = "Bearer " + accessToken;
+          return fetch(url, options).then(function (res) {
+            if (res.status === 401) { handleExpired(); throw new Error("expired"); }
+            return res;
+          });
+        }
+        function handleExpired() {
+          accessToken = null;
+          tokenExpiresAt = 0;
+          currentUser = null;
+          driveFileId = null;
+          if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+          renderAuthBar();
+          /* Hiện lại màn hình đăng nhập kèm nút đăng nhập (vẫn có lối vào bằng
+             dữ liệu trên máy ở ngay dưới nút). */
+          showOverlay("Phiên đăng nhập Google đã hết hạn. Cô đăng nhập lại để tiếp tục đồng bộ dữ liệu lên Drive.");
+        }
+        function driveFindFile() {
+          var q = encodeURIComponent("name = '" + DRIVE_FILE_NAME + "'");
+          return driveFetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=" + q + "&fields=" + encodeURIComponent("files(id,name,modifiedTime)"))
+            .then(function (res) { return res.json(); })
+            .then(function (j) {
+              var files = (j && j.files) || [];
+              return files.length ? files[0] : null;
+            });
+        }
+        function driveDownload(id) {
+          return driveFetch("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(id) + "?alt=media")
+            .then(function (res) { return res.text(); })
+            .then(function (text) {
+              var parsed = null;
+              try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
+              if (!parsed || typeof parsed !== "object") return null;
+              var map = (parsed.data && typeof parsed.data === "object") ? parsed.data : parsed;
+              return map;
+            });
+        }
+        function driveUpload() {
+          if (!accessToken) return Promise.resolve();
+          if (tokenExpiresAt && Date.now() > tokenExpiresAt) { handleExpired(); return Promise.resolve(); }
+          setSyncStatus("Đang đồng bộ lên Google Drive…");
+          var payload = JSON.stringify({
+            app: "Ke toan Chi bo 4.0",
+            version: 1,
+            updatedAt: new Date().toISOString(),
+            data: collectLocalData()
+          });
+          function doUpdate(id) {
+            return driveFetch("https://www.googleapis.com/upload/drive/v3/files/" + encodeURIComponent(id) + "?uploadType=media", {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: payload
+            }).then(function (res) {
+              if (!res.ok) throw new Error("upload-failed");
+              driveFileId = id;
+              setSyncStatus("Đã đồng bộ lên Drive lúc " + vnTimeString(new Date()) + ".");
+            });
+          }
+          function doCreate() {
+            var form = new FormData();
+            form.append("metadata", new Blob([JSON.stringify({ name: DRIVE_FILE_NAME, parents: ["appDataFolder"] })], { type: "application/json" }));
+            form.append("file", new Blob([payload], { type: "application/json" }));
+            return driveFetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id", {
+              method: "POST",
+              body: form
+            }).then(function (res) { return res.json(); }).then(function (j) {
+              if (j && j.id) driveFileId = j.id;
+              setSyncStatus("Đã đồng bộ lên Drive lúc " + vnTimeString(new Date()) + ".");
+            });
+          }
+          var chain = driveFileId ? doUpdate(driveFileId) : driveFindFile().then(function (f) {
+            return f ? doUpdate(f.id) : doCreate();
+          });
+          return chain.catch(function (e) {
+            if (e && e.message === "expired") return;
+            setSyncStatus("Chưa đồng bộ được lên Drive — dữ liệu vẫn lưu trên máy này, trang sẽ thử lại ở lần sửa kế tiếp.");
+          });
+        }
+        function initialDriveSync() {
+          driveFindFile().then(function (f) {
+            var local = collectLocalData();
+            var localHas = dataMapHasContent(local);
+            if (!f) {
+              /* Chưa có file trên Drive: máy có dữ liệu thì tải lên làm bản đầu tiên */
+              if (localHas) return driveUpload();
+              setSyncStatus("Đã đăng nhập — Drive và máy đều chưa có dữ liệu.");
+              return null;
+            }
+            driveFileId = f.id;
+            return driveDownload(f.id).then(function (remoteMap) {
+              if (remoteMap && dataMapHasContent(remoteMap)) {
+                applyRemoteData(remoteMap);
+                setSyncStatus("Đã tải dữ liệu từ Google Drive về máy này.");
+              } else if (localHas) {
+                /* File trên Drive trống / không đọc được mà máy có dữ liệu:
+                   giữ dữ liệu trên máy và tải lên làm bản chuẩn, không ghi đè mất. */
+                return driveUpload();
+              } else {
+                setSyncStatus("Đã đăng nhập — chưa có dữ liệu nào để đồng bộ.");
+              }
+              return null;
+            });
+          }).catch(function (e) {
+            if (e && e.message === "expired") return;
+            setSyncStatus("Chưa kiểm tra được dữ liệu trên Drive — dữ liệu trên máy này vẫn dùng bình thường.");
+          });
+        }
+
+        /* ---------- Sự kiện ---------- */
+        if (loginBtn) loginBtn.addEventListener("click", signIn);
+        if (authLoginBtn) authLoginBtn.addEventListener("click", signIn);
+        if (authLogoutBtn) authLogoutBtn.addEventListener("click", signOut);
+        if (localOnlyBtn) {
+          localOnlyBtn.addEventListener("click", function () {
+            enteredLocalOnly = true;
+            hideOverlay();
+            renderAuthBar();
+          });
+        }
+        /* Mở file .html trên máy (file://): bỏ qua màn hình đăng nhập, vào thẳng
+           trang như cũ — thanh tài khoản chỉ ghi chú dữ liệu lưu trên máy. */
+        renderAuthBar();
+        if (isWeb) {
+          /* Thư viện Google không tải được (mất mạng) thì báo rõ trên màn hình
+             đăng nhập và vẫn còn lối “Dùng dữ liệu trên máy này” để vào trang. */
+          waitForGoogle(function (ok) {
+            if (!ok && overlay && overlay.style.display !== "none" && !accessToken) {
+              showLoginStatus("Chưa tải được thư viện Google (có thể do mất mạng). Cô bấm “Dùng dữ liệu trên máy này” ở dưới để vào trang trước — dữ liệu vẫn lưu trên máy này như cũ.", "warn");
+            }
+          });
         }
       })();
     </script>
