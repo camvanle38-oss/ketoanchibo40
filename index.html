@@ -269,6 +269,10 @@
       #doc-baocao td[data-sys]{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       #doc-baocao td[data-sys]:focus{outline:2px solid var(--gold-bright);outline-offset:-2px;background:#fffbe9}
       #doc-baocao [data-sys="chinop"]:focus{outline:2px solid var(--gold-bright);outline-offset:1px;background:#fffbe9}
+      /* Báo cáo BC01-TCĐ: các ô số tiền do nút “Lấy dữ liệu hệ thống” điền theo kỳ báo cáo,
+         sửa tay được như các ô của mẫu Báo cáo thu – chi hiện có */
+      #doc-bc01 td[data-bc01]{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+      #doc-bc01 td[data-bc01]:focus{outline:2px solid var(--gold-bright);outline-offset:-2px;background:#fffbe9}
       /* Biên bản đối chiếu ba bên: các ô số liệu hệ thống do nút “Lấy dữ liệu hệ thống” điền;
          ô Tiền mặt thực tế (data-manual) không có trong danh sách điền — cô điền tay sau khi đếm tiền thật */
       #doc-doichieu td[data-dc]{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1561,7 +1565,7 @@
         <section class="view" id="view-baocao">
           <div class="view-head">
             <h2>Báo cáo thu – chi</h2>
-            <p>Tổng hợp thu – chi theo kỳ báo cáo để trình Bí thư ký. Trước khi trình, Kế toán và Thủ quỹ đối chiếu: số tồn trên sổ thu – chi, số tồn sổ quỹ và tiền mặt thực tế thầy Nhi đang giữ phải khớp nhau. Bấm nút “Lấy dữ liệu hệ thống” bên dưới để trang tự điền số liệu từ Sổ quỹ, Sổ thu – chi và mục Đối chiếu Cổng vào cả mẫu Báo cáo thu – chi và mẫu Biên bản đối chiếu ba bên ở dưới, không phải gõ tay từng số; riêng ô Tiền mặt thực tế trong Biên bản đối chiếu vẫn để trống để điền tay sau khi đếm tiền thật.</p>
+            <p>Tổng hợp thu – chi theo kỳ báo cáo để trình Bí thư ký. Trước khi trình, Kế toán và Thủ quỹ đối chiếu: số tồn trên sổ thu – chi, số tồn sổ quỹ và tiền mặt thực tế thầy Nhi đang giữ phải khớp nhau. Bấm nút “Lấy dữ liệu hệ thống” bên dưới để trang tự điền số liệu từ Sổ quỹ, Sổ thu – chi và mục Đối chiếu Cổng vào cả mẫu Báo cáo thu – chi và mẫu Biên bản đối chiếu ba bên ở dưới, không phải gõ tay từng số; riêng ô Tiền mặt thực tế trong Biên bản đối chiếu vẫn để trống để điền tay sau khi đếm tiền thật. Mẫu Báo cáo thu, chi tài chính BC01-TCĐ ở giữa trang dùng chung Kỳ báo cáo và nút “Lấy dữ liệu hệ thống” này, số liệu phân theo đúng cấu trúc cột thu – chi của sổ S01-TCĐ.</p>
           </div>
           <div class="doc-toolbar">
             <h3>Mẫu Báo cáo thu – chi quỹ Chi bộ</h3>
@@ -1607,6 +1611,58 @@
               <div class="sign-cell"><div class="sign-role">Giám sát</div><div class="sign-note">(Ký, ghi rõ họ tên)</div><div class="sign-space"></div><p>Phạm Văn Khá</p></div>
               <div class="sign-cell"><div class="sign-role">Kế toán</div><div class="sign-note">(Ký, ghi rõ họ tên)</div><div class="sign-space"></div><p>Lê Thị Cẩm Vân</p></div>
               <div class="sign-cell"><div class="sign-role">Thủ quỹ</div><div class="sign-note">(Ký, ghi rõ họ tên)</div><div class="sign-space"></div><p>Trần Vĩnh Thiên Nhi</p></div>
+            </div>
+          </div>
+
+          <div class="doc-toolbar">
+            <h3>Báo cáo thu, chi tài chính — Mẫu BC01-TCĐ</h3>
+            <div class="btn-row">
+              <button class="btn" id="bc01-word-btn" type="button">Tải Word (.doc)</button>
+              <button class="btn" id="bc01-excel-btn" type="button">Tải Excel (.xlsx)</button>
+              <button class="btn solid" data-print="doc-bc01">In BC01-TCĐ (A4)</button>
+            </div>
+          </div>
+          <p class="note-line">Cấu trúc theo sổ S01-TCĐ; khi có mẫu BC01-TCĐ chính thức sẽ đồng bộ lại. Mẫu này dùng chung Kỳ báo cáo và nút “Lấy dữ liệu hệ thống” ở trên: số dư đầu kỳ tính đến trước ngày bắt đầu kỳ, thu – chi trong kỳ cộng theo từng nhóm của sổ S01-TCĐ; các ô số tiền sửa tay được sau khi lấy dữ liệu.</p>
+          <div class="doc doc-baocao" id="doc-bc01">
+            <div class="doc-meta">
+              <div class="doc-org" style="text-align:left">
+                Đảng bộ Tiểu học Tân Huề<br />
+                <span class="org-line2">Chi bộ Tiểu học Tân Bình 2</span>
+              </div>
+              <div class="mau-so"><strong>Mẫu số BC01-TCĐ</strong></div>
+            </div>
+            <h4 class="doc-title">Báo cáo thu, chi tài chính</h4>
+            <p class="doc-sub">Kỳ báo cáo: từ ngày <span id="bc01-from-text">....................</span> đến ngày <span id="bc01-to-text">....................</span></p>
+            <p class="doc-sub">Đơn vị tính: đồng</p>
+            <table class="report-table" style="width:100%;border-collapse:collapse;font-size:15px">
+              <thead>
+                <tr>
+                  <th style="border:1px solid #333;padding:7px 10px;text-align:left">Nội dung</th>
+                  <th style="border:1px solid #333;padding:7px 10px;text-align:right">Số tiền (đ)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="border:1px solid #333;padding:7px 10px;font-weight:700">I. Số dư đầu kỳ</td><td style="border:1px solid #333;padding:7px 10px;font-weight:700" data-bc01="dauky" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;font-weight:700" colspan="2">II. Thu trong kỳ</td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;padding-left:26px">Đảng phí trích giữ lại tại Chi bộ</td><td style="border:1px solid #333;padding:7px 10px" data-bc01="thudp" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;padding-left:26px">Kinh phí được cấp</td><td style="border:1px solid #333;padding:7px 10px" data-bc01="thucap" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;padding-left:26px">Thu khác</td><td style="border:1px solid #333;padding:7px 10px" data-bc01="thukhac" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;font-weight:700">Tổng thu trong kỳ</td><td style="border:1px solid #333;padding:7px 10px;font-weight:700" data-bc01="tongthu" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;font-weight:700" colspan="2">III. Chi trong kỳ</td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;padding-left:26px">Báo, tạp chí</td><td style="border:1px solid #333;padding:7px 10px" data-bc01="chibao" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;padding-left:26px">Đại hội</td><td style="border:1px solid #333;padding:7px 10px" data-bc01="chidaihoi" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;padding-left:26px">Khen thưởng</td><td style="border:1px solid #333;padding:7px 10px" data-bc01="chikhenthuong" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;padding-left:26px">Chi hỗ trợ</td><td style="border:1px solid #333;padding:7px 10px" data-bc01="chihotro" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;padding-left:26px">PC cấp ủy</td><td style="border:1px solid #333;padding:7px 10px" data-bc01="chipccapuy" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;padding-left:26px">Chi khác</td><td style="border:1px solid #333;padding:7px 10px" data-bc01="chikhac" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;font-weight:700">Tổng chi trong kỳ</td><td style="border:1px solid #333;padding:7px 10px;font-weight:700" data-bc01="tongchi" contenteditable="true"></td></tr>
+                <tr><td style="border:1px solid #333;padding:7px 10px;font-weight:700">IV. Số dư cuối kỳ</td><td style="border:1px solid #333;padding:7px 10px;font-weight:700" data-bc01="cuoiky" contenteditable="true"></td></tr>
+              </tbody>
+            </table>
+            <p class="date-line">Tân Long, ngày <span id="bc01-sign-d"><span class="dots w60"></span></span> tháng <span id="bc01-sign-m"><span class="dots w60"></span></span> năm <span id="bc01-sign-y"><span class="dots w60"></span></span></p>
+            <div class="sign-row">
+              <div class="sign-cell"><div class="sign-role">Bí thư Chi bộ</div><div class="sign-note">(Ký, ghi rõ họ tên)</div><div class="sign-space"></div><p>Nguyễn Thị Hồng Thủy</p></div>
+              <div class="sign-cell"><div class="sign-role">Kế toán</div><div class="sign-note">(Ký, ghi rõ họ tên)</div><div class="sign-space"></div><p>Lê Thị Cẩm Vân</p></div>
             </div>
           </div>
 
@@ -1730,18 +1786,19 @@
               <div class="export-status" id="pack-thuquy-status" role="status"></div>
             </div>
             <div class="export-card">
-              <h3>Bộ biểu mẫu Kế toán — 8 sheet</h3>
+              <h3>Bộ biểu mẫu Kế toán — 9 sheet</h3>
               <p>Đầu mỗi sheet ghi CHI BỘ TIỂU HỌC TÂN BÌNH 2. Gồm các phần chính:</p>
               <ul>
                 <li>Sổ thu – chi tổng hợp của Kế toán</li>
                 <li>Theo dõi đảng phí trích giữ lại tại Chi bộ</li>
                 <li>Báo cáo thu – chi theo kỳ trình Bí thư ký</li>
                 <li>Sổ thu, chi tài chính S01-TCĐ (phân cột thu – chi theo mẫu quy định)</li>
+                <li>Báo cáo thu, chi tài chính BC01-TCĐ theo cấu trúc sổ S01-TCĐ</li>
                 <li>Bảng tra cứu khoản chi và định mức Quy chế</li>
               </ul>
               <button class="btn-export-pack" id="btn-pack-ketoan" type="button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-                Tải file Excel Kế toán (8 sheet)
+                Tải file Excel Kế toán (9 sheet)
               </button>
               <div class="export-status" id="pack-ketoan-status" role="status"></div>
             </div>
@@ -5273,6 +5330,7 @@
           renderDangvien();
           renderPhiThang();
           fillDoiChieu();
+          if (typeof fillBC01Cells === "function") fillBC01Cells();
           renderBaocaoPeriod();
         }
 
@@ -5807,14 +5865,15 @@
             "7. Sổ chứng từ chi: theo dõi Phiếu chi và tình trạng chứng từ gốc.",
             "8. Báo cáo thu chi, Kiểm quỹ đối chiếu, Bàn giao quỹ: dùng khi báo cáo kỳ, kiểm quỹ và bàn giao quỹ."
           ] : [
-            "Bộ biểu mẫu này gồm 8 sheet, xuất từ trang Kế toán Chi bộ 4.0, số liệu tự điền từ các mục Đối chiếu Cổng, Sổ quỹ, Sổ thu – chi, Đảng viên và Chứng từ đã nhập trên trang.",
+            "Bộ biểu mẫu này gồm 9 sheet, xuất từ trang Kế toán Chi bộ 4.0, số liệu tự điền từ các mục Đối chiếu Cổng, Sổ quỹ, Sổ thu – chi, Đảng viên và Chứng từ đã nhập trên trang.",
             "1. DS đảng viên & mức đóng: danh sách đảng viên và mức đảng phí tháng.",
             "2. Đối chiếu thu trên Cổng: số tổng chép từ bảng tổng hợp trên Cổng sau mỗi đợt thu.",
             "3. Sổ theo dõi thu-chi: sổ tổng hợp thu – chi của Kế toán; cột Tồn = Số dư đầu kỳ + Đảng phí tháng trên Cổng + Thu khác − Chi.",
             "4. Báo cáo tài chính đảng: tổng hợp kỳ báo cáo trình Bí thư ký.",
             "5. Biên bản đối chiếu: đối chiếu ba bên Bí thư — Kế toán — Thủ quỹ.",
             "6. Theo dõi nộp tiền: theo dõi phần trích nộp cấp trên và phần giữ lại tại Chi bộ theo tháng.",
-            "7. S01-TCĐ Sổ thu chi: sổ thu, chi tài chính theo Mẫu S01-TCĐ — thu phân cột Đảng phí / Kinh phí được cấp / Thu khác theo Nguồn thu của từng dòng, chi phân cột theo Khoản chi."
+            "7. S01-TCĐ Sổ thu chi: sổ thu, chi tài chính theo Mẫu S01-TCĐ — thu phân cột Đảng phí / Kinh phí được cấp / Thu khác theo Nguồn thu của từng dòng, chi phân cột theo Khoản chi.",
+            "8. BC01-TCĐ Báo cáo thu, chi tài chính: báo cáo thu, chi theo quý, năm gửi cấp ủy cấp trên trực tiếp (Hướng dẫn 21-HD/VPTW), cấu trúc theo sổ S01-TCĐ — Số dư đầu kỳ; Thu trong kỳ (Đảng phí trích giữ lại / Kinh phí được cấp / Thu khác); Chi trong kỳ (Báo, tạp chí / Đại hội / Khen thưởng / Chi hỗ trợ / PC cấp ủy / Chi khác); Số dư cuối kỳ. Số liệu tính theo Kỳ báo cáo đang chọn ở mục Báo cáo."
           ];
           lines.forEach(function (ln, i) { sRow(sh, i === 0 ? 34 : 21, [cT(ln, i === 0 ? 7 : 0)]); });
           return sh;
@@ -5898,6 +5957,38 @@
           var bpk = getBaocaoPeriod();
           sHead(sh, title, "Kỳ báo cáo: từ ngày " + fmtDate(bpk.from) + " đến ngày " + fmtDate(bpk.to), orgFull);
           packBaoCaoRows(sh);
+          sSign(sh, [{ label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 1, to: 1 }, { label: "KẾ TOÁN", name: "Lê Thị Cẩm Vân", from: 2, to: 2 }]);
+          return sh;
+        }
+        /* Sheet BC01-TCĐ — Báo cáo thu, chi tài chính theo quý, năm (Hướng dẫn
+           21-HD/VPTW), cấu trúc theo sổ S01-TCĐ: số liệu tính bằng bc01Compute
+           theo đúng Kỳ báo cáo đang chọn ở mục Báo cáo (số dư đầu kỳ tính đến
+           trước ngày bắt đầu kỳ; thu – chi trong kỳ cộng theo từng nhóm thu /
+           cột chi của S01-TCĐ, lấy theo Sổ thu – chi của Kế toán); các dòng
+           Tổng thu / Tổng chi / Số dư cuối kỳ là CÔNG THỨC trong sheet kèm giá
+           trị đã tính sẵn. Dùng cho cả nút Tải Excel riêng ở mẫu BC01-TCĐ và
+           sheet thêm vào bộ biểu mẫu Kế toán ở mục Xuất file Excel. */
+        function packBC01Sheet(sheetName) {
+          var per = getBaocaoPeriod();
+          var d = bc01Compute("sothuchi", per);
+          var sh = newSheet(sheetName || "BC01-TCĐ Báo cáo thu chi", [76, 24], false);
+          sHead(sh, "BÁO CÁO THU, CHI TÀI CHÍNH", "Mẫu số BC01-TCĐ — Kỳ báo cáo: từ ngày " + fmtDate(per.from) + " đến ngày " + fmtDate(per.to) + " — Đơn vị tính: đồng", true);
+          sTableHead(sh, ["Nội dung", "Số tiền (đ)"]);
+          var rDau = sRow(sh, 22, [cT("I. Số dư đầu kỳ", 7), cN(d.open, 9)]);
+          sRow(sh, 22, [cT("II. Thu trong kỳ", 7), cT("", 8)]);
+          var rDP = sRow(sh, 21, [cT("Đảng phí trích giữ lại tại Chi bộ", 6), cN(d.thuDP)]);
+          var rCap = sRow(sh, 21, [cT("Kinh phí được cấp", 6), cN(d.thuCap)]);
+          var rTK = sRow(sh, 21, [cT("Thu khác", 6), cN(d.thuKhac)]);
+          var rTThu = sRow(sh, 22, [cT("Tổng thu trong kỳ", 7), cF("B" + rDP + "+B" + rCap + "+B" + rTK, d.tongThu, 9)]);
+          sRow(sh, 22, [cT("III. Chi trong kỳ", 7), cT("", 8)]);
+          var rCB = sRow(sh, 21, [cT("Báo, tạp chí", 6), cN(d.chi.bao)]);
+          var rDH = sRow(sh, 21, [cT("Đại hội", 6), cN(d.chi.daihoi)]);
+          var rKT = sRow(sh, 21, [cT("Khen thưởng", 6), cN(d.chi.khenthuong)]);
+          var rHT = sRow(sh, 21, [cT("Chi hỗ trợ", 6), cN(d.chi.hotro)]);
+          var rPC = sRow(sh, 21, [cT("PC cấp ủy", 6), cN(d.chi.pccapuy)]);
+          var rCK = sRow(sh, 21, [cT("Chi khác", 6), cN(d.chi.khac)]);
+          var rTChi = sRow(sh, 22, [cT("Tổng chi trong kỳ", 7), cF("B" + rCB + "+B" + rDH + "+B" + rKT + "+B" + rHT + "+B" + rPC + "+B" + rCK, d.tongChi, 9)]);
+          sRow(sh, 22, [cT("IV. Số dư cuối kỳ", 7), cF("B" + rDau + "+B" + rTThu + "-B" + rTChi, d.cuoiKy, 9)]);
           sSign(sh, [{ label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 1, to: 1 }, { label: "KẾ TOÁN", name: "Lê Thị Cẩm Vân", from: 2, to: 2 }]);
           return sh;
         }
@@ -6048,7 +6139,8 @@
               portal: dcSh.moneyRef ? "'2-Đối chiếu thu trên Cổng'!" + dcSh.moneyRef : null
             }),
             packTheoDoiNopSheet(),
-            packS01Sheet()
+            packS01Sheet(),
+            packBC01Sheet("8-BC01-TCĐ Báo cáo thu chi")
           ];
         }
         function packKiemQuySheet2(refs) {
@@ -6072,7 +6164,7 @@
           });
         }
         wirePackButton("btn-pack-thuquy", "pack-thuquy-status", buildPackThuQuy, "Bo_bieu_mau_Thu_quy_13_sheet.xlsx", "file Excel Thủ quỹ (13 sheet)");
-        wirePackButton("btn-pack-ketoan", "pack-ketoan-status", buildPackKeToan, "Bo_bieu_mau_Ke_toan_8_sheet.xlsx", "file Excel Kế toán (8 sheet)");
+        wirePackButton("btn-pack-ketoan", "pack-ketoan-status", buildPackKeToan, "Bo_bieu_mau_Ke_toan_9_sheet.xlsx", "file Excel Kế toán (9 sheet)");
         document.addEventListener("click", function (ev) {
           var btn = ev.target.closest("button[data-rowact]");
           if (!btn) return;
@@ -6561,6 +6653,7 @@
             if (cell) cell.textContent = fmt(vals[k]);
           });
           fillDoiChieu();
+          var bc01Res = fillBC01Cells();
           var warns = [];
           function diff(label, a, b) {
             if (a !== b) warns.push(label + ": Sổ quỹ " + fmt(a) + " đ — Sổ thu – chi " + fmt(b) + " đ (lệch " + fmt(Math.abs(a - b)) + " đ).");
@@ -6569,6 +6662,7 @@
           diff("Tổng thu trong kỳ", sq.tongThu, stc.tongThu);
           diff("Tổng chi trong kỳ", sq.chi, stc.chi);
           diff("Tồn cuối kỳ", sq.ton, stc.ton);
+          bc01Res.warns.forEach(function (w) { warns.push(w); });
           if (!sq.hasOpen) warns.push("Sổ quỹ chưa nhập số dư đầu kỳ — đang tính 0 đ; cô nhập số dư đầu kỳ ở mục Sổ quỹ để số liệu khớp.");
           if (!stc.hasOpen) warns.push("Sổ thu – chi chưa nhập số dư đầu kỳ — đang tính 0 đ; cô nhập số dư đầu kỳ ở mục Sổ thu – chi để số liệu khớp.");
           var hasPortal = !!(DB.dcTong && DB.dcTong.month);
@@ -6585,9 +6679,177 @@
               note.innerHTML = "<strong>Đã điền số liệu hệ thống vào báo cáo" + (hasPortal ? " tháng " + esc(dcMonthLabel(DB.dcTong.month)) : "") + ".</strong> " +
                 "Số dư đầu kỳ " + fmt(vals.dauky) + " đ, Thu đảng phí trích giữ lại " + fmt(vals.thudangphi) + " đ (phần Chi bộ giữ lại, 50% tổng đảng phí trên Cổng), Thu khác " + fmt(vals.thukhac) + " đ, Tổng chi " + fmt(vals.tongchi) + " đ, Tồn cuối kỳ " + fmt(vals.cuoiky) + " đ — lấy từ Sổ quỹ của Thủ quỹ, Sổ thu – chi của Kế toán và Tổng tiền tháng ở mục Đối chiếu Cổng; hai sổ đang khớp nhau. Phần trích nộp cấp trên " + fmt(vals.chinop) + " đ (50% còn lại) chỉ ghi ở dòng Ghi chú dưới bảng báo cáo, không tính vào Tổng chi vì Cổng đã trừ trước khi phân bổ về. Biên bản đối chiếu ba bên ở dưới cũng đã điền cùng số liệu: Tồn theo Sổ quỹ " + fmt(sq.ton) + " đ, Tồn theo Sổ thu – chi " + fmt(stc.ton) + " đ, Chênh lệch " + fmt(sq.ton - stc.ton) + " đ — riêng ô Tiền mặt thực tế vẫn để trống để cô điền tay sau khi đếm tiền thật. Bấm lại nút bất cứ lúc nào để cập nhật số mới nhất: trang chỉ thay các ô số liệu hệ thống này, phần cô đã sửa tay ở các ô khác vẫn giữ nguyên.";
             }
+            if (!warns.length) {
+              note.innerHTML += '<div style="margin-top:6px">Báo cáo BC01-TCĐ theo kỳ ' + esc(fmtDate(bc01Res.per.from)) + " – " + esc(fmtDate(bc01Res.per.to)) + " ở dưới cũng đã điền cùng lúc: Số dư đầu kỳ " + fmt(bc01Res.stc.open) + " đ, Thu đảng phí trích giữ lại " + fmt(bc01Res.stc.thuDP) + " đ, Tổng thu " + fmt(bc01Res.stc.tongThu) + " đ, Tổng chi " + fmt(bc01Res.stc.tongChi) + " đ, Số dư cuối kỳ " + fmt(bc01Res.stc.cuoiKy) + " đ.</div>";
+            }
             note.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
         }
+        /* ---------- BC01-TCĐ: Báo cáo thu, chi tài chính theo quý, năm ----------
+           Mẫu BC01-TCĐ (Hướng dẫn 21-HD/VPTW: báo cáo thu, chi tài chính theo
+           quý, năm, gửi cấp ủy cấp trên trực tiếp). Chưa có file mẫu BC01-TCĐ
+           chính thức nên cấu trúc lấy theo sổ S01-TCĐ vừa đồng bộ: I. Số dư đầu
+           kỳ; II. Thu trong kỳ (Đảng phí trích giữ lại / Kinh phí được cấp /
+           Thu khác / Tổng thu); III. Chi trong kỳ (Báo, tạp chí / Đại hội /
+           Khen thưởng / Chi hỗ trợ / PC cấp ủy / Chi khác / Tổng chi);
+           IV. Số dư cuối kỳ = I + II − III.
+           Số liệu theo đúng Kỳ báo cáo đang chọn (dùng chung hai ô ngày với mẫu
+           Báo cáo thu – chi): số dư đầu kỳ = số dư đầu kỳ của sổ + mọi phát sinh
+           trước ngày bắt đầu kỳ; thu – chi trong kỳ chỉ cộng các dòng có ngày
+           nằm trong kỳ. Phân loại thu theo Nguồn thu và chi theo Khoản chi
+           đúng quy tắc của sổ S01-TCĐ (hàm s01ChiCol); tiền đảng phí tháng trên
+           Cổng là dòng tự động không có ngày cụ thể nên tính theo tháng đối
+           chiếu: tháng kết thúc trước kỳ thì nằm trong số dư đầu kỳ, tháng
+           giao với kỳ thì tính là Thu đảng phí trong kỳ. Số trong mẫu lấy theo
+           Sổ thu – chi của Kế toán; Sổ quỹ tính song song để đối chiếu — lệch
+           nhau mục nào thì fillBaocao hiện cảnh báo đỏ đúng mục đó như cơ chế
+           hiện có. */
+        function bc01Compute(key, per) {
+          var td = (DB.tonDau && DB.tonDau[key]) ? DB.tonDau[key] : null;
+          var open = td ? (Number(td.amount) || 0) : 0;
+          var from = per.from, to = per.to;
+          var thuDP = 0, thuCap = 0, thuKhac = 0;
+          var chi = { bao: 0, daihoi: 0, khenthuong: 0, hotro: 0, pccapuy: 0, khac: 0 };
+          var pAmt = portalMoney();
+          if (DB.dcTong && DB.dcTong.month && pAmt > 0) {
+            var pp = String(DB.dcTong.month).split("-");
+            var pFirst = String(DB.dcTong.month) + "-01";
+            var pLast = String(DB.dcTong.month) + "-" + baocaoPad2(new Date(parseInt(pp[0], 10), parseInt(pp[1], 10), 0).getDate());
+            if (pLast < from) open += pAmt;
+            else if (pFirst <= to) thuDP += pAmt;
+          }
+          (DB[key] || []).forEach(function (r) {
+            var ngay = String(r.ngay || "");
+            var t = parseMoney(r.thu), c = parseMoney(r.chi);
+            if (!t && !c) return;
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(ngay)) ngay = from;
+            if (ngay < from) { open += t - c; return; }
+            if (ngay > to) return;
+            if (t > 0) {
+              if (key === "sothuchi") {
+                var ng = String(r.nguon || "Thu khác");
+                if (ng === "Đảng phí") thuDP += t;
+                else if (ng === "Kinh phí được cấp") thuCap += t;
+                else thuKhac += t;
+              } else thuKhac += t;
+            }
+            if (c > 0) {
+              if (key === "sothuchi") chi[s01ChiCol(r.khoan, r.noidung)] += c;
+              else chi.khac += c;
+            }
+          });
+          var tongThu = thuDP + thuCap + thuKhac;
+          var tongChi = S01_CHI_KEYS.reduce(function (a, k) { return a + chi[k]; }, 0);
+          return {
+            open: open, thuDP: thuDP, thuCap: thuCap, thuKhac: thuKhac, tongThu: tongThu,
+            chi: chi, tongChi: tongChi, cuoiKy: open + tongThu - tongChi
+          };
+        }
+        /* Dòng kỳ báo cáo và dòng ngày ký của mẫu BC01-TCĐ: ngày ký tự điền theo
+           ngày cuối kỳ như mẫu Báo cáo thu – chi hiện có. */
+        function renderBC01PeriodText(fromISO, toISO) {
+          var ft = document.getElementById("bc01-from-text");
+          var tt = document.getElementById("bc01-to-text");
+          if (ft) ft.textContent = fromISO ? fmtDate(fromISO) : "....................";
+          if (tt) tt.textContent = toISO ? fmtDate(toISO) : "....................";
+          var dEl = document.getElementById("bc01-sign-d");
+          var mEl = document.getElementById("bc01-sign-m");
+          var yEl = document.getElementById("bc01-sign-y");
+          if (!dEl || !mEl || !yEl) return;
+          var mt = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(toISO || ""));
+          if (!mt) {
+            var dots = '<span class="dots w60"></span>';
+            if (dEl.innerHTML !== dots) dEl.innerHTML = dots;
+            if (mEl.innerHTML !== dots) mEl.innerHTML = dots;
+            if (yEl.innerHTML !== dots) yEl.innerHTML = dots;
+            return;
+          }
+          dEl.textContent = String(parseInt(mt[3], 10));
+          mEl.textContent = String(parseInt(mt[2], 10));
+          yEl.textContent = mt[1];
+        }
+        /* Điền các ô số tiền của mẫu BC01-TCĐ từ bc01Compute (lấy theo Sổ thu –
+           chi) và trả về kèm các cảnh báo lệch giữa hai sổ theo đúng kỳ đã chọn
+           để fillBaocao gộp vào khung cảnh báo đỏ hiện có. Tự chạy mỗi lần vẽ
+           lại trang (renderAll2) và mỗi lần đổi kỳ báo cáo, giống Biên bản đối
+           chiếu ba bên; cô sửa tay ở các ô thì giữ nguyên cho tới lần lấy dữ
+           liệu / đổi kỳ / sửa sổ tiếp theo. */
+        function fillBC01Cells(perOpt) {
+          var per = perOpt || getBaocaoPeriod();
+          var stc = bc01Compute("sothuchi", per);
+          var sq = bc01Compute("soquy", per);
+          var doc = document.getElementById("doc-bc01");
+          if (doc) {
+            var vals = {
+              dauky: stc.open, thudp: stc.thuDP, thucap: stc.thuCap, thukhac: stc.thuKhac, tongthu: stc.tongThu,
+              chibao: stc.chi.bao, chidaihoi: stc.chi.daihoi, chikhenthuong: stc.chi.khenthuong,
+              chihotro: stc.chi.hotro, chipccapuy: stc.chi.pccapuy, chikhac: stc.chi.khac,
+              tongchi: stc.tongChi, cuoiky: stc.cuoiKy
+            };
+            Object.keys(vals).forEach(function (k) {
+              var cell = doc.querySelector('[data-bc01="' + k + '"]');
+              if (cell) cell.textContent = fmt(vals[k]);
+            });
+          }
+          renderBC01PeriodText(per.from, per.to);
+          var warns = [];
+          function bdiff(label, a, b) {
+            if (a !== b) warns.push("BC01-TCĐ — " + label + " (kỳ " + fmtDate(per.from) + " – " + fmtDate(per.to) + "): Sổ quỹ " + fmt(a) + " đ — Sổ thu – chi " + fmt(b) + " đ (lệch " + fmt(Math.abs(a - b)) + " đ).");
+          }
+          bdiff("Số dư đầu kỳ", sq.open, stc.open);
+          bdiff("Tổng thu trong kỳ", sq.tongThu, stc.tongThu);
+          bdiff("Tổng chi trong kỳ", sq.tongChi, stc.tongChi);
+          bdiff("Số dư cuối kỳ", sq.cuoiKy, stc.cuoiKy);
+          return { per: per, stc: stc, sq: sq, warns: warns };
+        }
+        /* File Word của mẫu BC01-TCĐ: dựng từ đúng số liệu đang tính theo kỳ
+           (cùng bộ hàm dựng Word của sổ S01-TCĐ / S11-H). */
+        function buildWordBC01() {
+          var per = getBaocaoPeriod();
+          var d = bc01Compute("sothuchi", per);
+          function nr(label, v, bold) {
+            return "<tr><td>" + (bold ? "<b>" + label + "</b>" : label) + "</td><td class='num'>" + (bold ? "<b>" + fmt(v) + "</b>" : fmt(v)) + "</td></tr>";
+          }
+          function ns(label) { return '<tr><td colspan="2"><b>' + label + "</b></td></tr>"; }
+          function ni(label, v) { return "<tr><td style='padding-left:18px'>" + label + "</td><td class='num'>" + fmt(v) + "</td></tr>"; }
+          var p = String(per.to || "").split("-");
+          var dateLine = (p.length === 3)
+            ? '<p style="text-align:right;font-style:italic">Tân Long, ngày ' + parseInt(p[2], 10) + " tháng " + parseInt(p[1], 10) + " năm " + p[0] + "</p>"
+            : '<p style="text-align:right;font-style:italic">Tân Long, ngày …… tháng …… năm ………</p>';
+          var body = sWordHead("Mẫu số BC01-TCĐ") +
+            '<h1 style="text-align:center;font-size:16pt;text-transform:uppercase;margin:12px 0 2px">Báo cáo thu, chi tài chính</h1>' +
+            '<p style="text-align:center;font-style:italic;margin:0">Kỳ báo cáo: từ ngày ' + esc(fmtDate(per.from)) + " đến ngày " + esc(fmtDate(per.to)) + "</p>" +
+            '<p style="text-align:center;font-style:italic;margin:0 0 10px">Đơn vị tính: đồng</p>' +
+            '<table class="dt" border="1"><thead><tr><th style="text-align:left">Nội dung</th><th style="text-align:right">Số tiền (đ)</th></tr></thead><tbody>' +
+            nr("I. Số dư đầu kỳ", d.open, true) +
+            ns("II. Thu trong kỳ") +
+            ni("Đảng phí trích giữ lại tại Chi bộ", d.thuDP) +
+            ni("Kinh phí được cấp", d.thuCap) +
+            ni("Thu khác", d.thuKhac) +
+            nr("Tổng thu trong kỳ", d.tongThu, true) +
+            ns("III. Chi trong kỳ") +
+            ni("Báo, tạp chí", d.chi.bao) +
+            ni("Đại hội", d.chi.daihoi) +
+            ni("Khen thưởng", d.chi.khenthuong) +
+            ni("Chi hỗ trợ", d.chi.hotro) +
+            ni("PC cấp ủy", d.chi.pccapuy) +
+            ni("Chi khác", d.chi.khac) +
+            nr("Tổng chi trong kỳ", d.tongChi, true) +
+            nr("IV. Số dư cuối kỳ", d.cuoiKy, true) +
+            "</tbody></table>" +
+            dateLine +
+            sWordSign([["Bí thư Chi bộ", "Nguyễn Thị Hồng Thủy"], ["Kế toán", "Lê Thị Cẩm Vân"]]);
+          return sWordWrap("Báo cáo thu, chi tài chính BC01-TCĐ", body, false);
+        }
+        (function wireBC01() {
+          var bw = document.getElementById("bc01-word-btn");
+          if (bw) bw.addEventListener("click", function () {
+            downloadBinaryFile("Bao_cao_thu_chi_BC01-TCD.doc", new Blob(["\ufeff", buildWordBC01()], { type: "application/msword;charset=utf-8" }));
+          });
+          var bx = document.getElementById("bc01-excel-btn");
+          if (bx) bx.addEventListener("click", function () { downloadPack([packBC01Sheet()], "Bao_cao_thu_chi_BC01-TCD.xlsx"); });
+        })();
+
         /* ---------- Kỳ báo cáo: hai ô chọn ngày trên mẫu Báo cáo thu – chi ----------
            Ngày cô chọn ở hai ô date picker (baocao-from / baocao-to) lưu vào DB.baocaoKy
            trong cùng khóa sổ sách nên đi theo mọi đường lưu của trang: lưu trình duyệt,
@@ -6646,6 +6908,8 @@
           if (ft) ft.textContent = fromISO ? fmtDate(fromISO) : "....................";
           if (tt) tt.textContent = toISO ? fmtDate(toISO) : "....................";
           renderBaocaoSignDate(toISO);
+          renderBC01PeriodText(fromISO, toISO);
+          if (fromISO && toISO && typeof fillBC01Cells === "function") fillBC01Cells({ from: fromISO, to: toISO });
         }
         function renderBaocaoPeriod() {
           var per = getBaocaoPeriod();
@@ -7279,6 +7543,11 @@
           });
           if (Object.keys(bc).length) extra.baocao = bc;
           if (Object.keys(dc).length) extra.doichieuBan = dc;
+          var b1 = {};
+          document.querySelectorAll("#doc-bc01 [data-bc01]").forEach(function (el) {
+            b1[el.getAttribute("data-bc01")] = el.textContent;
+          });
+          if (Object.keys(b1).length) extra.bc01 = b1;
           return extra;
         }
         function counts(sosach, chungtu) {
@@ -7462,6 +7731,12 @@
                 document.querySelectorAll("#doc-baocao [data-sys]").forEach(function (el) {
                   var k = el.getAttribute("data-sys");
                   if (typeof ex.baocao[k] === "string") el.textContent = ex.baocao[k];
+                });
+              }
+              if (ex.bc01) {
+                document.querySelectorAll("#doc-bc01 [data-bc01]").forEach(function (el) {
+                  var k = el.getAttribute("data-bc01");
+                  if (typeof ex.bc01[k] === "string") el.textContent = ex.bc01[k];
                 });
               }
               if (ex.doichieuBan) {
