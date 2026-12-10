@@ -869,13 +869,19 @@
 
       /* ---------- Print ---------- */
       #print-sheet{display:none}
-      @page{size:A4 portrait;margin:14mm 16mm}
+      /* MỌI @page của ứng dụng — kể cả @page mặc định không tên — đều để margin:0:
+         trình duyệt không còn vùng lề nào để tự in dòng đầu trang (giờ in, ngày tháng,
+         tiêu đề trang “Kế toán Chi bộ 4.0 — …”) và dòng cuối trang (địa chỉ trang web,
+         số trang kiểu 1/1) lên bất kỳ chứng từ, biểu mẫu nào. Lề thật của từng mẫu được
+         gộp hết vào đệm bên trong tờ in (xem các luật #print-sheet .doc… ở dưới), nên
+         vị trí nội dung và số đo lề trên bản in vẫn đúng như quy định của từng mẫu:
+         phiếu thu/chi A5 ngang lề 3,5 / 7,5 / 9,9 / 10mm; Giấy đề nghị chi A4 lề
+         2 / 2 / 2 / 1,5cm; S11-H Letter ngang lề gốc 5 / 15,9 / 15,9 / 12,7mm; các mẫu
+         còn lại giữ lề hiệu dụng như trước (luật .doc chung ở dưới gộp lề trang cũ
+         14mm/16mm + đệm cũ 6mm/4mm thành đệm 20mm). */
+      @page{size:A4 portrait;margin:0}
       @page hop-a4{size:A4 portrait;margin:0}
       @page a5-ngang{size:210mm 148mm;margin:0}
-      /* Giấy đề nghị chi và Báo cáo: lề trang bằng 0 — trình duyệt không còn vùng lề để tự in
-         dòng đầu trang (giờ in, ngày tháng, tiêu đề trang) và dòng cuối trang (đường dẫn file,
-         số trang). Lề thật của từng mẫu được gộp vào đệm trong tờ giấy khi in (xem .doc-a4 và
-         .doc-baocao ở dưới), nên số đo lề trên bản in vẫn đúng như quy định. */
       @page a4-doc{size:A4 portrait;margin:0}
       @page baocao{size:A4 portrait;margin:0}
       @page a4-ngang{size:A4 landscape;margin:0}
@@ -884,7 +890,12 @@
         body{background:#fff}
         body > .layout,body > .mobile-bar,body > .backdrop{display:none!important}
         #print-sheet{display:block!important}
-        #print-sheet .doc{border:none;box-shadow:none;margin:0;padding:6mm 4mm;break-inside:avoid;page-break-inside:avoid}
+        /* Đệm chung 20mm cho mọi tờ in chưa có luật riêng = lề trang mặc định cũ
+           (trên/dưới 14mm, trái/phải 16mm) + đệm tờ giấy cũ (6mm/4mm) gộp lại, vì
+           @page mặc định nay đã margin:0 như mọi @page có tên — bản in giữ nguyên
+           vị trí nội dung như trước nhưng không còn dòng đầu/cuối trang của trình
+           duyệt. Từng mẫu bên dưới vẫn ghi đè đệm này bằng lề riêng của mẫu đó. */
+        #print-sheet .doc{border:none;box-shadow:none;margin:0;padding:20mm;break-inside:avoid;page-break-inside:avoid}
         /* Chứng từ in khổ A5 ngang: canh gọn trong đúng 1 trang 210 × 148 mm */
         #print-sheet .doc.doc-a5{
           page:a5-ngang;
