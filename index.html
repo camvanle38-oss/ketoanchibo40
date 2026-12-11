@@ -893,8 +893,40 @@
         .phi-table td input.phi-money,.phi-table td input.phi-note-inp,.phi-table td select{min-width:0}
       }
 
-      /* ---------- Danh sách họp Chi bộ ---------- */
+      /* ---------- Bảng kê chi tiền (trước là Danh sách họp Chi bộ) ---------- */
       .hop-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+      /* Phần chọn người vào Bảng kê chi tiền C44-HD: danh sách đảng viên với ô
+         tích chọn từng người — chỉ người được tích mới vào bảng kê. */
+      .hop-picker{margin-top:22px;border-top:1px solid var(--line-soft);padding-top:18px}
+      .hop-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      .hop-picker-head h3{margin:0;font-size:15.5px;font-weight:700}
+      .hop-picker-count{font-size:14px;font-weight:700;color:var(--red-dark)}
+      .hop-picker-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+      .hop-picker-btns .btn{min-height:2.4rem;padding:7px 16px;font-size:13.5px}
+      .hop-member-list{
+        display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:14px;
+        max-height:340px;overflow-y:auto;padding:2px;
+      }
+      .hop-member{
+        display:flex;align-items:center;gap:11px;
+        border:1px solid var(--line);border-radius:11px;background:#fffef9;
+        padding:9px 13px;cursor:pointer;font-size:14.5px;
+        transition:border-color .15s ease,background .15s ease;
+      }
+      .hop-member:hover{border-color:#d9c48d;background:#fff}
+      .hop-member input[type="checkbox"]{
+        flex:0 0 19px;width:19px;height:19px;margin:0;cursor:pointer;accent-color:var(--red);
+      }
+      .hop-member .hm-name{font-weight:600;line-height:1.35}
+      .hop-member .hm-role{display:block;font-size:12.5px;color:var(--ink-soft);font-weight:500}
+      .hop-member.off{opacity:.55;background:var(--surface-warm)}
+      .hop-member.off .hm-name{font-weight:500}
+      @media (max-width:720px){
+        .hop-member-list{grid-template-columns:1fr;max-height:300px}
+      }
+      @media print{
+        .hop-picker{display:none!important}
+      }
       .doc.doc-hop table.hop-table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px}
       .doc.doc-hop table.hop-table th,.doc.doc-hop table.hop-table td{border:1px solid #333;padding:6px 8px;vertical-align:middle}
       .doc.doc-hop table.hop-table th{text-align:center;font-weight:700;background:#fff}
@@ -1147,7 +1179,7 @@
           </button>
           <button class="nav-item a-pink" data-view="hopchibo">
             <span class="nav-ic c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4"/></svg></span>
-            Danh sách họp Chi bộ
+            Bảng kê chi tiền
           </button>
           <button class="nav-item a-amber" data-view="chungtu">
             <span class="nav-ic c-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
@@ -1818,8 +1850,8 @@
         <!-- ============ DANH SÁCH HỌP CHI BỘ ============ -->
         <section class="view" id="view-hopchibo">
           <div class="view-head">
-            <h2>Danh sách họp Chi bộ</h2>
-            <p>Danh sách đảng viên dự họp Chi bộ hằng tháng, xuất theo Bảng kê chi tiền C44-HD kèm theo chứng từ chi tiền nước uống họp Chi bộ (định mức 10.000 đ/người theo Quy chế). Chọn ngày họp và tháng họp ở dưới — bảng kê, file Word, Excel và bản in đều đổi theo đúng ngày, tháng đã chọn.</p>
+            <h2>Bảng kê chi tiền</h2>
+            <p>Bảng kê chi tiền C44-HD kèm theo chứng từ chi tiền nước uống họp Chi bộ (định mức 10.000 đ/người theo Quy chế). Chọn ngày họp, tháng họp và tích chọn những người có trong bảng kê này ở dưới — không phải bảng kê nào cũng đủ 22 người. Bảng kê xem trước, file Word, Excel và bản in chỉ gồm những người đã chọn, tổng tiền tự cộng theo số người đã chọn.</p>
           </div>
           <div class="card">
             <h2>Chọn ngày họp và tháng họp</h2>
@@ -1843,16 +1875,42 @@
                 <input type="text" inputmode="numeric" id="hop-dinhmuc" value="10.000" style="font-family:inherit;font-size:15.5px;color:var(--ink);border:1px solid var(--line);border-radius:11px;background:#fffef9;padding:12px 14px;min-height:2.8rem;width:100%" />
               </div>
               <div class="field">
-                <label for="hop-noidung">Nội dung họp (cho Bảng kê C44-HD)</label>
-                <input type="text" id="hop-noidung" value="Hội nghị sinh hoạt Chi bộ định kỳ" style="font-family:inherit;font-size:15.5px;color:var(--ink);border:1px solid var(--line);border-radius:11px;background:#fffef9;padding:12px 14px;min-height:2.8rem;width:100%" />
+                <label for="hop-noidung-sel">Nội dung (cho Bảng kê C44-HD)</label>
+                <select id="hop-noidung-sel" aria-label="Chọn nội dung chi cho Bảng kê C44-HD" style="font-family:inherit;font-size:15.5px;color:var(--ink);border:1px solid var(--line);border-radius:11px;background:#fffef9;padding:12px 14px;min-height:2.8rem;width:100%">
+                  <option value="">— Chọn nội dung —</option>
+                  <option value="Nước uống họp Chi bộ">Nước uống họp Chi bộ</option>
+                  <option value="Sinh hoạt Chi bộ định kỳ">Sinh hoạt Chi bộ định kỳ</option>
+                  <option value="Thăm hỏi đảng viên">Thăm hỏi đảng viên</option>
+                  <option value="Tang chế">Tang chế</option>
+                  <option value="Khen thưởng">Khen thưởng</option>
+                  <option value="Quà Tết cho đảng viên">Quà Tết cho đảng viên</option>
+                  <option value="Tiếp khách dự Chi bộ">Tiếp khách dự Chi bộ</option>
+                  <option value="Văn phòng phẩm">Văn phòng phẩm</option>
+                  <option value="Báo Đảng, tài liệu">Báo Đảng, tài liệu</option>
+                  <option value="Phát triển đảng viên">Phát triển đảng viên</option>
+                  <option value="__khac">Khác (tự điền)</option>
+                </select>
+                <input type="text" id="hop-noidung" placeholder="Gõ nội dung riêng…" aria-label="Nội dung tự điền cho Bảng kê C44-HD" style="display:none;font-family:inherit;font-size:15.5px;color:var(--ink);border:1px solid var(--line);border-radius:11px;background:#fffef9;padding:12px 14px;min-height:2.8rem;width:100%;margin-top:8px" />
               </div>
               <div class="field">
                 <label for="hop-diadiem">Địa điểm họp (cho Bảng kê C44-HD)</label>
                 <input type="text" id="hop-diadiem" value="Trường Tiểu học Tân Bình 2" style="font-family:inherit;font-size:15.5px;color:var(--ink);border:1px solid var(--line);border-radius:11px;background:#fffef9;padding:12px 14px;min-height:2.8rem;width:100%" />
               </div>
             </div>
-            <p class="note-line">Ba ô trên chỉ dùng cho Bảng kê chi tiền (C44-HD) ở dưới: định mức nhân với số đảng viên trong danh sách thành Số tiền từng người; nội dung, địa điểm và thời gian họp (theo Ngày họp đã chọn) in ở đầu bảng kê.</p>
+            <p class="note-line">Ba ô trên chỉ dùng cho Bảng kê chi tiền (C44-HD) ở dưới: định mức nhân với số người đã chọn thành Số tiền từng người; nội dung, địa điểm và thời gian họp (theo Ngày họp đã chọn) in ở đầu bảng kê.</p>
             <p class="note-line">Danh sách lấy từ mục Đảng viên trên trang, sắp Bí thư Chi bộ, Phó Bí thư Chi bộ, Chi ủy viên ở trên cùng, còn lại là Đảng viên. Mọi nút xuất ở mục này đều ra Bảng kê chi tiền C44-HD (A4 dọc) — mẫu danh sách họp cũ đã bỏ.</p>
+            <div class="hop-picker" id="hop-picker">
+              <div class="hop-picker-head">
+                <h3>Chọn người vào Bảng kê chi tiền</h3>
+                <span class="hop-picker-count" id="hop-selected-count" role="status"></span>
+              </div>
+              <p class="note-line" style="margin-top:6px">Tích chọn những người có trong bảng kê này; bỏ tích ai thì người đó không có trong bảng kê. Mặc định chọn tất cả như bảng họp tháng thường lệ.</p>
+              <div class="hop-picker-btns">
+                <button type="button" class="btn" id="hop-select-all">Chọn tất cả</button>
+                <button type="button" class="btn" id="hop-select-none">Bỏ chọn hết</button>
+              </div>
+              <div class="hop-member-list" id="hop-member-list"></div>
+            </div>
           </div>
 
           <div class="doc-toolbar">
@@ -2032,7 +2090,7 @@
         var mobileTitle = document.getElementById("mobile-title");
         var TITLES = {
           tongquan: "Tổng quan", doichieu: "Đối chiếu Cổng", soquy: "Sổ quỹ (Thủ quỹ)",
-          sothuchi: "Sổ thu – chi (Kế toán)", dangvien: "Đảng viên", hopchibo: "Danh sách họp Chi bộ", chungtu: "Chứng từ",
+          sothuchi: "Sổ thu – chi (Kế toán)", dangvien: "Đảng viên", hopchibo: "Bảng kê chi tiền", chungtu: "Chứng từ",
           tracuu: "Tra cứu khoản chi", baocao: "Báo cáo", xuatfile: "Xuất file Excel"
         };
         function closeDrawer() {
@@ -6298,8 +6356,8 @@
               ["Số: ……/GĐĐ — Tân Long, ngày …… tháng …… năm ………", "Họ và tên: ……………………………………………………………… — Chức vụ: …………………………", "Được cử đi công tác tại: …………………………………………………………………………", "Theo công lệnh (hoặc giấy giới thiệu) số …………… ngày …… tháng …… năm ………", "Từ ngày …… tháng …… năm ……… đến ngày …… tháng …… năm ………", "Nơi đi và đến | Ngày tháng | Phương tiện sử dụng | Độ dài chặng đường (Km) | Số ngày công tác | Xác nhận của cơ quan nơi đi, đến", "1. Tiền vé tàu, xe, máy bay: ………………………… đ (khoán: …………… / thực tế: ……………)", "2. Tiền thuê phương tiện đi lại: ………………………… đ (khoán: …………… / thực tế: ……………)", "3. Phụ cấp lưu trú: ………………………… đ", "4. Tiền phòng ở: ………………………… đ (khoán: …………… / thực tế: ……………)"],
               [{ label: "NGƯỜI ĐI CÔNG TÁC", name: "", from: 1, to: 1 }, { label: "KẾ TOÁN TRƯỞNG", name: "Lê Thị Cẩm Vân", from: 2, to: 3 }, { label: "CHỦ TÀI KHOẢN", name: "Nguyễn Thị Hồng Thủy", from: 4, to: 4 }], true),
             packFormSheet("Bảng kê C44-HD", "BẢNG KÊ CHI TIỀN — Mẫu số C44-HD",
-              ["- Nội dung: Hội nghị sinh hoạt Chi bộ định kỳ tháng ……/…………", "- Địa điểm: Trường Tiểu học Tân Bình 2", "- Thời gian: ngày …… tháng …… năm ……… — Đơn vị tính: Đồng", "Số TT | Họ và tên | Chức vụ | Đơn vị công tác | Số lượng | Định mức | Số tiền | Ký nhận", "Tổng số người: …… người", "Tổng số tiền bằng chữ: …………………………………………………………………"],
-              [{ label: "NGƯỜI LẬP", name: "Lê Thị Cẩm Vân", from: 1, to: 1 }, { label: "TRƯỞNG BAN", name: "", from: 2, to: 2 }, { label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 3, to: 3 }, { label: "KẾ TOÁN TRƯỞNG", name: "Lê Thị Cẩm Vân", from: 4, to: 4 }], true),
+              ["- Nội dung: …………………………………………… tháng ……/…………", "- Địa điểm: Trường Tiểu học Tân Bình 2", "- Thời gian: ngày …… tháng …… năm ……… — Đơn vị tính: Đồng", "Số TT | Họ và tên | Chức vụ | Đơn vị công tác | Số lượng | Định mức | Số tiền | Ký nhận", "Tổng số người: …… người", "Tổng số tiền bằng chữ: …………………………………………………………………"],
+              [{ label: "NGƯỜI LẬP", name: "Lê Thị Cẩm Vân", from: 1, to: 1 }, { label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 2, to: 3 }, { label: "KẾ TOÁN TRƯỞNG", name: "Lê Thị Cẩm Vân", from: 4, to: 4 }], true),
             packTraCuuSheet("Chứng từ theo khoản chi", true),
             packSoChungTuSheet(),
             packBC01Sheet("Báo cáo thu chi"),
@@ -7383,27 +7441,80 @@
            như mọi khóa chibo_ khác). Tiêu đề mẫu đã đổi sang ĐẢNG BỘ TIỂU HỌC
            TÂN HUỀ / CHI BỘ TIỂU HỌC TÂN BÌNH 2 (mẫu gốc ghi xã Tân Long). */
         var C44_KEY = "chibo_tanbinh2_hop44_v1";
-        var c44State = { dinhmuc: 10000, noidung: "Hội nghị sinh hoạt Chi bộ định kỳ", diadiem: "Trường Tiểu học Tân Bình 2" };
-        try {
-          var c44raw = window.localStorage.getItem(C44_KEY);
-          if (c44raw) {
-            var c44p = JSON.parse(c44raw);
-            if (c44p && typeof c44p === "object") {
-              if (Number(c44p.dinhmuc) > 0) c44State.dinhmuc = Number(c44p.dinhmuc);
-              if (String(c44p.noidung || "").trim()) c44State.noidung = String(c44p.noidung);
-              if (String(c44p.diadiem || "").trim()) c44State.diadiem = String(c44p.diadiem);
+        /* c44State.excluded: danh sách họ tên KHÔNG được chọn vào bảng kê.
+           Lưu dạng “người bị bỏ chọn” để mặc định mọi đảng viên đều được chọn
+           (kể cả người mới thêm ở mục Đảng viên sau này); cô bỏ tích ai thì tên
+           người đó vào excluded. Cả trạng thái này nằm cùng khóa C44_KEY với
+           định mức / nội dung / địa điểm nên đi theo đồng bộ sổ chung (mọi khóa
+           chibo_ đều được gom lên Drive) và sao lưu như các dữ liệu khác. */
+        /* Nội dung chi: chọn từ danh sách thả xuống (các nội dung thường dùng
+           theo bảng Tra cứu khoản chi) hoặc “Khác (tự điền)” để gõ nội dung
+           riêng. ndChoice là giá trị đã chọn trong danh sách (“__khac” khi tự
+           điền, “” khi chưa chọn), ndCustom là chữ tự điền; noidung là nội
+           dung cuối cùng in vào bảng kê. Mặc định để trống — chữ “Hội nghị
+           sinh hoạt Chi bộ” mặc định trước đây đã bỏ hẳn, kể cả trong dữ liệu
+           đã lưu cũ: gặp lại giá trị mặc định cũ thì coi như chưa chọn. */
+        var C44_ND_OPTIONS = ["Nước uống họp Chi bộ", "Sinh hoạt Chi bộ định kỳ", "Thăm hỏi đảng viên", "Tang chế", "Khen thưởng", "Quà Tết cho đảng viên", "Tiếp khách dự Chi bộ", "Văn phòng phẩm", "Báo Đảng, tài liệu", "Phát triển đảng viên"];
+        var C44_ND_OLD_DEFAULTS = ["Hội nghị sinh hoạt Chi bộ định kỳ", "Hội nghị sinh hoạt Chi bộ"];
+        var c44State = { dinhmuc: 10000, noidung: "", ndChoice: "", ndCustom: "", diadiem: "Trường Tiểu học Tân Bình 2", excluded: [] };
+        function c44EffectiveNoiDung() {
+          if (c44State.ndChoice === "__khac") return String(c44State.ndCustom || "").trim();
+          return String(c44State.ndChoice || "").trim();
+        }
+        function c44LoadState() {
+          try {
+            var c44raw = window.localStorage.getItem(C44_KEY);
+            if (c44raw) {
+              var c44p = JSON.parse(c44raw);
+              if (c44p && typeof c44p === "object") {
+                if (Number(c44p.dinhmuc) > 0) c44State.dinhmuc = Number(c44p.dinhmuc);
+                if (String(c44p.diadiem || "").trim()) c44State.diadiem = String(c44p.diadiem);
+                if (Object.prototype.toString.call(c44p.excluded) === "[object Array]") {
+                  c44State.excluded = c44p.excluded.map(function (x) { return String(x || ""); }).filter(function (x) { return !!x; });
+                }
+                var savedNd = String(c44p.noidung || "").trim();
+                if (typeof c44p.ndChoice === "string" || typeof c44p.ndCustom === "string") {
+                  c44State.ndChoice = String(c44p.ndChoice || "");
+                  c44State.ndCustom = String(c44p.ndCustom || "");
+                } else if (savedNd && C44_ND_OLD_DEFAULTS.indexOf(savedNd) < 0) {
+                  /* Dữ liệu cũ chỉ có noidung dạng chữ: khớp danh sách thì chọn
+                     sẵn mục đó, không khớp thì đưa vào “Khác (tự điền)”. */
+                  if (C44_ND_OPTIONS.indexOf(savedNd) >= 0) { c44State.ndChoice = savedNd; c44State.ndCustom = ""; }
+                  else { c44State.ndChoice = "__khac"; c44State.ndCustom = savedNd; }
+                } else {
+                  c44State.ndChoice = ""; c44State.ndCustom = "";
+                }
+                c44State.noidung = c44EffectiveNoiDung();
+              }
             }
-          }
-        } catch (e) {}
+          } catch (e) {}
+        }
+        c44LoadState();
+        function c44IsSelected(m) {
+          return c44State.excluded.indexOf(String(m.hoten || "")) < 0;
+        }
+        function c44SelectedMembers() {
+          return getMembers().filter(c44IsSelected);
+        }
         var dmInp = document.getElementById("hop-dinhmuc");
+        var ndSel = document.getElementById("hop-noidung-sel");
         var ndInp = document.getElementById("hop-noidung");
         var ddInp = document.getElementById("hop-diadiem");
         if (dmInp) dmInp.value = fmt(c44State.dinhmuc);
-        if (ndInp) ndInp.value = c44State.noidung;
         if (ddInp) ddInp.value = c44State.diadiem;
+        function c44SyncNoiDungUI() {
+          if (ndSel) ndSel.value = c44State.ndChoice || "";
+          if (ndInp) {
+            ndInp.value = c44State.ndCustom || "";
+            ndInp.style.display = c44State.ndChoice === "__khac" ? "" : "none";
+          }
+        }
+        c44SyncNoiDungUI();
         function c44SaveState() {
           c44State.dinhmuc = parseMoneyC44(dmInp ? dmInp.value : "");
-          c44State.noidung = ndInp ? ndInp.value.trim() : c44State.noidung;
+          if (ndSel) c44State.ndChoice = ndSel.value;
+          if (ndInp) c44State.ndCustom = ndInp.value;
+          c44State.noidung = c44EffectiveNoiDung();
           c44State.diadiem = ddInp ? ddInp.value.trim() : c44State.diadiem;
           try { window.localStorage.setItem(C44_KEY, JSON.stringify(c44State)); } catch (e) {}
         }
@@ -7413,22 +7524,26 @@
         }
         function c44Data() {
           var mp = hopMonthParts(), dp = hopDateParts();
-          var members = getMembers();
+          var members = c44SelectedMembers();
           var dm = c44State.dinhmuc > 0 ? c44State.dinhmuc : PER_PERSON;
           var total = members.length * dm;
           return { mp: mp, dp: dp, members: members, dm: dm, total: total };
+        }
+        function c44NoiDungText(mp) {
+          var nd = String(c44State.noidung || "").trim();
+          return (nd ? nd + " " : "") + "tháng " + mp.m + "/" + mp.y;
         }
         function c44DocHTML() {
           var c = c44Data();
           var rows = c.members.map(function (m, i) {
             return "<tr><td class='c'>" + (i + 1) + "</td><td>" + esc(m.hoten) + "</td><td class='c'>" + esc(displayRole(m)) + "</td><td class='c'>Trường Tiểu học Tân Bình 2</td><td class='c'>1</td><td class='num'>" + fmt(c.dm) + "</td><td class='num'>" + fmt(c.dm) + "</td><td></td></tr>";
           }).join("");
-          if (!c.members.length) rows = '<tr><td colspan="8" style="text-align:center">Chưa có đảng viên nào trong danh sách.</td></tr>';
+          if (!c.members.length) rows = '<tr><td colspan="8" style="text-align:center">Chưa có người nào được chọn vào bảng kê.</td></tr>';
           return '<p style="text-align:right;margin:0"><strong>Mẫu số: C44-HD</strong></p>' +
             '<div class="doc-meta"><div class="doc-org" style="text-align:left">Đảng bộ Tiểu học Tân Huề<br /><span class="org-line2">Chi bộ Tiểu học Tân Bình 2</span><br />*</div>' +
             '<div class="mau-so"><strong>ĐẢNG CỘNG SẢN VIỆT NAM</strong></div></div>' +
             '<h4 class="doc-title">Bảng kê chi tiền</h4>' +
-            '<p style="padding-left:4%">- Nội dung: ' + esc(c44State.noidung || "Hội nghị sinh hoạt Chi bộ") + " tháng " + c.mp.m + "/" + c.mp.y + "</p>" +
+            '<p style="padding-left:4%">- Nội dung: ' + esc(c44NoiDungText(c.mp)) + "</p>" +
             '<p style="padding-left:4%">- Địa điểm: ' + esc(c44State.diadiem || "") + "</p>" +
             '<p style="padding-left:4%">- Thời gian: ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</p>" +
             '<p style="text-align:right;margin:4px 0 0">Đơn vị tính: Đồng</p>' +
@@ -7442,14 +7557,42 @@
             '<p class="date-line">Tân Long, ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</p>" +
             '<div class="sign-row">' +
             signCellHTML("Người lập", "Lê Thị Cẩm Vân") +
-            signCellHTML("Trưởng ban", "") +
             signCellHTML("Bí thư Chi bộ", "Nguyễn Thị Hồng Thủy") +
             signCellHTML("Kế toán trưởng", "Lê Thị Cẩm Vân") +
             "</div>";
         }
+        function c44RefreshInputsFromState() {
+          if (dmInp && document.activeElement !== dmInp) dmInp.value = c44State.dinhmuc ? fmt(c44State.dinhmuc) : "";
+          if (ddInp && document.activeElement !== ddInp) ddInp.value = c44State.diadiem;
+          if (ndSel && document.activeElement !== ndSel) ndSel.value = c44State.ndChoice || "";
+          if (ndInp) {
+            ndInp.style.display = c44State.ndChoice === "__khac" ? "" : "none";
+            if (document.activeElement !== ndInp) ndInp.value = c44State.ndCustom || "";
+          }
+        }
+        function renderHopPicker() {
+          var listEl = document.getElementById("hop-member-list");
+          var countEl = document.getElementById("hop-selected-count");
+          var all = getMembers();
+          var c = c44Data();
+          if (countEl) countEl.textContent = "Đã chọn " + c.members.length + " / " + all.length + " người — Tổng tiền: " + fmt(c.total) + " đ";
+          if (!listEl) return;
+          if (!all.length) { listEl.innerHTML = '<p class="note-line">Chưa có đảng viên nào trong danh sách ở mục Đảng viên.</p>'; return; }
+          listEl.innerHTML = all.map(function (m) {
+            var on = c44IsSelected(m);
+            return '<label class="hop-member' + (on ? "" : " off") + '"><input type="checkbox" data-hop-member="' + esc(m.hoten) + '"' + (on ? " checked" : "") + ' /><span><span class="hm-name">' + esc(m.hoten) + '</span><span class="hm-role">' + esc(displayRole(m)) + "</span></span></label>";
+          }).join("");
+        }
         function renderC44() {
+          /* Đọc lại trạng thái đã lưu (định mức, nội dung, địa điểm, người bị
+             bỏ chọn) để sau khi đồng bộ Drive ghi dữ liệu mới xuống, mở lại
+             mục này là bảng kê và danh sách chọn cập nhật theo — các ô đang
+             gõ dở không bị ghi đè nhờ c44RefreshInputsFromState. */
+          c44LoadState();
+          c44RefreshInputsFromState();
           var el = document.getElementById("doc-c44");
           if (el) el.innerHTML = c44DocHTML();
+          renderHopPicker();
         }
         function c44WordHTML() {
           var c = c44Data();
@@ -7461,7 +7604,7 @@
             '<p style="text-align:right;margin:0"><b>Mẫu số: C44-HD</b></p>' +
             '<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="font-weight:bold;text-transform:uppercase">ĐẢNG BỘ TIỂU HỌC TÂN HUỀ<br />CHI BỘ TIỂU HỌC TÂN BÌNH 2<br />*</td><td style="text-align:right;vertical-align:top"><b>ĐẢNG CỘNG SẢN VIỆT NAM</b></td></tr></table>' +
             '<h1 style="text-align:center;font-size:16pt;text-transform:uppercase;margin:12px 0 2px">Bảng kê chi tiền</h1>' +
-            '<p style="margin-left:8mm">- Nội dung: ' + esc(c44State.noidung || "Hội nghị sinh hoạt Chi bộ") + " tháng " + c.mp.m + "/" + c.mp.y + "</p>" +
+            '<p style="margin-left:8mm">- Nội dung: ' + esc(c44NoiDungText(c.mp)) + "</p>" +
             '<p style="margin-left:8mm">- Địa điểm: ' + esc(c44State.diadiem || "") + "</p>" +
             '<p style="margin-left:8mm">- Thời gian: ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</p>" +
             '<p style="text-align:right;margin:4px 0">Đơn vị tính: Đồng</p>' +
@@ -7474,10 +7617,9 @@
             "<p>Tổng số tiền bằng chữ: <b>" + esc(soThanhChu(c.total)) + "</b></p>" +
             '<p style="text-align:right;font-style:italic">Tân Long, ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</p>" +
             '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px"><tr>' +
-            '<td style="text-align:center;vertical-align:top;width:25%"><b style="font-size:12pt">Người lập</b><br /><br /><br /><br /><br /><br /><b>Lê Thị Cẩm Vân</b></td>' +
-            '<td style="text-align:center;vertical-align:top;width:25%"><b style="font-size:12pt">Trưởng ban</b><br /><br /><br /><br /><br /><br /><b></b></td>' +
-            '<td style="text-align:center;vertical-align:top;width:25%"><b style="font-size:12pt">Bí thư Chi bộ</b><br /><br /><br /><br /><br /><br /><b>Nguyễn Thị Hồng Thủy</b></td>' +
-            '<td style="text-align:center;vertical-align:top;width:25%"><b style="font-size:12pt">Kế toán trưởng</b><br /><br /><br /><br /><br /><br /><b>Lê Thị Cẩm Vân</b></td>' +
+            '<td style="text-align:center;vertical-align:top;width:33.33%"><b style="font-size:12pt">Người lập</b><br /><br /><br /><br /><br /><br /><b>Lê Thị Cẩm Vân</b></td>' +
+            '<td style="text-align:center;vertical-align:top;width:33.33%"><b style="font-size:12pt">Bí thư Chi bộ</b><br /><br /><br /><br /><br /><br /><b>Nguyễn Thị Hồng Thủy</b></td>' +
+            '<td style="text-align:center;vertical-align:top;width:33.34%"><b style="font-size:12pt">Kế toán trưởng</b><br /><br /><br /><br /><br /><br /><b>Lê Thị Cẩm Vân</b></td>' +
             "</tr></table>";
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>Bảng kê chi tiền C44-HD tháng ' + c.mp.m + "/" + c.mp.y + "</title>" +
@@ -7492,7 +7634,7 @@
             '<tr><td colspan="5" style="font-weight:bold">CHI BỘ TIỂU HỌC TÂN BÌNH 2</td><td colspan="3"></td></tr>' +
             '<tr><td colspan="5" style="font-weight:bold">*</td><td colspan="3"></td></tr>' +
             '<tr><td colspan="8" style="text-align:center;font-weight:bold;font-size:15pt">BẢNG KÊ CHI TIỀN</td></tr>' +
-            '<tr><td></td><td colspan="7">- Nội dung: ' + esc(c44State.noidung || "Hội nghị sinh hoạt Chi bộ") + " tháng " + c.mp.m + "/" + c.mp.y + "</td></tr>" +
+            '<tr><td></td><td colspan="7">- Nội dung: ' + esc(c44NoiDungText(c.mp)) + "</td></tr>" +
             '<tr><td></td><td colspan="7">- Địa điểm: ' + esc(c44State.diadiem || "") + "</td></tr>" +
             '<tr><td></td><td colspan="7">- Thời gian: ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</td></tr>" +
             '<tr><td colspan="8" style="text-align:right">Đơn vị tính: Đồng</td></tr>' +
@@ -7505,9 +7647,9 @@
             '<tr><td colspan="8">Tổng số người: ' + c.members.length + " người.</td></tr>" +
             '<tr><td colspan="8">Tổng số tiền bằng chữ: ' + esc(soThanhChu(c.total)) + "</td></tr>" +
             '<tr><td colspan="8" style="text-align:right;font-style:italic">Tân Long, ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</td></tr>" +
-            '<tr><td colspan="2" style="text-align:center;font-weight:bold">Người lập</td><td colspan="2" style="text-align:center;font-weight:bold">Trưởng ban</td><td colspan="2" style="text-align:center;font-weight:bold">Bí thư Chi bộ</td><td colspan="2" style="text-align:center;font-weight:bold">Kế toán trưởng</td></tr>' +
+            '<tr><td colspan="3" style="text-align:center;font-weight:bold">Người lập</td><td colspan="2" style="text-align:center;font-weight:bold">Bí thư Chi bộ</td><td colspan="3" style="text-align:center;font-weight:bold">Kế toán trưởng</td></tr>' +
             "<tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr>" +
-            '<tr><td colspan="2" style="text-align:center;font-weight:bold">Lê Thị Cẩm Vân</td><td colspan="2"></td><td colspan="2" style="text-align:center;font-weight:bold">Nguyễn Thị Hồng Thủy</td><td colspan="2" style="text-align:center;font-weight:bold">Lê Thị Cẩm Vân</td></tr>';
+            '<tr><td colspan="3" style="text-align:center;font-weight:bold">Lê Thị Cẩm Vân</td><td colspan="2" style="text-align:center;font-weight:bold">Nguyễn Thị Hồng Thủy</td><td colspan="3" style="text-align:center;font-weight:bold">Lê Thị Cẩm Vân</td></tr>';
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>Bảng kê chi tiền C44-HD</title>' +
             '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Bang ke C44-HD</x:Name>' +
@@ -7531,14 +7673,44 @@
             if (a.parentNode) a.parentNode.removeChild(a);
           }, 600);
         }
-        [dmInp, ndInp, ddInp].forEach(function (inp) {
+        [dmInp, ndSel, ndInp, ddInp].forEach(function (inp) {
           if (!inp) return;
           inp.addEventListener("change", function () {
             c44SaveState();
             if (inp === dmInp) dmInp.value = c44State.dinhmuc ? fmt(c44State.dinhmuc) : "";
+            if (inp === ndSel) c44SyncNoiDungUI();
             renderC44();
           });
           inp.addEventListener("input", function () { c44SaveState(); renderC44(); });
+        });
+        /* Chọn người vào bảng kê: tích từng người, Chọn tất cả, Bỏ chọn hết.
+           Lựa chọn lưu vào cùng khóa C44_KEY qua c44SaveState nên mở lại vẫn
+           giữ và đi theo đồng bộ sổ chung như định mức / nội dung. */
+        var hopListEl = document.getElementById("hop-member-list");
+        if (hopListEl) {
+          hopListEl.addEventListener("change", function (ev) {
+            var cb = ev.target;
+            if (!cb || !cb.getAttribute) return;
+            var name = cb.getAttribute("data-hop-member");
+            if (name === null) return;
+            var idx = c44State.excluded.indexOf(name);
+            if (cb.checked && idx >= 0) c44State.excluded.splice(idx, 1);
+            if (!cb.checked && idx < 0) c44State.excluded.push(name);
+            c44SaveState();
+            renderC44();
+          });
+        }
+        var hopSelAllBtn = document.getElementById("hop-select-all");
+        if (hopSelAllBtn) hopSelAllBtn.addEventListener("click", function () {
+          c44State.excluded = [];
+          c44SaveState();
+          renderC44();
+        });
+        var hopSelNoneBtn = document.getElementById("hop-select-none");
+        if (hopSelNoneBtn) hopSelNoneBtn.addEventListener("click", function () {
+          c44State.excluded = getMembers().map(function (m) { return String(m.hoten || ""); }).filter(function (x) { return !!x; });
+          c44SaveState();
+          renderC44();
         });
         var c44WordBtn = document.getElementById("hop-c44-word-btn");
         if (c44WordBtn) c44WordBtn.addEventListener("click", function () { downloadC44("word"); });
@@ -7625,6 +7797,11 @@
           var hd = document.getElementById("hop-date");
           var hm = document.getElementById("hop-month");
           if (hd || hm) extra.hop = { date: hd ? hd.value : "", month: hm ? hm.value : "" };
+          /* Trạng thái Bảng kê chi tiền C44-HD (định mức, nội dung đã chọn / tự
+             điền, địa điểm, người bị bỏ chọn) nằm ở khóa riêng — gom vào sao
+             lưu để khôi phục đủ như các dữ liệu khác. */
+          var c44bk = readKey("chibo_tanbinh2_hop44_v1");
+          if (c44bk && typeof c44bk === "object") extra.c44 = c44bk;
           var bf = document.getElementById("baocao-from");
           var bt = document.getElementById("baocao-to");
           if (bf && bt && bf.value && bt.value) extra.baocaoKy = { from: bf.value, to: bt.value };
@@ -7818,6 +7995,10 @@
                 var hd = document.getElementById("hop-date");
                 if (hm && ex.hop.month) { hm.value = ex.hop.month; hm.dispatchEvent(new Event("change")); }
                 if (hd && ex.hop.date) { hd.value = ex.hop.date; hd.dispatchEvent(new Event("change")); }
+              }
+              if (ex.c44 && typeof ex.c44 === "object") {
+                try { window.localStorage.setItem("chibo_tanbinh2_hop44_v1", JSON.stringify(ex.c44)); } catch (e) {}
+                try { if (window.__chiboReloadHop) window.__chiboReloadHop(); } catch (e) {}
               }
               if (ex.baocaoKy && ex.baocaoKy.from && ex.baocaoKy.to) {
                 var bf2 = document.getElementById("baocao-from");
