@@ -372,6 +372,28 @@
       .doc-s11 .s11-date{font-size:12pt;white-space:nowrap}
       .doc-s11 .s11-space{height:12mm}
       .doc-s11 .s11-name{font-weight:700;font-size:12pt}
+      /* Bộ chọn tháng của Sổ quỹ: tháng nào ra tháng đó, mỗi tháng một sổ riêng */
+      .sq-month-bar{margin-top:16px}
+      .sq-month-bar input[type="month"]{
+        font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;
+        border:1px solid var(--line);border-radius:14px;background:#fffdf6;
+        padding:11px 16px;min-height:3rem;min-width:190px;box-shadow:var(--shadow-sm);
+        transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+      }
+      .sq-month-bar input[type="month"]:hover{border-color:#d9c48d;background:#fff}
+      .sq-month-bar input[type="month"]:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(168,132,47,.22)}
+      .sq-month-bar .sq-month-nav{min-height:3rem;padding:10px 14px}
+      .sq-month-bar .sq-month-summary{flex:1 1 260px;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
+      .sq-month-bar .sq-month-summary strong{color:var(--ink)}
+      @media (max-width:720px){
+        .sq-month-bar{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+        .sq-month-bar .bp-label{grid-column:1/-1;order:1}
+        .sq-month-bar label{grid-column:1/-1;order:2;min-width:0}
+        .sq-month-bar input[type="month"]{min-width:0;flex:1}
+        .sq-month-bar #sq-month-prev{order:3}
+        .sq-month-bar #sq-month-next{order:4}
+        .sq-month-bar .sq-month-summary{grid-column:1/-1;order:5}
+      }
       /* Giấy đề nghị chi khổ A4 dọc */
       .doc.doc-a4{padding:38px 44px;line-height:1.65}
       /* Giấy đề nghị chi (mẫu A4): bỏ hết đường kẻ chấm dưới các giá trị và dòng trống */
@@ -1461,7 +1483,16 @@
         <section class="view" id="view-soquy">
           <div class="view-head">
             <h2>Sổ quỹ — Thủ quỹ Trần Vĩnh Thiên Nhi</h2>
-            <p>Sổ theo dõi tiền mặt thật sự qua tay Thủ quỹ: thu ngoài hệ thống và các khoản chi tiền mặt của Chi bộ.</p>
+            <p>Sổ theo dõi tiền mặt thật sự qua tay Thủ quỹ: thu ngoài hệ thống và các khoản chi tiền mặt của Chi bộ. Sổ tách theo từng tháng — tháng nào ra tháng đó, mỗi tháng in và xuất thành một file riêng.</p>
+          </div>
+          <div class="baocao-period sq-month-bar">
+            <span class="bp-label">Sổ quỹ tháng:</span>
+            <button class="btn sq-month-nav" id="sq-month-prev" type="button" aria-label="Xem sổ tháng trước">← Tháng trước</button>
+            <label for="sq-month">Tháng / Năm
+              <input type="month" id="sq-month" aria-label="Chọn tháng năm của sổ quỹ" />
+            </label>
+            <button class="btn sq-month-nav" id="sq-month-next" type="button" aria-label="Xem sổ tháng sau">Tháng sau →</button>
+            <span class="sq-month-summary" id="sq-month-summary" role="status"></span>
           </div>
           <div class="add-row">
             <button class="btn-add bg-green" id="sq-tondau-btn" type="button">Nhập / Sửa số dư đầu kỳ</button>
@@ -1471,17 +1502,18 @@
           <div class="hint">
             <strong>Cách ghi sổ quỹ</strong>
             <ul>
-              <li>Tiền tồn các tháng trước đưa sang: bấm nút “Nhập / Sửa số dư đầu kỳ” ở trên, nhập số tiền tồn và tháng áp dụng — số này hiện thành dòng đầu tiên “Tồn tháng trước chuyển sang” của sổ và được cộng vào cột Tồn. Nhập số mới thì thay số cũ, không cộng dồn.</li>
+              <li><strong>Tháng nào ra tháng đó:</strong> chọn Tháng / Năm ở bộ chọn phía trên để xem sổ của riêng tháng đó. Sổ tháng đang chọn chỉ gồm dòng Thu đảng phí của tháng đó và các dòng thu – chi có ngày chứng từ trong đúng tháng đó, không lẫn dòng của tháng khác. Số dư đầu kỳ của tháng bằng số dư cuối kỳ của tháng trước; Cộng phát sinh chỉ cộng thu – chi trong tháng; Lũy kế từ đầu năm tính đến hết tháng đang chọn. Tháng chưa có phát sinh vẫn hiện số dư đầu kỳ và cuối kỳ bằng nhau để in được.</li>
+              <li>Tiền tồn các tháng trước đưa sang: bấm nút “Nhập / Sửa số dư đầu kỳ” ở trên, nhập số tiền tồn và tháng áp dụng — số này là số dư đầu kỳ gốc, từ đó trang tự tính số dư đầu kỳ cho từng tháng sau. Nhập số mới thì thay số cũ, không cộng dồn.</li>
               <li>Mỗi lần thu hoặc chi tiền mặt đều ghi ngay một dòng, kèm số Phiếu thu / Phiếu chi tương ứng.</li>
               <li>Cột Tồn là số tiền mặt Thủ quỹ đang giữ sau giao dịch đó; cuối tháng đối chiếu số tồn với tiền mặt thực tế.</li>
               <li>Chỉ ghi khoản chi đã có Giấy đề nghị chi được Bí thư duyệt và Phiếu chi kèm theo.</li>
               <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ — ví dụ thêm số Phiếu chi vào dòng mới có Giấy đề nghị chi; số phiếu cô gõ tay vào được giữ nguyên, không bị lần đồng bộ sau từ Giấy đề nghị chi ghi đè. Sửa ở chứng từ gốc thì sổ vẫn tự cập nhật theo các ô cô chưa sửa tay.</li>
-              <li>Cần sổ giấy để điền tay: bấm nút “Xuất Excel Sổ quỹ S11-H (Letter ngang)” ở dưới để tải file Excel đúng mẫu Sổ quỹ tiền mặt S11-H (trang sổ, không bìa), in ra rồi ghi tay.</li>
+              <li>In hoặc xuất file: nút In, Tải Word và Tải Excel đều chỉ xuất đúng tháng đang chọn, mỗi tháng một file riêng, tên file ghi rõ tháng năm (ví dụ So-quy-tien-mat-thang-11-2026) để dễ in, dễ lưu. Cần sổ giấy để điền tay cũng chọn tháng rồi bấm nút xuất Excel Sổ quỹ S11-H ở dưới.</li>
             </ul>
           </div>
           <div class="add-row">
             <button class="btn-add bg-green" data-add="soquy">+ Thêm giao dịch</button>
-            <button class="btn" id="sq-mau-btn" type="button" style="min-height:2.9rem">Xuất Excel Sổ quỹ S11-H (Letter ngang)</button>
+            <button class="btn" id="sq-mau-btn" type="button" style="min-height:2.9rem">Xuất Excel Sổ quỹ tháng đang chọn (S11-H, Letter ngang)</button>
           </div>
           <div id="sq-form-wrap"></div>
           <p class="note-line store-note2" style="display:none">Trình duyệt này không cho lưu dữ liệu, nên các dòng thêm vào chỉ giữ trong lúc trang đang mở.</p>
@@ -1503,10 +1535,10 @@
               </tbody>
               <tfoot>
                 <tr>
-                  <td colspan="3">Tổng cộng</td>
-                  <td class="num" data-label="Tổng Thu (đ)" id="sq-tot-thu">0</td>
-                  <td class="num" data-label="Tổng Chi (đ)" id="sq-tot-chi">0</td>
-                  <td class="num" data-label="Tồn (đ)" id="sq-tot-ton">0</td>
+                  <td colspan="3" id="sq-tot-label">Cộng phát sinh tháng</td>
+                  <td class="num" data-label="Cộng Thu tháng (đ)" id="sq-tot-thu">0</td>
+                  <td class="num" data-label="Cộng Chi tháng (đ)" id="sq-tot-chi">0</td>
+                  <td class="num" data-label="Số dư cuối kỳ (đ)" id="sq-tot-ton">0</td>
                   <td></td>
                 </tr>
               </tfoot>
@@ -1514,11 +1546,11 @@
           </div>
 
           <div class="doc-toolbar">
-            <h3>Sổ quỹ tiền mặt — Mẫu S11-H</h3>
+            <h3 id="s11-toolbar-title">Sổ quỹ tiền mặt — Mẫu S11-H</h3>
             <div class="btn-row">
-              <button class="btn" id="s11-word-btn" type="button">Tải Word (.doc)</button>
-              <button class="btn" id="s11-excel-btn" type="button">Tải Excel (.xlsx)</button>
-              <button class="btn solid" data-print="doc-s11">In sổ S11-H (Letter ngang)</button>
+              <button class="btn" id="s11-word-btn" type="button">Tải Word tháng đang chọn (.doc)</button>
+              <button class="btn" id="s11-excel-btn" type="button">Tải Excel tháng đang chọn (.xlsx)</button>
+              <button class="btn solid" id="s11-print-btn" data-print="doc-s11">In sổ tháng đang chọn (Letter ngang)</button>
             </div>
           </div>
           <div class="doc doc-land doc-s11" id="doc-s11"></div>
@@ -4742,6 +4774,9 @@
           persist();
           wrap.innerHTML = "";
           cfg.editingId = null;
+          /* Sổ quỹ tách theo tháng: lưu dòng xong chuyển bộ chọn sang đúng tháng
+             của dòng vừa lưu để cô thấy ngay dòng đó trong sổ tháng của nó. */
+          if (key === "soquy" && typeof s11SetMonth === "function") s11SetMonth(String(data.ngay || "").slice(0, 7), true);
           renderAll2();
         }
 
@@ -4938,6 +4973,7 @@
           DB.tonDau[key] = { amount: parseMoney(tienInp.value), month: thangInp.value };
           persist();
           wrap.innerHTML = "";
+          if (key === "soquy" && typeof s11SetMonth === "function") s11SetMonth(thangInp.value, true);
           renderAll2();
         }
 
@@ -5373,22 +5409,58 @@
             if (parts.length) note.textContent = parts.join(" ");
           }
         }
+        /* Bảng Sổ quỹ trên trang tách theo tháng như mẫu S11-H ở dưới: chỉ hiện
+           dòng Thu đảng phí của tháng đang chọn và các dòng thu – chi có ngày
+           chứng từ trong đúng tháng đó; dòng đầu là số dư đầu kỳ của tháng
+           (= số dư cuối kỳ tháng trước), dòng Cộng phát sinh ở chân bảng chỉ
+           cộng thu – chi trong tháng và cột Tồn cuối bảng là số dư cuối kỳ.
+           Thẻ Tồn quỹ ở Tổng quan vẫn là tồn chung mới nhất của toàn bộ sổ. */
         function renderSoquy() {
-          renderLedger("soquy",
-            { body: "sq-body", thu: "sq-tot-thu", chi: "sq-tot-chi", ton: "sq-tot-ton", bal: "bal-soquy", note: "sq-tondau-note" },
-            "Chưa có giao dịch tiền mặt nào được ghi vào sổ quỹ.",
-            function (r) {
-              return '<td data-label="Số phiếu">' + esc(r.sophieu) + "</td>" +
-                '<td data-label="Diễn giải">' + esc(r.diengiai) + (r._ctGroup ? '<span class="ct-auto-note">Tự điền từ chứng từ</span>' : "") + "</td>";
-            },
-            function () {
-              return '<td data-label="Số phiếu"></td>' +
-                '<td data-label="Diễn giải"><span class="open-label">Tồn tháng trước chuyển sang</span></td>';
-            },
-            function (label) {
-              return '<td data-label="Số phiếu"></td>' +
-                '<td data-label="Diễn giải"><span class="auto-label">Thu đảng phí tháng ' + label + ' (Chi bộ giữ lại 50%)</span><span class="auto-note">Tự cộng theo công thức từ Đối chiếu Cổng</span></td>';
-            });
+          var ym = s11CurrentMonth();
+          var d = buildS11(ym);
+          var label = dcMonthLabel(ym);
+          syncS11MonthUI(ym, d);
+          var html = '<tr class="open-row">' +
+            '<td data-label="Ngày">Đầu tháng ' + label + "</td>" +
+            '<td data-label="Số phiếu"></td>' +
+            '<td data-label="Diễn giải"><span class="open-label">Số dư đầu kỳ — tồn tháng trước chuyển sang</span></td>' +
+            '<td class="num" data-label="Thu (đ)">–</td>' +
+            '<td class="num" data-label="Chi (đ)">–</td>' +
+            '<td class="num money" data-label="Tồn (đ)">' + fmt(d.open) + "</td>" +
+            '<td class="actions-cell" data-label=""></td>' +
+            "</tr>";
+          if (!d.rows.length) {
+            html += '<tr class="empty-row"><td colspan="7">Tháng ' + label + " chưa có phát sinh thu – chi. Số dư đầu kỳ và số dư cuối kỳ bằng nhau: " + fmt(d.open) + " đ — vẫn in và xuất file riêng của tháng này được.</td></tr>";
+          } else {
+            html += d.rows.map(function (r) {
+              var rec = r.rec;
+              var dg = r.portal
+                ? '<span class="auto-label">' + esc(r.diengiai) + '</span><span class="auto-note">Tự cộng theo công thức từ Đối chiếu Cổng</span>'
+                : esc(r.diengiai) + ((rec && rec._ctGroup) ? '<span class="ct-auto-note">Tự điền từ chứng từ</span>' : "");
+              return "<tr" + (r.portal ? ' class="auto-row"' : ((rec && rec._ctGroup) ? ' class="ct-row"' : "")) + ">" +
+                '<td data-label="Ngày">' + esc(r.ngay) + "</td>" +
+                '<td data-label="Số phiếu">' + esc(r.soPT || r.soPC || "") + "</td>" +
+                '<td data-label="Diễn giải">' + dg + "</td>" +
+                '<td class="num" data-label="Thu (đ)">' + (r.thu ? fmt(r.thu) : "–") + "</td>" +
+                '<td class="num" data-label="Chi (đ)">' + (r.chi ? fmt(r.chi) : "–") + "</td>" +
+                '<td class="num money" data-label="Tồn (đ)">' + fmt(r.ton) + "</td>" +
+                '<td class="actions-cell" data-label="">' + (rec ? (rec._ctGroup ? rowCtActions("soquy", rec.id) : rowActions("soquy", rec.id)) : "") + "</td>" +
+                "</tr>";
+            }).join("");
+          }
+          document.getElementById("sq-body").innerHTML = html;
+          var totLabel = document.getElementById("sq-tot-label");
+          if (totLabel) totLabel.textContent = "Cộng phát sinh tháng " + label;
+          document.getElementById("sq-tot-thu").textContent = fmt(d.totThu);
+          document.getElementById("sq-tot-chi").textContent = fmt(d.totChi);
+          document.getElementById("sq-tot-ton").textContent = fmt(d.tonCuoi);
+          var bal = document.getElementById("bal-soquy");
+          if (bal) bal.textContent = fmt(ledgerTotals("soquy").ton) + " đ";
+          var note = document.getElementById("sq-tondau-note");
+          if (note) {
+            note.style.display = "block";
+            note.textContent = "Đang xem sổ quỹ tháng " + label + " riêng: số dư đầu kỳ " + fmt(d.open) + " đ (bằng số dư cuối kỳ tháng trước), cộng phát sinh Thu " + fmt(d.totThu) + " đ — Chi " + fmt(d.totChi) + " đ, số dư cuối kỳ " + fmt(d.tonCuoi) + " đ; lũy kế từ đầu năm đến hết tháng " + label + ": Thu " + fmt(d.lkThu) + " đ — Chi " + fmt(d.lkChi) + " đ. Dòng của tháng khác không hiện trong sổ tháng này — đổi Tháng / Năm ở bộ chọn phía trên để xem tháng khác. In, Tải Word và Tải Excel đều xuất đúng tháng " + label + " thành một file riêng (" + s11FileBase(ym) + ") để dễ in.";
+          }
         }
         function renderSothuchi() {
           renderLedger("sothuchi",
@@ -6176,7 +6248,7 @@
            ký”) — đã bỏ mẫu cũ: nay xuất đúng Sổ quỹ S11-H và Sổ thu – chi
            S01-TCĐ như các nút Tải Excel ở khối mẫu của từng sổ. */
         var sqMauBtn = document.getElementById("sq-mau-btn");
-        if (sqMauBtn) sqMauBtn.addEventListener("click", function () { downloadPack([packS11Sheet()], "So_quy_S11-H.xlsx"); });
+        if (sqMauBtn) sqMauBtn.addEventListener("click", function () { var ym = s11CurrentMonth(); downloadPack([packS11Sheet(ym)], s11FileBase(ym) + ".xlsx"); });
         var stcMauBtn = document.getElementById("stc-mau-btn");
         if (stcMauBtn) stcMauBtn.addEventListener("click", function () { downloadPack([packS01Sheet()], "So_thu_chi_S01-TCD.xlsx"); });
 
@@ -6899,35 +6971,161 @@
           return sh;
         }
 
-        /* ---------- S11-H: Sổ quỹ tiền mặt ----------
+        /* ---------- S11-H: Sổ quỹ tiền mặt — tách theo từng tháng ----------
            Chỉ dùng trang sổ theo file mẫu gốc (bìa sổ không đưa vào nữa);
-           thông tin bìa cũ trong DB.s11 không còn được dùng. */
-        function s11MonthText() {
-          var ym = (DB.dcTong && DB.dcTong.month) ? DB.dcTong.month : ((DB.tonDau && DB.tonDau.soquy) ? DB.tonDau.soquy.month : "");
-          var p = String(ym || "").split("-");
+           thông tin bìa cũ trong DB.s11 không còn được dùng.
+           Tháng nào ra tháng đó: sổ của tháng đang chọn chỉ gồm dòng Thu đảng
+           phí của tháng đó và các dòng thu – chi có ngày chứng từ trong đúng
+           tháng đó, tuyệt đối không lẫn dòng tháng khác. Số dư đầu kỳ của
+           tháng = số dư cuối kỳ của tháng trước, tính từ số dư đầu kỳ gốc
+           (DB.tonDau.soquy, áp dụng từ tháng của nó) cộng/trừ toàn bộ phát
+           sinh các tháng trước; Cộng phát sinh chỉ cộng thu – chi trong tháng;
+           Số dư cuối kỳ = đầu kỳ + thu tháng − chi tháng; Lũy kế từ đầu năm
+           cộng phát sinh từ tháng 1 đến hết tháng đang chọn. Tháng chưa có
+           phát sinh vẫn có số dư đầu kỳ và cuối kỳ bằng nhau để in được.
+           buildS11() không truyền tháng giữ cách cũ (toàn bộ sổ) cho sheet
+           Sổ quỹ trong bộ biểu mẫu Excel nhiều sheet ở mục Xuất file. */
+        var s11SelectedMonth = null;
+        var s11MonthTouched = false;
+        function s11ValidYM(ym) {
+          return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(ym || ""));
+        }
+        function s11RowYM(r) {
+          var ym = String((r && r.ngay) || "").slice(0, 7);
+          return s11ValidYM(ym) ? ym : "";
+        }
+        function s11LatestDataMonth() {
+          var months = [];
+          if (DB.dcTong && s11ValidYM(DB.dcTong.month)) months.push(DB.dcTong.month);
+          if (DB.tonDau && DB.tonDau.soquy && s11ValidYM(DB.tonDau.soquy.month)) months.push(DB.tonDau.soquy.month);
+          (DB.soquy || []).forEach(function (r) {
+            var ym = s11RowYM(r);
+            if (ym) months.push(ym);
+          });
+          months.sort();
+          return months.length ? months[months.length - 1] : "";
+        }
+        /* Mặc định: tháng có dữ liệu gần nhất, chưa có dữ liệu thì tháng hiện
+           tại. Cô đã tự chọn tháng thì giữ nguyên tháng đó qua các lần vẽ lại;
+           dữ liệu đồng bộ về sau (chưa tự chọn) thì mặc định tự theo tháng
+           có dữ liệu gần nhất. */
+        function s11CurrentMonth() {
+          if (!s11MonthTouched || !s11ValidYM(s11SelectedMonth)) {
+            s11SelectedMonth = s11LatestDataMonth() || currentMonthValue();
+          }
+          return s11SelectedMonth;
+        }
+        function s11SetMonth(ym, touched) {
+          if (!s11ValidYM(ym)) return false;
+          s11SelectedMonth = ym;
+          if (touched) s11MonthTouched = true;
+          return true;
+        }
+        function s11ShiftMonth(ym, delta) {
+          var p = String(ym).split("-");
+          var d = new Date(Number(p[0]), Number(p[1]) - 1 + delta, 1);
+          var m = d.getMonth() + 1;
+          return d.getFullYear() + "-" + (m < 10 ? "0" + m : "" + m);
+        }
+        function s11FileBase(ym) {
+          var v = s11ValidYM(ym) ? ym : s11CurrentMonth();
+          var p = v.split("-");
+          return "So-quy-tien-mat-thang-" + p[1] + "-" + p[0];
+        }
+        function syncS11MonthUI(ym, d) {
+          var label = dcMonthLabel(ym);
+          var inp = document.getElementById("sq-month");
+          if (inp && inp.value !== ym) inp.value = ym;
+          var sum = document.getElementById("sq-month-summary");
+          if (sum && d) {
+            sum.innerHTML = "Đang xem <strong>sổ tháng " + label + "</strong> riêng — Đầu kỳ <strong>" + fmt(d.open) + " đ</strong> · Cộng thu " + fmt(d.totThu) + " đ · Cộng chi " + fmt(d.totChi) + " đ · Cuối kỳ <strong>" + fmt(d.tonCuoi) + " đ</strong>.";
+          }
+          var title = document.getElementById("s11-toolbar-title");
+          if (title) title.textContent = "Sổ quỹ tiền mặt tháng " + label + " — Mẫu S11-H";
+          var wb = document.getElementById("s11-word-btn");
+          if (wb) wb.textContent = "Tải Word tháng " + label + " (.doc)";
+          var eb = document.getElementById("s11-excel-btn");
+          if (eb) eb.textContent = "Tải Excel tháng " + label + " (.xlsx)";
+          var pb = document.getElementById("s11-print-btn");
+          if (pb) pb.textContent = "In sổ tháng " + label + " (Letter ngang)";
+          var mb = document.getElementById("sq-mau-btn");
+          if (mb) mb.textContent = "Xuất Excel Sổ quỹ tháng " + label + " (S11-H, Letter ngang)";
+        }
+        function s11MonthText(ym) {
+          var v = s11ValidYM(ym) ? ym : ((DB.dcTong && DB.dcTong.month) ? DB.dcTong.month : ((DB.tonDau && DB.tonDau.soquy) ? DB.tonDau.soquy.month : ""));
+          var p = String(v || "").split("-");
           return (p.length === 2 && p[0] && p[1]) ? ("Tháng " + Number(p[1]) + " năm " + p[0]) : "Tháng …… năm ………";
         }
-        function buildS11() {
-          var td = (DB.tonDau && DB.tonDau.soquy) ? DB.tonDau.soquy : null;
-          var open = td ? (Number(td.amount) || 0) : 0;
-          var rows = [];
+        /* Toàn bộ phát sinh của sổ theo thứ tự thời gian: dòng Thu đảng phí
+           trên Cổng thuộc tháng của nó (đứng đầu tháng đó), các dòng sổ quỹ
+           thuộc tháng của ngày chứng từ. */
+        function s11Events() {
+          var ev = [];
           var portalAmt = portalMoney();
-          var run = open, totThu = 0, totChi = 0;
-          if (DB.dcTong && DB.dcTong.month && portalAmt > 0) {
-            run += portalAmt; totThu += portalAmt;
-            rows.push({ ngay: "Tháng " + dcMonthLabel(DB.dcTong.month), soPT: "", soPC: "", diengiai: "Thu đảng phí tháng " + dcMonthLabel(DB.dcTong.month) + " (Chi bộ giữ lại 50%)", thu: portalAmt, chi: 0, ton: run });
+          if (DB.dcTong && s11ValidYM(DB.dcTong.month) && portalAmt > 0) {
+            ev.push({ ym: DB.dcTong.month, ngay: "Tháng " + dcMonthLabel(DB.dcTong.month), soPT: "", soPC: "", diengiai: "Thu đảng phí tháng " + dcMonthLabel(DB.dcTong.month) + " (Chi bộ giữ lại 50%)", thu: portalAmt, chi: 0, portal: true, rec: null, _sort: DB.dcTong.month + "-00", _seq: -1 });
           }
           sortedLedger(DB.soquy || []).forEach(function (r) {
+            var ym = s11RowYM(r);
+            if (!ym) return;
             var thu = parseMoney(r.thu), chi = parseMoney(r.chi);
-            totThu += thu; totChi += chi; run += thu - chi;
-            rows.push({ ngay: fmtDate(r.ngay), soPT: thu > 0 ? String(r.sophieu || "") : "", soPC: chi > 0 ? String(r.sophieu || "") : "", diengiai: String(r.diengiai || ""), thu: thu, chi: chi, ton: run });
+            ev.push({ ym: ym, ngay: fmtDate(r.ngay), soPT: thu > 0 ? String(r.sophieu || "") : "", soPC: chi > 0 ? String(r.sophieu || "") : "", diengiai: String(r.diengiai || ""), thu: thu, chi: chi, portal: false, rec: r, _sort: String(r.ngay || ""), _seq: r._seq || 0 });
           });
-          return { open: open, rows: rows, totThu: totThu, totChi: totChi, tonCuoi: run };
+          ev.sort(function (a, b) {
+            if (a._sort !== b._sort) return a._sort < b._sort ? -1 : 1;
+            return a._seq - b._seq;
+          });
+          return ev;
+        }
+        function buildS11(ym) {
+          var td = (DB.tonDau && DB.tonDau.soquy) ? DB.tonDau.soquy : null;
+          var base = td ? (Number(td.amount) || 0) : 0;
+          var anchor = (td && s11ValidYM(td.month)) ? td.month : "";
+          var ev = s11Events();
+          if (!s11ValidYM(ym)) {
+            var runAll = base, totThuAll = 0, totChiAll = 0;
+            ev.forEach(function (e) {
+              totThuAll += e.thu; totChiAll += e.chi; runAll += e.thu - e.chi; e.ton = runAll;
+            });
+            return { ym: "", open: base, rows: ev, totThu: totThuAll, totChi: totChiAll, tonCuoi: runAll, lkThu: totThuAll, lkChi: totChiAll };
+          }
+          var open;
+          if (anchor) {
+            /* Số dư đầu kỳ gốc là số dư đầu tháng áp dụng: tháng sau cộng dồn
+               phát sinh từ tháng áp dụng đến trước tháng đang chọn; tháng
+               trước tháng áp dụng thì trừ ngược lại để chuỗi tháng khớp nhau. */
+            open = base;
+            ev.forEach(function (e) {
+              if (ym >= anchor) {
+                if (e.ym >= anchor && e.ym < ym) open += e.thu - e.chi;
+              } else if (e.ym >= ym && e.ym < anchor) {
+                open -= e.thu - e.chi;
+              }
+            });
+          } else {
+            open = 0;
+            ev.forEach(function (e) {
+              if (e.ym < ym) open += e.thu - e.chi;
+            });
+          }
+          var run = open, totThu = 0, totChi = 0, lkThu = 0, lkChi = 0, rows = [];
+          ev.forEach(function (e) {
+            if (e.ym.slice(0, 4) === ym.slice(0, 4) && e.ym <= ym) {
+              lkThu += e.thu; lkChi += e.chi;
+            }
+            if (e.ym === ym) {
+              totThu += e.thu; totChi += e.chi; run += e.thu - e.chi; e.ton = run;
+              rows.push(e);
+            }
+          });
+          return { ym: ym, open: open, rows: rows, totThu: totThu, totChi: totChi, tonCuoi: run, lkThu: lkThu, lkChi: lkChi };
         }
         function renderS11() {
           var el = document.getElementById("doc-s11");
           if (!el) return;
-          var d = buildS11();
+          var ym = s11CurrentMonth();
+          var d = buildS11(ym);
+          syncS11MonthUI(ym, d);
           function nc(vv) { return "<td class='num'>" + (vv ? fmt(vv) : "") + "</td>"; }
           var body = '<tr><td></td><td></td><td></td><td></td><td class="b">Số dư đầu kỳ</td><td></td><td></td><td class="num">' + fmt(d.open) + "</td><td></td></tr>";
           d.rows.forEach(function (r) {
@@ -6935,13 +7133,13 @@
           });
           body += '<tr class="tot"><td></td><td></td><td></td><td></td><td>Cộng phát sinh</td>' + nc(d.totThu) + nc(d.totChi) + "<td></td><td></td></tr>";
           body += '<tr class="tot"><td></td><td></td><td></td><td></td><td>Số dư cuối kỳ</td><td></td><td></td><td class="num">' + fmt(d.tonCuoi) + "</td><td></td></tr>";
-          body += '<tr class="tot"><td></td><td></td><td></td><td></td><td>Lũy kế từ đầu năm</td>' + nc(d.totThu) + nc(d.totChi) + '<td class="num">' + fmt(d.tonCuoi) + "</td><td></td></tr>";
+          body += '<tr class="tot"><td></td><td></td><td></td><td></td><td>Lũy kế từ đầu năm</td>' + nc(d.lkThu) + nc(d.lkChi) + '<td class="num">' + fmt(d.tonCuoi) + "</td><td></td></tr>";
           el.innerHTML =
             '<div class="s11-head"><div class="s11-left">Đảng bộ Tiểu học Tân Huề<br />Chi bộ: Tiểu học Tân Bình 2<br />Mã QHNS:</div>' +
             '<div class="s11-right"><b>Mẫu số: S11-H</b><br />(Ban hành kèm theo Thông tư 107/2017/TT-BTC<br />ngày 10/10/2017 của Bộ Tài chính)</div></div>' +
             '<div class="s11-title">SỔ QUỸ TIỀN MẶT</div>' +
             '<div class="s11-sub">(Sổ chi tiết quỹ tiền mặt)</div>' +
-            '<div class="s11-month">' + s11MonthText() + "</div>" +
+            '<div class="s11-month">' + s11MonthText(ym) + "</div>" +
             '<table class="s11-t"><colgroup><col style="width:9.56%" /><col style="width:12.33%" /><col style="width:7.93%" /><col style="width:8.05%" /><col style="width:14.79%" /><col style="width:9.82%" /><col style="width:8.8%" /><col style="width:18.92%" /><col style="width:9.8%" /></colgroup><thead>' +
             '<tr><th rowspan="2">Ngày. tháng ghi sổ</th><th rowspan="2">Ngày. tháng chứng từ</th><th colspan="2">Số hiệu</th><th rowspan="2">Diễn giải</th><th colspan="3">Số tiền</th><th rowspan="2">Ghi chú</th></tr>' +
             "<tr><th>Phiếu thu</th><th>Phiếu chi</th><th>Thu</th><th>Chi</th><th>Tồn</th></tr>" +
@@ -6950,8 +7148,9 @@
             '<div class="s11-sign"><div class="s11-sign-l"><div class="s11-role">NGƯỜI LẬP</div><div class="s11-space"></div><div class="s11-name">Trần Vĩnh Thiên Nhi</div></div>' +
             '<div class="s11-sign-r"><div class="s11-date">Ngày …… tháng …… năm ………</div><div class="s11-role">BÍ THƯ CHI BỘ</div><div class="s11-space"></div><div class="s11-name">Nguyễn Thị Hồng Thủy</div></div></div>';
         }
-        function buildWordS11() {
-          var d = buildS11();
+        function buildWordS11(ymOpt) {
+          var ym = s11ValidYM(ymOpt) ? ymOpt : s11CurrentMonth();
+          var d = buildS11(ym);
           function nc(vv) { return "<td class='num'>" + (vv ? fmt(vv) : "") + "</td>"; }
           var rows = '<tr><td></td><td></td><td></td><td></td><td><b>Số dư đầu kỳ</b></td><td></td><td></td><td class="num">' + fmt(d.open) + "</td><td></td></tr>";
           d.rows.forEach(function (r) {
@@ -6959,13 +7158,13 @@
           });
           rows += '<tr><td></td><td></td><td></td><td></td><td><b>Cộng phát sinh</b></td>' + nc(d.totThu) + nc(d.totChi) + "<td></td><td></td></tr>";
           rows += '<tr><td></td><td></td><td></td><td></td><td><b>Số dư cuối kỳ</b></td><td></td><td></td><td class="num"><b>' + fmt(d.tonCuoi) + "</b></td><td></td></tr>";
-          rows += '<tr><td></td><td></td><td></td><td></td><td><b>Lũy kế từ đầu năm</b></td>' + nc(d.totThu) + nc(d.totChi) + '<td class="num"><b>' + fmt(d.tonCuoi) + "</b></td><td></td></tr>";
+          rows += '<tr><td></td><td></td><td></td><td></td><td><b>Lũy kế từ đầu năm</b></td>' + nc(d.lkThu) + nc(d.lkChi) + '<td class="num"><b>' + fmt(d.tonCuoi) + "</b></td><td></td></tr>";
           var body =
             '<table width="100%" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:top;font-weight:bold;font-size:12pt">Đảng bộ Tiểu học Tân Huề<br />Chi bộ: Tiểu học Tân Bình 2<br />Mã QHNS:</td>' +
             '<td style="vertical-align:top;text-align:center;font-size:10pt"><b>Mẫu số: S11-H</b><br />(Ban hành kèm theo Thông tư 107/2017/TT-BTC<br />ngày 10/10/2017 của Bộ Tài chính)</td></tr></table>' +
             '<p style="text-align:center;font-weight:bold;font-size:16pt;margin:8pt 0 0">SỔ QUỸ TIỀN MẶT</p>' +
             '<p style="text-align:center;font-size:14pt;margin:0">(Sổ chi tiết quỹ tiền mặt)</p>' +
-            '<p style="text-align:center;font-size:14pt;margin:0">' + s11MonthText() + "</p>" +
+            '<p style="text-align:center;font-size:14pt;margin:0">' + s11MonthText(ym) + "</p>" +
             '<table class="dt" border="1"><colgroup><col style="width:9.56%" /><col style="width:12.33%" /><col style="width:7.93%" /><col style="width:8.05%" /><col style="width:14.79%" /><col style="width:9.82%" /><col style="width:8.8%" /><col style="width:18.92%" /><col style="width:9.8%" /></colgroup><thead>' +
             '<tr><th rowspan="2">Ngày. tháng ghi sổ</th><th rowspan="2">Ngày. tháng chứng từ</th><th colspan="2">Số hiệu</th><th rowspan="2">Diễn giải</th><th colspan="3">Số tiền</th><th rowspan="2">Ghi chú</th></tr>' +
             "<tr><th>Phiếu thu</th><th>Phiếu chi</th><th>Thu</th><th>Chi</th><th>Tồn</th></tr>" +
@@ -6974,16 +7173,17 @@
             '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:14pt"><tr>' +
             '<td width="10%"></td><td width="20%" align="center" style="text-align:center;vertical-align:top"><br /><b>NGƯỜI LẬP</b><br /><br /><br /><br /><b>Trần Vĩnh Thiên Nhi</b></td>' +
             '<td width="41%"></td><td width="29%" align="center" style="text-align:center;vertical-align:top"><span style="white-space:nowrap">Ngày …… tháng …… năm ………</span><br /><b>BÍ THƯ CHI BỘ</b><br /><br /><br /><br /><b>Nguyễn Thị Hồng Thủy</b></td></tr></table>';
-          var pageStyle = "@page Section1{size:279.4mm 215.9mm;mso-page-orientation:landscape;margin:5mm 15.9mm 15.9mm 12.7mm;mso-header-margin:0mm;mso-footer-margin:0mm}div.Section1{page:Section1}";
+          var pageStyle = "@page Section1{size:279.4mm 215.9mm;mso-page-orientation:landscape;margin:5mm 15.9mm 8mm 12.7mm;mso-header-margin:0mm;mso-footer-margin:0mm}div.Section1{page:Section1}";
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
-            '<head><meta charset="utf-8" /><title>Sổ quỹ tiền mặt S11-H</title>' +
+            '<head><meta charset="utf-8" /><title>Sổ quỹ tiền mặt ' + s11MonthText(ym) + ' — Mẫu S11-H</title>' +
             '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
             "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.3;color:#000}table.dt{border-collapse:collapse;width:100%;margin-top:10pt}table.dt th,table.dt td{border:1pt solid #000;padding:2px 4px;font-size:12pt}table.dt th{text-align:center}table.dt td.num{text-align:right}</style></head><body>' +
             '<div class="Section1">' + body + "</div></body></html>";
         }
-        function packS11Sheet() {
-          var d = buildS11();
-          var sh = newSheet("Sổ quỹ S11-H", [15, 19, 12, 13, 23, 15, 14, 29, 15], true);
+        function packS11Sheet(ymOpt) {
+          var monthly = s11ValidYM(ymOpt);
+          var d = buildS11(monthly ? ymOpt : null);
+          var sh = newSheet(monthly ? ("Sổ quỹ tháng " + dcMonthLabel(ymOpt).replace("/", "-")) : "Sổ quỹ S11-H", [15, 19, 12, 13, 23, 15, 14, 29, 15], true);
           var r;
           r = sRow(sh, 21, [cT("Đảng bộ Tiểu học Tân Huề", 1), cT("", 0), cT("", 0), cT("", 0), cT("", 0), cT("", 0), cT("", 0), cT("Mẫu số: S11-H", 1), cT("", 0)]);
           sMerge(sh, "A" + r + ":E" + r); sMerge(sh, "H" + r + ":I" + r);
@@ -6993,7 +7193,7 @@
           sMerge(sh, "A" + r + ":E" + r); sMerge(sh, "H" + r + ":I" + r);
           r = sRow(sh, 27, [cT("SỔ QUỸ TIỀN MẶT", 3)]); sMerge(sh, "A" + r + ":I" + r);
           r = sRow(sh, 20, [cT("(Sổ chi tiết quỹ tiền mặt)", 4)]); sMerge(sh, "A" + r + ":I" + r);
-          r = sRow(sh, 20, [cT(s11MonthText(), 12)]); sMerge(sh, "A" + r + ":I" + r);
+          r = sRow(sh, 20, [cT(s11MonthText(monthly ? ymOpt : null), 12)]); sMerge(sh, "A" + r + ":I" + r);
           sRow(sh, 8, []);
           r = sRow(sh, 22, [cT("Ngày. tháng ghi sổ", 5), cT("Ngày. tháng chứng từ", 5), cT("Số hiệu", 5), cT("", 5), cT("Diễn giải", 5), cT("Số tiền", 5), cT("", 5), cT("", 5), cT("Ghi chú", 5)]);
           sMerge(sh, "C" + r + ":D" + r); sMerge(sh, "F" + r + ":H" + r);
@@ -7007,7 +7207,7 @@
           var rPS11 = sRow(sh, 22, [cT("", 10), cT("", 10), cT("", 10), cT("", 10), cT("Cộng phát sinh", 10), cN(d.totThu, 11), cN(d.totChi, 11), cT("", 10), cT("", 10)]);
           var rCK11 = sRow(sh, 22, [cT("", 10), cT("", 10), cT("", 10), cT("", 10), cT("Số dư cuối kỳ", 10), cT("", 10), cT("", 10), cN(d.tonCuoi, 11), cT("", 10)]);
           sh.totThuRef = "F" + rPS11; sh.totChiRef = "G" + rPS11; sh.tonRef = "H" + rCK11;
-          sRow(sh, 22, [cT("", 10), cT("", 10), cT("", 10), cT("", 10), cT("Lũy kế từ đầu năm", 10), cN(d.totThu, 11), cN(d.totChi, 11), cN(d.tonCuoi, 11), cT("", 10)]);
+          sRow(sh, 22, [cT("", 10), cT("", 10), cT("", 10), cT("", 10), cT("Lũy kế từ đầu năm", 10), cN(d.lkThu, 11), cN(d.lkChi, 11), cN(d.tonCuoi, 11), cT("", 10)]);
           sRow(sh, 10, []);
           r = sRow(sh, 20, [cT("", 0), cT("", 0), cT("", 0), cT("", 0), cT("", 0), cT("", 0), cT("", 0), cT("Ngày …… tháng …… năm ………", 13), cT("", 0)]);
           sMerge(sh, "H" + r + ":I" + r);
@@ -7025,9 +7225,31 @@
           b = document.getElementById("s01-excel-btn");
           if (b) b.addEventListener("click", function () { downloadPack([packS01Sheet()], "So_thu_chi_S01-TCD.xlsx"); });
           b = document.getElementById("s11-word-btn");
-          if (b) b.addEventListener("click", function () { downloadBlobFile("So_quy_S11-H.doc", buildWordS11(), "application/msword"); });
+          if (b) b.addEventListener("click", function () { var ym = s11CurrentMonth(); downloadBlobFile(s11FileBase(ym) + ".doc", buildWordS11(ym), "application/msword"); });
           b = document.getElementById("s11-excel-btn");
-          if (b) b.addEventListener("click", function () { downloadPack([packS11Sheet()], "So_quy_S11-H.xlsx"); });
+          if (b) b.addEventListener("click", function () { var ym = s11CurrentMonth(); downloadPack([packS11Sheet(ym)], s11FileBase(ym) + ".xlsx"); });
+          /* Bộ chọn Tháng / Năm của Sổ quỹ: đổi tháng là bảng sổ, mẫu S11-H và
+             các nút In / Word / Excel đều chuyển sang đúng tháng đó. */
+          var sqMonthInp = document.getElementById("sq-month");
+          if (sqMonthInp) {
+            sqMonthInp.addEventListener("change", function () {
+              if (s11SetMonth(sqMonthInp.value, true)) renderAll2();
+              else sqMonthInp.value = s11CurrentMonth();
+            });
+            sqMonthInp.addEventListener("click", function () {
+              try { if (typeof sqMonthInp.showPicker === "function") sqMonthInp.showPicker(); } catch (e) {}
+            });
+          }
+          var sqPrev = document.getElementById("sq-month-prev");
+          if (sqPrev) sqPrev.addEventListener("click", function () {
+            s11SetMonth(s11ShiftMonth(s11CurrentMonth(), -1), true);
+            renderAll2();
+          });
+          var sqNext = document.getElementById("sq-month-next");
+          if (sqNext) sqNext.addEventListener("click", function () {
+            s11SetMonth(s11ShiftMonth(s11CurrentMonth(), 1), true);
+            renderAll2();
+          });
         })();
 
         /* ---------- Báo cáo: nút “Lấy dữ liệu hệ thống” ----------
