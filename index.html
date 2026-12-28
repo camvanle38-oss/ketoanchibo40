@@ -525,40 +525,7 @@
       .backup-status.ok{color:var(--green);font-weight:600;background:var(--green-soft);border:1px solid #bcdcc6}
       .backup-status.warn{color:var(--red);font-weight:600;background:var(--red-soft);border:1px solid #e3b8b8}
 
-      /* ---------- Đăng nhập Google & đồng bộ Drive ---------- */
-      #login-overlay{
-        position:fixed;inset:0;z-index:200;background:var(--bg);
-        display:flex;align-items:center;justify-content:center;padding:20px;
-      }
-      .login-card{
-        background:var(--surface);border:1px solid var(--line);border-radius:20px;
-        box-shadow:var(--shadow);padding:38px 36px;max-width:440px;width:100%;text-align:center;
-      }
-      .login-card .login-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
-      .login-card h1{margin:8px 0 10px;font-size:27px;font-weight:800;line-height:1.25}
-      .login-card p{margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.65}
-      .btn-google{
-        display:inline-flex;align-items:center;justify-content:center;gap:11px;width:100%;
-        margin-top:24px;background:var(--red);border:1px solid var(--red-dark);color:#fff;
-        border-radius:12px;padding:13px 20px;font-size:15.5px;font-weight:700;min-height:3.1rem;
-        box-shadow:0 4px 12px rgba(158,27,27,.22);transition:background .15s ease;
-      }
-      .btn-google:hover{background:var(--red-dark)}
-      .btn-google .g-badge{
-        flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#fff;
-        display:inline-flex;align-items:center;justify-content:center;
-      }
-      .btn-google .g-badge svg{width:15px;height:15px}
-      .login-status{margin-top:16px;font-size:14px;line-height:1.6;border-radius:11px;padding:11px 14px;display:none}
-      .login-status.warn{color:var(--red);font-weight:600;background:var(--red-soft);border:1px solid #e3b8b8}
-      .login-status.info{color:#453829;background:var(--gold-soft);border:1px solid #e7d6a8}
-      .local-only-row{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
-      .local-only-btn{
-        background:none;border:none;color:var(--red-dark);font-size:14.5px;font-weight:700;
-        text-decoration:underline;text-underline-offset:3px;padding:6px 8px;min-height:2.25rem;
-      }
-      .local-only-btn:hover{color:var(--red)}
-      .local-only-note{margin-top:6px!important;font-size:13px!important}
+      /* ---------- Đăng nhập Google (tùy chọn) & đồng bộ Drive ---------- */
       /* Thanh tài khoản ở góc trên trang */
       #auth-bar{
         display:none;align-items:center;gap:8px 14px;flex-wrap:wrap;
@@ -577,8 +544,8 @@
         transition:background .15s ease,border-color .15s ease;
       }
       .btn-auth:hover{background:var(--gold-soft);border-color:#d9c48d}
+      #sync-status.warn{color:var(--red);font-weight:600;flex-basis:100%}
       @media print{
-        #login-overlay{display:none!important}
         #auth-bar{display:none!important}
       }
 
@@ -1250,66 +1217,6 @@
     </style>
   </head>
   <body>
-    <!-- Màn hình đăng nhập Google: chỉ hiện khi mở trang trên web (http/https);
-         mở file .html trực tiếp trên máy (file://) thì bỏ qua, vào thẳng trang. -->
-    <div id="login-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="login-title">
-      <div class="login-card">
-        <div class="login-kicker">Sổ sách Chi bộ</div>
-        <h1 id="login-title">Kế toán Chi bộ 4.0</h1>
-        <p>Đăng nhập bằng tài khoản Google của cô để trang tự tải dữ liệu đã lưu trên Google Drive về — đổi máy, đổi trình duyệt vẫn thấy đủ số liệu cũ.</p>
-        <button type="button" class="btn-google" id="google-login-btn">
-          <span class="g-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.2-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg></span>
-          Đăng nhập bằng Google
-        </button>
-        <p class="login-status" id="login-status" role="status"></p>
-        <div class="local-only-row">
-          <button type="button" class="local-only-btn" id="local-only-btn">Dùng dữ liệu trên máy này</button>
-          <p class="local-only-note">Vào trang không cần đăng nhập — chỉ dùng dữ liệu đã lưu trên máy / trình duyệt này, không đồng bộ qua Google Drive.</p>
-        </div>
-      </div>
-    </div>
-    <script>
-      // Hiện màn hình đăng nhập ngay khi mở trên web để che trang từ đầu;
-      // mở file trên máy (file://) thì giữ nguyên, vào thẳng trang như cũ.
-      (function () {
-        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-          var ov = document.getElementById("login-overlay");
-          if (ov) ov.style.display = "flex";
-        }
-        /* Lối vào bằng dữ liệu trên máy gắn NGAY tại đây, trước mọi mã khác
-           của trang: dù phần sổ sách hay phần đăng nhập Google ở cuối trang
-           có lỗi khởi tạo (dữ liệu cũ lạ dạng, thư viện Google không tải
-           được…), bấm “Dùng dữ liệu trên máy này” vẫn luôn vào được trang.
-           Phần đăng nhập ở cuối trang đọc cờ __chiboLocalOnly để đồng bộ
-           thanh tài khoản và không hiện lại màn hình đăng nhập nữa. */
-        var localBtn = document.getElementById("local-only-btn");
-        if (localBtn) {
-          localBtn.addEventListener("click", function () {
-            window.__chiboLocalOnly = true;
-            var o = document.getElementById("login-overlay");
-            if (o) o.style.display = "none";
-            if (typeof window.__chiboEnterLocalOnly === "function") {
-              try { window.__chiboEnterLocalOnly(); } catch (e) {}
-            }
-          });
-        }
-        /* Nút Google: nếu mã đăng nhập ở cuối trang chưa sẵn sàng (chưa tải
-           xong hoặc lỗi khởi tạo) thì báo rõ nguyên nhân ngay tại chỗ thay
-           vì bấm không thấy gì; mã sẵn sàng thì để mã đó xử lí như cũ. */
-        var googleBtn = document.getElementById("google-login-btn");
-        if (googleBtn) {
-          googleBtn.addEventListener("click", function () {
-            if (window.__chiboLoginReady) return;
-            var st = document.getElementById("login-status");
-            if (st) {
-              st.textContent = "Phần đăng nhập Google chưa sẵn sàng (có thể do mạng chậm hoặc thư viện Google chưa tải xong). Cô chờ vài giây rồi bấm lại, hoặc bấm “Dùng dữ liệu trên máy này” ở dưới để vào trang trước — dữ liệu trên máy vẫn còn nguyên.";
-              st.className = "login-status warn";
-              st.style.display = "block";
-            }
-          });
-        }
-      })();
-    </script>
     <header class="mobile-bar">
       <button class="menu-btn" id="menu-btn" aria-label="Mở menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1379,13 +1286,13 @@
       </aside>
 
       <main>
-        <div id="auth-bar">
-          <span id="auth-info"></span>
+        <div id="auth-bar" class="show">
+          <span id="auth-info">Đang dùng dữ liệu trên máy này (chưa đăng nhập Google).</span>
           <span id="sync-status" role="status"></span>
           <span id="last-saved" role="status"></span>
           <span class="auth-spacer"></span>
           <button type="button" class="btn-auth" id="auth-reload-btn" style="display:none">Tải lại dữ liệu mới nhất</button>
-          <button type="button" class="btn-auth" id="auth-login-btn" style="display:none">Đăng nhập bằng Google</button>
+          <button type="button" class="btn-auth" id="auth-login-btn">Đăng nhập Google để đồng bộ</button>
           <button type="button" class="btn-auth" id="auth-logout-btn" style="display:none">Đăng xuất</button>
         </div>
         <div class="top-date-row">
@@ -9093,7 +9000,14 @@
         "use strict";
 
         /* ================================================================
-           Đăng nhập Google + đồng bộ dữ liệu lên Google Drive
+           Đăng nhập Google (tùy chọn) + đồng bộ dữ liệu lên Google Drive
+           - KHÔNG có màn hình đăng nhập chặn trang: mở trang là vào thẳng
+             Tổng quan với dữ liệu trên máy. Đăng nhập Google chỉ là nút tùy
+             chọn ở thanh đầu trang để đồng bộ Drive khi cô muốn; lỗi đăng
+             nhập chỉ hiện thông báo nhỏ ở thanh đó, trang vẫn dùng bình
+             thường. Trình duyệt còn phiên Google của lần đăng nhập trước
+             (ghi nhớ tài khoản đã đăng nhập thành công) thì trang tự nối
+             lại đồng bộ lặng lẽ, không bật cửa sổ chọn tài khoản.
            - Client ID là mã công khai, gắn trực tiếp vào trang.
            - Dữ liệu đồng bộ: toàn bộ khóa localStorage bắt đầu bằng "chibo_",
              đóng gói vào MỘT file chung "ke-toan-chi-bo-40-data.json" nằm trên
@@ -9123,10 +9037,6 @@
         var LOG_SHEET_TAB = "Trang tính1";
 
         var isWeb = window.location.protocol === "http:" || window.location.protocol === "https:";
-        var overlay = document.getElementById("login-overlay");
-        var loginBtn = document.getElementById("google-login-btn");
-        var localOnlyBtn = document.getElementById("local-only-btn");
-        var loginStatus = document.getElementById("login-status");
         var authBar = document.getElementById("auth-bar");
         var authInfo = document.getElementById("auth-info");
         var syncStatus = document.getElementById("sync-status");
@@ -9142,38 +9052,38 @@
         var driveFileId = null;
         var syncTimer = null;
         var applyingRemote = false; /* đang ghi dữ liệu từ Drive xuống — không đẩy ngược lên */
-        var enteredLocalOnly = false;
-        var enteredApp = false; /* đã vào trong trang (đăng nhập hoặc dữ liệu trên máy) */
+        var silentAttempt = false; /* đang thử nối lại phiên Google lặng lẽ khi mở trang */
+        /* Ghi nhớ tài khoản đã đăng nhập thành công trên trình duyệt này để
+           lần mở trang sau tự nối lại đồng bộ lặng lẽ. Khóa riêng, không bắt
+           đầu bằng "chibo_" nên không bị gom vào dữ liệu đồng bộ Drive. */
+        var AUTH_HINT_KEY = "ketoan_chibo_google_hint_v1";
+        function getAuthHint() {
+          try { return window.localStorage.getItem(AUTH_HINT_KEY) || ""; } catch (e) { return ""; }
+        }
+        function setAuthHint(email) {
+          try { if (email) window.localStorage.setItem(AUTH_HINT_KEY, email); } catch (e) {}
+        }
+        function clearAuthHint() {
+          try { window.localStorage.removeItem(AUTH_HINT_KEY); } catch (e) {}
+        }
         var sharedModifiedTime = null; /* mốc sửa đổi của file chung lần cuối trang biết */
         var lastSavedInfo = null; /* {name, email, at} — người lưu gần nhất lên sổ chung */
         var sharedNotReady = false; /* thầy Nhi đăng nhập mà sổ chung chưa được tạo */
         var pollTimer = null; /* hẹn giờ tự kiểm tra sổ chung mỗi 60 giây */
 
         /* ---------- Giao diện trạng thái đăng nhập ---------- */
-        function showLoginStatus(msg, kind) {
-          if (!loginStatus) return;
-          loginStatus.textContent = msg;
-          loginStatus.className = "login-status " + (kind || "info");
-          loginStatus.style.display = "block";
+        /* Thông báo nhỏ ở thanh tài khoản đầu trang — không bao giờ che
+           trang hay chặn việc dùng sổ. */
+        function setSyncStatus(msg) {
+          if (!syncStatus) return;
+          syncStatus.textContent = msg || "";
+          syncStatus.classList.remove("warn");
         }
-        function hideOverlay() {
-          enteredApp = true;
-          if (overlay) overlay.style.display = "none";
+        function showAuthNotice(msg) {
+          if (!syncStatus) return;
+          syncStatus.textContent = msg || "";
+          syncStatus.classList.add("warn");
         }
-        function showOverlay(msg) {
-          if (!overlay || !isWeb) return;
-          /* Đã vào trong trang rồi thì lỗi đồng bộ / hết phiên Google không
-             được kéo màn hình đăng nhập trở lại che mất trang đang làm việc
-             (đây là lỗi khiến bấm “Dùng dữ liệu trên máy này” tưởng như
-             không vào được). Chỉ báo ở thanh tài khoản phía trên trang. */
-          if (enteredApp || enteredLocalOnly || window.__chiboLocalOnly) {
-            if (msg) setSyncStatus(msg);
-            return;
-          }
-          overlay.style.display = "flex";
-          if (msg) showLoginStatus(msg, "warn");
-        }
-        function setSyncStatus(msg) { if (syncStatus) syncStatus.textContent = msg || ""; }
         function isOwnerUser() {
           return !!currentUser && (currentUser.email || "").toLowerCase() === OWNER_EMAIL;
         }
@@ -9207,9 +9117,7 @@
             if (reloadBtn) reloadBtn.style.display = "none";
             setSyncStatus("");
           } else {
-            authInfo.textContent = enteredLocalOnly
-              ? "Đang dùng dữ liệu trên máy này (chưa đăng nhập Google)."
-              : "Chưa đăng nhập.";
+            authInfo.textContent = "Đang dùng dữ liệu trên máy này (chưa đăng nhập Google).";
             authLoginBtn.style.display = "";
             authLogoutBtn.style.display = "none";
             if (reloadBtn) reloadBtn.style.display = "none";
@@ -9328,7 +9236,7 @@
            của Google trong ngoặc để đối chiếu khi cần kiểm tra cấu hình. */
         function googleErrorMessage(code) {
           var c = String(code || "").toLowerCase();
-          var tail = " Cô cũng có thể bấm “Dùng dữ liệu trên máy này” ở dưới để vào trang trước — dữ liệu trên máy vẫn còn nguyên.";
+          var tail = " Trang vẫn dùng dữ liệu trên máy này bình thường.";
           if (c === "popup_failed_to_open" || c === "popup_blocked") {
             return "Trình duyệt đang chặn cửa sổ đăng nhập Google. Cô cho phép trang này mở cửa sổ bật lên (popup) rồi bấm đăng nhập lại." + tail;
           }
@@ -9347,17 +9255,18 @@
           return "Đăng nhập Google chưa thành công" + (c ? " (mã lỗi: " + c + ")" : "") + ". Cô thử lại và chọn đúng tài khoản " + OWNER_EMAIL + "." + tail;
         }
         function reportGoogleError(code) {
-          var msg = googleErrorMessage(code);
-          if (enteredApp || enteredLocalOnly || window.__chiboLocalOnly) setSyncStatus(msg);
-          else showLoginStatus(msg, "warn");
+          /* Thử nối lại lặng lẽ mà không được thì bỏ qua hẳn — không báo
+             lỗi, cứ dùng dữ liệu trên máy như thường. */
+          if (silentAttempt) { silentAttempt = false; return; }
+          showAuthNotice(googleErrorMessage(code));
         }
-        function signIn() {
+        function requestGoogleToken(silent) {
           if (!isWeb) return;
+          silentAttempt = !!silent;
           waitForGoogle(function (ok) {
             if (!ok) {
-              var msgLib = "Chưa tải được thư viện Google — cô kiểm tra lại mạng rồi bấm đăng nhập lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.";
-              if (enteredApp || enteredLocalOnly || window.__chiboLocalOnly) setSyncStatus(msgLib);
-              else showLoginStatus(msgLib, "warn");
+              if (silentAttempt) { silentAttempt = false; return; }
+              showAuthNotice("Chưa tải được thư viện Google — cô kiểm tra lại mạng rồi bấm đăng nhập lại. Trang vẫn dùng dữ liệu trên máy này bình thường.");
               return;
             }
             try {
@@ -9371,12 +9280,26 @@
                   }
                 });
               }
-              tokenClient.requestAccessToken({ prompt: "" });
+              if (silent) {
+                /* Nối lại phiên cũ lặng lẽ: không hiện màn hình chọn tài
+                   khoản / cấp quyền; Google cần tương tác thì lỗi được bỏ
+                   qua lặng lẽ ở reportGoogleError. */
+                var hint = getAuthHint();
+                var opts = { prompt: "none" };
+                if (hint) opts.login_hint = hint;
+                tokenClient.requestAccessToken(opts);
+              } else {
+                /* Bấm nút đăng nhập: luôn hiện danh sách tài khoản để cô
+                   chọn đúng tài khoản, tránh Google tự chọn nhầm tài khoản
+                   khác đang đăng nhập trên trình duyệt. */
+                tokenClient.requestAccessToken({ prompt: "select_account" });
+              }
             } catch (e) {
               reportGoogleError(e && e.message);
             }
           });
         }
+        function signIn() { requestGoogleToken(false); }
         function onTokenResponse(resp) {
           if (!resp || resp.error || !resp.access_token) {
             reportGoogleError(resp && resp.error);
@@ -9384,7 +9307,8 @@
           }
           accessToken = resp.access_token;
           tokenExpiresAt = Date.now() + (Number(resp.expires_in) || 3600) * 1000;
-          afterSignIn();
+          afterSignIn(silentAttempt);
+          silentAttempt = false;
         }
         function signOut() {
           var tk = accessToken;
@@ -9401,7 +9325,9 @@
           if (tk && googleReady() && window.google.accounts.oauth2.revoke) {
             try { window.google.accounts.oauth2.revoke(tk, function () {}); } catch (e) {}
           }
-          /* Chỉ xóa phiên đăng nhập — dữ liệu trên máy giữ nguyên. */
+          /* Chỉ xóa phiên đăng nhập — dữ liệu trên máy giữ nguyên; lần mở
+             trang sau không tự nối lại nữa cho tới khi cô bấm đăng nhập. */
+          clearAuthHint();
           renderAuthBar();
         }
 
@@ -9450,7 +9376,7 @@
             }).catch(function () {});
           } catch (e) {}
         }
-        function afterSignIn() {
+        function afterSignIn(wasSilent) {
           fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
             headers: { Authorization: "Bearer " + accessToken }
           }).then(function (res) {
@@ -9461,23 +9387,21 @@
             var emailLc = (currentUser.email || "").toLowerCase();
             if (emailLc && emailLc !== OWNER_EMAIL && emailLc !== GUEST_EMAIL) {
               /* Chọn nhầm tài khoản Google: báo rõ tài khoản nào vừa chọn và
-                 tài khoản đúng, không đồng bộ bằng tài khoản lạ. Đã vào trang
-                 bằng dữ liệu trên máy thì ở yên trong trang, chỉ báo ở thanh
-                 tài khoản; chưa vào thì ở lại màn hình đăng nhập kèm lối
-                 “Dùng dữ liệu trên máy này” vẫn bấm được. */
-              var wrongMsg = "Tài khoản " + currentUser.email + " không nằm trong danh sách được dùng sổ này. Cô đăng nhập lại bằng đúng tài khoản " + OWNER_EMAIL + ", hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.";
+                 tài khoản đúng, không đồng bộ bằng tài khoản lạ; trang vẫn
+                 dùng dữ liệu trên máy bình thường. */
+              var wrongMsg = "Tài khoản " + currentUser.email + " không nằm trong danh sách được dùng sổ này. Cô bấm “Đăng nhập Google để đồng bộ” và chọn đúng tài khoản " + OWNER_EMAIL + ". Trang vẫn dùng dữ liệu trên máy này bình thường.";
               accessToken = null;
               tokenExpiresAt = 0;
               currentUser = null;
+              clearAuthHint();
               renderAuthBar();
-              if (enteredApp || enteredLocalOnly || window.__chiboLocalOnly) setSyncStatus(wrongMsg);
-              else showOverlay(wrongMsg);
+              /* Nối lại lặng lẽ mà Google trả tài khoản lạ thì bỏ qua lặng
+                 lẽ; cô tự bấm đăng nhập mà chọn nhầm thì báo rõ. */
+              if (!wasSilent) showAuthNotice(wrongMsg);
               return;
             }
-            enteredLocalOnly = false;
-            window.__chiboLocalOnly = false;
+            setAuthHint(currentUser.email);
             renderAuthBar();
-            hideOverlay();
             setSyncStatus("Đang kiểm tra dữ liệu trên Google Drive…");
             logSignIn();
             initialDriveSync();
@@ -9487,7 +9411,6 @@
                trang, phần đồng bộ sẽ thử lại ở lần lưu dữ liệu kế tiếp. */
             currentUser = { name: "", email: "" };
             renderAuthBar();
-            hideOverlay();
             setSyncStatus("Đã đăng nhập Google — đang chờ đồng bộ Drive.");
             initialDriveSync();
           });
@@ -9515,10 +9438,10 @@
           renderLastSaved();
           if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
           renderAuthBar();
-          /* Chưa vào trang thì hiện màn hình đăng nhập; đã vào trong trang
-             thì showOverlay tự chuyển thành dòng báo ở thanh tài khoản,
-             không che trang đang làm việc. Dữ liệu trên máy giữ nguyên. */
-          showOverlay("Phiên đăng nhập Google đã hết hạn — dữ liệu trên máy này vẫn còn nguyên. Cô bấm Đăng nhập bằng Google để tiếp tục đồng bộ lên Drive.");
+          /* Chỉ báo nhỏ ở thanh tài khoản, không che trang đang làm việc.
+             Dữ liệu trên máy giữ nguyên; giữ ghi nhớ tài khoản để lần mở
+             trang sau còn thử nối lại lặng lẽ. */
+          showAuthNotice("Phiên đăng nhập Google đã hết hạn — dữ liệu trên máy này vẫn còn nguyên. Cô bấm “Đăng nhập Google để đồng bộ” để tiếp tục đồng bộ lên Drive.");
         }
         function driveFindSharedFile() {
           /* File chung: tìm theo tên trên toàn Drive của tài khoản đang đăng
@@ -9675,7 +9598,6 @@
               driveFileId = f.id;
               renderAuthBar();
               return applySharedFile(f.id, f.modifiedTime).then(function () {
-                hideOverlay();
                 setSyncStatus("Đã cập nhật sổ mới nhất.");
               });
             }).catch(function () {});
@@ -9735,7 +9657,7 @@
               sharedNotReady = true;
               renderAuthBar();
               setSyncStatus("Sổ chung chưa sẵn sàng — cô Vân cần đăng nhập trước để tạo sổ chung.");
-              showOverlay("Sổ chung chưa sẵn sàng — cô Vân cần đăng nhập trước để tạo sổ chung. Trang sẽ tự thấy sổ chung ngay khi cô Vân đã tạo; thầy cũng có thể bấm “Dùng dữ liệu trên máy này” ở dưới để vào trang trước.");
+              showAuthNotice("Sổ chung chưa sẵn sàng — cô Vân cần đăng nhập trước để tạo sổ chung. Trang sẽ tự thấy sổ chung ngay khi cô Vân đã tạo; trong lúc chờ vẫn dùng dữ liệu trên máy này bình thường.");
               startSharedPolling();
               return null;
             }
@@ -9761,7 +9683,6 @@
         }
 
         /* ---------- Sự kiện ---------- */
-        if (loginBtn) loginBtn.addEventListener("click", signIn);
         if (authLoginBtn) authLoginBtn.addEventListener("click", signIn);
         if (authLogoutBtn) authLogoutBtn.addEventListener("click", signOut);
         if (reloadBtn) {
@@ -9770,31 +9691,14 @@
             checkSharedUpdates(true);
           });
         }
-        function enterLocalOnly() {
-          enteredLocalOnly = true;
-          window.__chiboLocalOnly = true;
-          hideOverlay();
-          renderAuthBar();
-        }
-        /* Lối vào sớm ở đầu trang gọi hàm này khi mã đăng nhập đã sẵn sàng;
-           bấm trước lúc mã này chạy xong thì cờ __chiboLocalOnly được đọc
-           ngay bên dưới để vào thẳng trang, không kẹt ở màn hình đăng nhập. */
-        window.__chiboEnterLocalOnly = enterLocalOnly;
-        if (localOnlyBtn) localOnlyBtn.addEventListener("click", enterLocalOnly);
-        /* Mở file .html trên máy (file://): bỏ qua màn hình đăng nhập, vào thẳng
-           trang như cũ — thanh tài khoản chỉ ghi chú dữ liệu lưu trên máy. */
+        /* Mở trang: vào thẳng Tổng quan với dữ liệu trên máy, không màn
+           hình đăng nhập, không hộp thoại che trang, không cần bấm nút nào.
+           Thanh tài khoản chỉ hiện nút đăng nhập tùy chọn để đồng bộ. */
         renderAuthBar();
-        if (window.__chiboLocalOnly) enterLocalOnly();
-        window.__chiboLoginReady = true;
-        if (isWeb) {
-          /* Thư viện Google không tải được (mất mạng) thì báo rõ trên màn hình
-             đăng nhập và vẫn còn lối “Dùng dữ liệu trên máy này” để vào trang. */
-          waitForGoogle(function (ok) {
-            if (!ok && overlay && overlay.style.display !== "none" && !accessToken) {
-              showLoginStatus("Chưa tải được thư viện Google (có thể do mất mạng). Cô bấm “Dùng dữ liệu trên máy này” ở dưới để vào trang trước — dữ liệu vẫn lưu trên máy này như cũ.", "warn");
-            }
-          });
-        }
+        /* Trình duyệt còn phiên Google của lần đăng nhập trước (đã ghi nhớ
+           tài khoản) thì tự nối lại đồng bộ lặng lẽ; không nối được thì bỏ
+           qua lặng lẽ, cứ dùng dữ liệu trên máy, không báo lỗi chặn trang. */
+        if (isWeb && getAuthHint()) requestGoogleToken(true);
       })();
     </script>
   </body>
