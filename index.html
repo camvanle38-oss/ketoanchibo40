@@ -642,6 +642,14 @@
         border:1.5px dashed #d5c193;border-radius:14px;background:#fffdf6;
         padding:34px 20px;text-align:center;color:var(--ink-soft);font-size:15px;margin-top:18px;
       }
+      /* Tiêu đề nhóm tháng trong danh sách chứng từ: tháng trước trước,
+         trong tháng ngày nào trước xếp trước */
+      .ct-month-head{
+        margin-top:22px;padding:9px 14px;border:1px solid #e7d6a8;border-radius:11px;
+        background:var(--gold-soft);color:#4c3d24;font-size:15px;font-weight:800;
+      }
+      .ct-month-head:first-child{margin-top:14px}
+      .ct-month-head span{font-size:13px;font-weight:600;color:var(--ink-soft)}
       .ct-item{
         background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
         box-shadow:var(--shadow-sm);padding:17px 20px;margin-top:14px;
@@ -958,6 +966,19 @@
       .dc-split{grid-template-columns:repeat(3,1fr);margin-top:14px}
       @media (max-width:900px){.dc-split{grid-template-columns:1fr}}
       .dc-split .stat-value{color:var(--ink)}
+      /* Bảng số liệu Đối chiếu Cổng theo từng tháng: mỗi tháng một hàng riêng,
+         hàng tháng đang chọn tô vàng nhạt kèm nhãn “Đang xem” */
+      .dc-tong-card{margin-top:22px}
+      .dc-tong-table{font-size:13.5px}
+      .dc-tong-table thead th{white-space:normal;padding:10px}
+      .dc-tong-table tbody td{padding:10px}
+      .dc-tong-table tbody tr[data-dc-month]{cursor:pointer}
+      .dc-tong-table tbody tr.dc-tong-selected td{background:var(--gold-soft)}
+      .dc-tong-table tbody tr.dc-tong-selected:hover td{background:var(--gold-soft)}
+      .dc-tong-month{font-weight:800;white-space:nowrap}
+      .dc-tong-badge{display:inline-block;margin-left:7px;padding:2px 9px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+      .dc-tong-table .ct-actions button[data-dc-act="del"]{color:var(--red-dark);border-color:#e3b8b8;background:#fff7f7}
+      @media print{.dc-tong-card .ct-actions{display:none!important}}
       @media (max-width:720px){
         .phi-table td input.phi-money,.phi-table td input.phi-note-inp,.phi-table td select{min-width:0}
       }
@@ -1423,7 +1444,7 @@
         <section class="view" id="view-doichieu">
           <div class="view-head">
             <h2>Đối chiếu Cổng</h2>
-            <p>Chép số liệu từ Cổng dịch vụ công của Đảng (dichvucong.dcs.vn) sau mỗi đợt thu đảng phí để đối chiếu với sổ của Thủ quỹ và Kế toán.</p>
+            <p>Chép số liệu từ Cổng dịch vụ công của Đảng (dichvucong.dcs.vn) sau mỗi đợt thu đảng phí để đối chiếu với sổ của Thủ quỹ và Kế toán. Số liệu mỗi tháng lưu thành một hàng riêng trong bảng “Số liệu Đối chiếu Cổng theo từng tháng” ở dưới — lưu tháng mới không ghi đè tháng cũ.</p>
           </div>
           <div class="add-row">
             <button class="btn-add" id="dc-tong-btn" type="button">Nhập / Sửa tổng số liệu tháng</button>
@@ -1442,13 +1463,37 @@
           </div>
           <p class="note-line">Tổng tiền tháng nhập ở trên chính là phần Chi bộ giữ lại (50%) — số tiền Cổng phân bổ về cho Chi bộ sau khi đã trừ phần trích nộp. Suy ra từ tỉ lệ 50%: tổng số tiền đảng viên đã nộp trong tháng gấp đôi số giữ lại, và phần trích nộp cấp trên (50%) bằng đúng số giữ lại.</p>
           <p class="note-line" id="dc-tong-note" style="display:none"></p>
+          <div class="card dc-tong-card" id="dc-tong-table-wrap">
+            <h3>Số liệu Đối chiếu Cổng theo từng tháng</h3>
+            <p>Mỗi tháng đã lưu là <strong>một hàng riêng</strong> trong bảng này — tháng 10/2026 một hàng, tháng 11/2026 một hàng, tháng 12/2026 một hàng. Bấm <strong>Lưu số liệu tháng</strong> ở form trên thì số liệu ghi vào đúng hàng của tháng đã chọn, không ghi đè tháng khác; lưu lại cùng một tháng thì cập nhật đúng hàng của tháng đó. Bấm vào hàng tháng nào thì form và các thẻ tổng phía trên hiện số liệu của tháng đó để xem / sửa.</p>
+            <div class="table-wrap" style="margin-top:14px">
+              <table class="ledger-table dc-tong-table">
+                <thead>
+                  <tr>
+                    <th>Tháng / Năm</th>
+                    <th class="num">Tổng số đảng viên</th>
+                    <th class="num">Đã đóng trên Cổng</th>
+                    <th class="num">Chưa đóng</th>
+                    <th class="num">Tổng tiền Chi bộ giữ lại (đ)</th>
+                    <th class="num">Tổng đảng viên đã nộp (đ)</th>
+                    <th class="num">Trích nộp cấp trên (đ)</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="dc-tong-body">
+                  <tr class="empty-row"><td colspan="8">Chưa lưu số liệu tháng nào.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
           <div class="hint">
             <strong>Cách ghi mục Đối chiếu</strong>
             <ul>
               <li>Sau đợt thu trên Cổng (mở thu từ ngày 06 hằng tháng), mở bảng tổng hợp trên hệ thống rồi chép đúng số tiền và trạng thái đóng của từng đảng viên vào bảng dưới.</li>
               <li>Số tiền chép theo đúng số hệ thống đã thu, không làm tròn, không ghi theo số tiền mặt Thủ quỹ đang giữ.</li>
               <li>Đảng viên chưa đóng: ghi rõ lý do vào cột Ghi chú để Chi ủy nắm và nhắc nhở.</li>
-              <li>Tổng tiền tháng nhập ở đây là phần Chi bộ giữ lại (50%), tự cộng vào Tồn quỹ và Tồn sổ thu – chi theo công thức: Tồn = Số dư đầu kỳ + Tổng tiền đảng phí tháng + Thu khác − Chi. Ngay dưới ô Tổng tiền tháng, trang hiện thêm ba dòng theo tỉ lệ 50%: tổng số tiền đảng viên đã nộp trong tháng (suy ra, gấp đôi số giữ lại), Chi bộ giữ lại (50%) — chính là số đã nhập — và Trích nộp cấp trên (50%) — bằng số giữ lại.</li>
+              <li>Mỗi tháng bấm “Lưu số liệu tháng” một lần: số liệu ghi vào đúng một hàng của tháng đó trong bảng “Số liệu Đối chiếu Cổng theo từng tháng” (tháng 10/2026 một hàng riêng, tháng 11/2026 một hàng riêng), không ghi đè tháng khác. Nhập nhầm tháng nào thì bấm nút Xóa ở hàng của tháng đó.</li>
+              <li>Tổng tiền của mỗi tháng là phần Chi bộ giữ lại (50%) của tháng đó, hiện thành một dòng “Thu đảng phí tháng …” riêng của tháng đó trong Sổ quỹ và Sổ thu – chi, tự cộng vào tồn theo công thức: Tồn = Số dư đầu kỳ + tổng đảng phí các tháng đã lưu + Thu khác − Chi. Ngay dưới ô Tổng tiền tháng, trang hiện thêm ba thẻ theo tỉ lệ 50% của tháng đang chọn: tổng số tiền đảng viên đã nộp trong tháng (suy ra, gấp đôi số giữ lại), Chi bộ giữ lại (50%) — chính là số đã nhập — và Trích nộp cấp trên (50%) — bằng số giữ lại.</li>
             </ul>
           </div>
           <div class="add-row">
@@ -1475,7 +1520,7 @@
           </div>
           <div class="card" style="margin-top:22px">
             <h3>Tiền đảng phí tháng tự cộng vào tồn</h3>
-            <p>Tổng tiền tháng nhập ở trên là phần Chi bộ giữ lại (Cổng đã trừ phần trích nộp cấp trên) nên trang tự cộng số tiền đó vào cả hai sổ theo công thức: <strong>Tồn = Số dư đầu kỳ + Tổng tiền đảng phí tháng + Thu khác − Chi</strong>. Cô chỉ cần nhập Tổng tiền tháng ở mục này và nhập Số dư đầu kỳ ở mỗi sổ — hai thẻ Tồn quỹ tiền mặt và Tồn sổ thu – chi ở mục Tổng quan cùng cột Tồn trong hai sổ tự lên đúng số, không cần bấm thêm nút nào — số tiền đó hiện thành dòng “Thu đảng phí tháng …” ngay dưới dòng số dư đầu kỳ trong cả hai sổ để cô nhìn thấy khoản thu này ngay trong sổ. Ba thẻ ngay dưới ô Tổng tiền tháng ở trên hiện theo tỉ lệ 50%: tổng số tiền đảng viên đã nộp trong tháng (suy ra từ tỉ lệ 50%), Chi bộ giữ lại (50%) — chính là Tổng tiền tháng đã nhập — và Trích nộp cấp trên (50%) — bằng số giữ lại, do Cổng trừ trước khi phân bổ về.</p>
+            <p>Tổng tiền của mỗi tháng đã lưu là phần Chi bộ giữ lại của tháng đó (Cổng đã trừ phần trích nộp cấp trên) nên trang tự cộng từng tháng vào cả hai sổ theo công thức: <strong>Tồn = Số dư đầu kỳ + tổng đảng phí các tháng đã lưu + Thu khác − Chi</strong>. Mỗi tháng đã lưu hiện thành một dòng “Thu đảng phí tháng …” riêng đúng tháng của nó trong Sổ quỹ và Sổ thu – chi — tháng chưa lưu số liệu thì không có dòng thu của tháng đó — để sổ quỹ tách tháng nào ra tháng đó vẫn khớp. Ba thẻ ngay dưới ô Tổng tiền tháng ở trên hiện theo tỉ lệ 50% của tháng đang chọn: tổng số tiền đảng viên đã nộp trong tháng (suy ra từ tỉ lệ 50%), Chi bộ giữ lại (50%) — chính là Tổng tiền tháng đã nhập — và Trích nộp cấp trên (50%) — bằng số giữ lại, do Cổng trừ trước khi phân bổ về.</p>
           </div>
         </section>
 
@@ -1571,7 +1616,7 @@
             <strong>Cách ghi sổ thu – chi</strong>
             <ul>
               <li>Tiền tồn các tháng trước đưa sang: bấm nút “Nhập / Sửa số dư đầu kỳ” ở trên, nhập số tiền tồn và tháng áp dụng — số này hiện thành dòng đầu tiên “Tồn tháng trước chuyển sang” của sổ và được cộng vào cột Tồn. Nhập số mới thì thay số cũ, không cộng dồn.</li>
-              <li>Thu đảng phí ghi theo số đã đối chiếu trên Cổng, phần trích giữ lại tại Chi bộ ghi đúng tỉ lệ quy định.</li>
+              <li>Thu đảng phí tự hiện theo từng tháng đã lưu ở mục Đối chiếu Cổng: mỗi tháng một dòng “Thu đảng phí tháng …” với số tiền Chi bộ giữ lại của tháng đó, xếp đúng thứ tự thời gian trong sổ; tháng chưa lưu số liệu thì không có dòng thu của tháng đó.</li>
               <li>Mỗi khoản chi ghi kèm số Phiếu chi và khoản chi theo bảng Tra cứu khoản chi để cuối kỳ lập báo cáo.</li>
               <li>Khoản chi vượt định mức của Quy chế chỉ ghi khi đã có ý kiến đồng ý của Bí thư trên Giấy đề nghị chi.</li>
               <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ; ô cô đã sửa tay trong sổ được giữ nguyên khi sổ đồng bộ lại từ chứng từ. Sửa ở chứng từ gốc thì sổ vẫn tự cập nhật theo các ô cô chưa sửa tay.</li>
@@ -3042,12 +3087,71 @@
           if (d.type === "c44") return (dt.members ? dt.members.length : 0) + " người · Định mức " + fmt(dt.dinhmuc) + " đ/người · Địa điểm: " + (dt.diadiem || "—");
           return "Người nộp: " + (dt.nguoiNop || "—");
         }
+        /* Sắp xếp danh sách chứng từ theo thời gian tăng dần: tháng trước
+           trước, trong tháng ngày nào trước xếp trước; cùng ngày thì theo số
+           chứng từ tăng dần (ĐN-01 trước ĐN-02, PC-2 trước PC-10), rồi theo
+           loại chứng từ. Chứng từ chưa ghi ngày xếp cuối. Chỉ đổi thứ tự
+           hiển thị, không đổi dữ liệu đã lưu. */
+        function docDateKey(d) {
+          var dt = (d && d.data) || {};
+          var ngay = String(dt.ngay || "");
+          if (/^\d{4}-\d{2}-\d{2}$/.test(ngay)) return ngay;
+          var m = /^(\d{1,2})\/(\d{4})$/.exec(String(dt.thangLabel || "").trim());
+          if (m) return m[2] + "-" + (m[1].length < 2 ? "0" : "") + m[1] + "-01";
+          return "";
+        }
+        function docMonthKey(d) {
+          var k = docDateKey(d);
+          return k ? k.slice(0, 7) : "";
+        }
+        function docMonthHeadLabel(ym) {
+          if (!ym) return "Chưa ghi ngày";
+          var p = ym.split("-");
+          return "Tháng " + p[1] + "/" + p[0];
+        }
+        function compareDocSo(a, b) {
+          var sa = String((a.data && a.data.so) || "").trim();
+          var sb = String((b.data && b.data.so) || "").trim();
+          if (!sa && !sb) return 0;
+          if (!sa) return 1;
+          if (!sb) return -1;
+          var ca = sa.match(/\d+|\D+/g) || [];
+          var cb = sb.match(/\d+|\D+/g) || [];
+          var n = Math.min(ca.length, cb.length);
+          for (var i = 0; i < n; i++) {
+            var x = ca[i], y = cb[i];
+            if (/^\d+$/.test(x) && /^\d+$/.test(y)) {
+              var diff = parseInt(x, 10) - parseInt(y, 10);
+              if (diff) return diff;
+            } else {
+              var c = x.localeCompare(y, "vi");
+              if (c) return c;
+            }
+          }
+          return ca.length - cb.length;
+        }
+        var DOC_TYPE_ORDER = { denghi: 0, phieuchi: 1, phieuthu: 2, c17: 3, c16: 4, c44: 5 };
+        function sortDocsByDate(list) {
+          return list.map(function (d, i) { return { d: d, i: i }; }).sort(function (a, b) {
+            var ka = docDateKey(a.d), kb = docDateKey(b.d);
+            if (ka && kb && ka !== kb) return ka < kb ? -1 : 1;
+            if (ka && !kb) return -1;
+            if (!ka && kb) return 1;
+            var cs = compareDocSo(a.d, b.d);
+            if (cs) return cs;
+            var ta = DOC_TYPE_ORDER[a.d.type], tb = DOC_TYPE_ORDER[b.d.type];
+            ta = ta == null ? 9 : ta;
+            tb = tb == null ? 9 : tb;
+            if (ta !== tb) return ta - tb;
+            return a.i - b.i;
+          }).map(function (x) { return x.d; });
+        }
         function renderAll() {
           // Chips
           document.querySelectorAll(".chip").forEach(function (c) {
             c.classList.toggle("active", c.getAttribute("data-filter") === currentFilter);
           });
-          var shown = docs.filter(function (d) { return currentFilter === "all" || d.type === currentFilter; });
+          var shown = sortDocsByDate(docs.filter(function (d) { return currentFilter === "all" || d.type === currentFilter; }));
           if (!shown.length) {
             listEl.innerHTML = "";
             listEl.classList.remove("scrollable");
@@ -3058,8 +3162,20 @@
               : "Chưa có chứng từ nào ở mục này. Bấm nút lập chứng từ ở trên để bắt đầu.";
           } else {
             emptyEl.style.display = "none";
+            var monthCounts = {};
+            shown.forEach(function (d) {
+              var mk0 = docMonthKey(d);
+              monthCounts[mk0] = (monthCounts[mk0] || 0) + 1;
+            });
+            var lastMonthKey = null;
             listEl.innerHTML = shown.map(function (d) {
-              return '<div class="ct-item t-' + d.type + '">' +
+              var mk = docMonthKey(d);
+              var head = "";
+              if (mk !== lastMonthKey) {
+                lastMonthKey = mk;
+                head = '<div class="ct-month-head">' + docMonthHeadLabel(mk) + " <span>· " + monthCounts[mk] + " chứng từ</span></div>";
+              }
+              return head + '<div class="ct-item t-' + d.type + '">' +
                 '<span class="ct-badge b-' + d.type + '">' + TYPE_NAME[d.type] + "</span>" +
                 '<div class="ct-info"><strong>' + (d.type === "c44"
                   ? "Bảng kê tháng " + esc(d.data.thangLabel || "—") + (d.data.ngay ? " · Họp ngày " + fmtDate(d.data.ngay) : "")
@@ -3088,7 +3204,7 @@
           // Sổ theo dõi chứng từ chi — mỗi Phiếu chi một dòng, kể cả phiếu chi
           // nháp tự tạo chưa có số (cột Số Phiếu chi ghi “chưa có số”); mỗi
           // dòng có nút Sửa (mở form sửa Phiếu chi đó) và nút Xóa như thẻ.
-          var pcs = docs.filter(function (d) { return d.type === "phieuchi"; });
+          var pcs = sortDocsByDate(docs.filter(function (d) { return d.type === "phieuchi"; }));
           var missing = 0;
           if (!pcs.length) {
             trackBody.innerHTML = '<tr class="empty-row"><td colspan="6">Chưa có Phiếu chi nào. Lập Phiếu chi ở trên, dòng theo dõi sẽ hiện ở đây.</td></tr>';
@@ -3144,9 +3260,10 @@
           if (!listEl.classList.contains("scrollable")) return;
           var items = listEl.querySelectorAll(".ct-item");
           if (items.length <= 7) { listEl.style.maxHeight = ""; return; }
-          var h = 14 + 2;
-          for (var i = 0; i < 7; i++) h += items[i].offsetHeight + 14;
-          listEl.style.maxHeight = h + "px";
+          /* Chiều cao vừa đúng 7 thẻ đầu, kể cả các dòng tiêu đề nhóm tháng
+             nằm trước thẻ thứ 8. */
+          var h = items[7].getBoundingClientRect().top - listEl.getBoundingClientRect().top;
+          listEl.style.maxHeight = Math.max(0, Math.round(h)) + "px";
         }
         window.addEventListener("resize", fitCtListHeight);
 
@@ -4412,7 +4529,7 @@
         /* ---------- Lưu trữ trong trình duyệt (4 mục sổ sách) ---------- */
         var KEY = "chibo_tanbinh2_sosach_v1";
         var storeOK = true;
-        var DB = { doichieu: [], soquy: [], sothuchi: [], dangvien: [], dcTong: null, tonDau: { soquy: null, sothuchi: null }, duaVaoSo: {}, phiThang: {}, roleFixPhucDong: false, baocaoKy: null, s11: null };
+        var DB = { doichieu: [], soquy: [], sothuchi: [], dangvien: [], dcTong: null, dcTongThang: {}, dcTongSel: null, tonDau: { soquy: null, sothuchi: null }, duaVaoSo: {}, phiThang: {}, roleFixPhucDong: false, baocaoKy: null, s11: null };
         try {
           var raw = window.localStorage.getItem(KEY);
           if (raw) {
@@ -4424,7 +4541,14 @@
               if (parsed.roleFixPhucDong === true) DB.roleFixPhucDong = true;
               if (parsed.baocaoKy && typeof parsed.baocaoKy === "object" && /^\d{4}-\d{2}-\d{2}$/.test(String(parsed.baocaoKy.from || "")) && /^\d{4}-\d{2}-\d{2}$/.test(String(parsed.baocaoKy.to || ""))) DB.baocaoKy = { from: String(parsed.baocaoKy.from), to: String(parsed.baocaoKy.to) };
               if (parsed.s11 && typeof parsed.s11 === "object") DB.s11 = { nam: String(parsed.s11.nam || ""), loaQuy: String(parsed.s11.loaQuy || ""), quyenSo: String(parsed.s11.quyenSo || ""), soTrang: String(parsed.s11.soTrang || ""), ngayMo: String(parsed.s11.ngayMo || "") };
-              if (parsed.dcTong && typeof parsed.dcTong === "object" && parsed.dcTong.month) DB.dcTong = parsed.dcTong;
+              /* Số liệu Đối chiếu Cổng lưu theo từng tháng trong dcTongThang
+                 (mỗi tháng một hàng). Dữ liệu cũ chỉ có một dcTong duy nhất
+                 (ví dụ tháng 11/2026: 22, 22, 0, 1.466.000đ) được di trú
+                 thành đúng hàng của tháng đó, không mất số liệu. */
+              DB.dcTong = dcCleanTong(parsed.dcTong);
+              DB.dcTongThang = dcNormalizeTong(parsed);
+              if (dcValidYM(parsed.dcTongSel)) DB.dcTongSel = String(parsed.dcTongSel);
+              dcSyncTongMirror();
               if (parsed.tonDau && typeof parsed.tonDau === "object") {
                 ["soquy", "sothuchi"].forEach(function (k) {
                   var t = parsed.tonDau[k];
@@ -4804,34 +4928,172 @@
           var p = String(ym || "").split("-");
           return (p.length === 2 && p[0] && p[1]) ? (p[1] + "/" + p[0]) : "11/2026";
         }
+        /* ---------- Số liệu Đối chiếu Cổng theo từng tháng ----------
+           DB.dcTongThang["YYYY-MM"] = { month, total, paid, unpaid, money }:
+           mỗi tháng đã lưu là MỘT hàng riêng (tháng 10/2026 một hàng, tháng
+           11/2026 một hàng, tháng 12/2026 một hàng). Bấm “Lưu số liệu tháng”
+           ghi vào đúng hàng của tháng đã chọn, không ghi đè tháng khác; lưu
+           lại cùng một tháng thì cập nhật đúng hàng của tháng đó.
+           DB.dcTongSel là tháng đang chọn xem / sửa (các thẻ tổng hiện theo
+           tháng này); DB.dcTong giữ làm bản sao của hàng đang chọn để các
+           phần cũ của trang và file sao lưu bản cũ vẫn đọc được. Toàn bộ
+           dcTongThang nằm trong cùng khóa sổ sách nên đi theo đồng bộ Drive
+           và sao lưu / khôi phục JSON. */
+        function dcValidYM(ym) {
+          return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(ym || ""));
+        }
+        function dcCleanTong(rec, ymFallback) {
+          if (!rec || typeof rec !== "object") return null;
+          var month = String(rec.month || ymFallback || "");
+          if (!dcValidYM(month)) return null;
+          return {
+            month: month,
+            total: Number(rec.total) || 0,
+            paid: Number(rec.paid) || 0,
+            unpaid: Number(rec.unpaid) || 0,
+            money: Number(rec.money) || 0
+          };
+        }
+        function dcNormalizeTong(source) {
+          var map = {};
+          if (source && source.dcTongThang && typeof source.dcTongThang === "object") {
+            Object.keys(source.dcTongThang).forEach(function (mk) {
+              var clean = dcCleanTong(source.dcTongThang[mk], mk);
+              if (clean) map[clean.month] = clean;
+            });
+          }
+          /* Dữ liệu cũ / file sao lưu cũ chỉ có một dcTong: đưa thành hàng
+             của đúng tháng đó (tháng 11/2026 hiện có giữ nguyên). */
+          var legacy = source ? dcCleanTong(source.dcTong) : null;
+          if (legacy) map[legacy.month] = legacy;
+          return map;
+        }
+        function dcTongRows() {
+          if (!DB.dcTongThang || typeof DB.dcTongThang !== "object") DB.dcTongThang = {};
+          return Object.keys(DB.dcTongThang).sort().map(function (mk) {
+            return dcCleanTong(DB.dcTongThang[mk], mk);
+          }).filter(function (r) { return !!r; });
+        }
+        function dcTongFor(ym) {
+          if (!dcValidYM(ym) || !DB.dcTongThang) return null;
+          return dcCleanTong(DB.dcTongThang[ym], ym);
+        }
+        function dcSelectedTong() {
+          var rows = dcTongRows();
+          if (!rows.length) return null;
+          if (dcValidYM(DB.dcTongSel)) {
+            var sel = dcTongFor(DB.dcTongSel);
+            if (sel) return sel;
+          }
+          if (DB.dcTong && dcValidYM(DB.dcTong.month)) {
+            var cur = dcTongFor(DB.dcTong.month);
+            if (cur) return cur;
+          }
+          return rows[rows.length - 1];
+        }
+        function dcSyncTongMirror() {
+          var sel = dcSelectedTong();
+          DB.dcTong = sel ? { month: sel.month, total: sel.total, paid: sel.paid, unpaid: sel.unpaid, money: sel.money } : null;
+          DB.dcTongSel = sel ? sel.month : null;
+          return sel;
+        }
+        /* Các tháng đã lưu số liệu — mỗi tháng một dòng Thu đảng phí trong
+           Sổ quỹ và Sổ thu – chi; tháng chưa lưu thì không có dòng thu. */
+        function dcPortalRows() {
+          return dcTongRows();
+        }
+        function dcPortalTotalMoney() {
+          return dcTongRows().reduce(function (a, r) { return a + (Number(r.money) || 0); }, 0);
+        }
+        function dcPortalMonthLabels() {
+          return dcTongRows().map(function (r) { return dcMonthLabel(r.month); }).join(", ");
+        }
+        function renderDcTongTable(selected) {
+          var body = document.getElementById("dc-tong-body");
+          if (!body) return;
+          var rows = dcTongRows();
+          if (!rows.length) {
+            body.innerHTML = '<tr class="empty-row"><td colspan="8">Chưa lưu số liệu tháng nào. Bấm “Nhập / Sửa tổng số liệu tháng”, chép 4 số tổng trên Cổng rồi bấm “Lưu số liệu tháng” — mỗi tháng sẽ hiện thành một hàng riêng ở bảng này, ví dụ tháng 10/2026 một hàng, tháng 11/2026 một hàng.</td></tr>';
+            return;
+          }
+          var selMonth = selected ? selected.month : "";
+          body.innerHTML = rows.map(function (r) {
+            var keep = Number(r.money) || 0;
+            var isSel = r.month === selMonth;
+            return '<tr data-dc-month="' + esc(r.month) + '"' + (isSel ? ' class="dc-tong-selected"' : "") + ' title="Bấm để xem / sửa số liệu tháng ' + esc(dcMonthLabel(r.month)) + '">' +
+              '<td data-label="Tháng / Năm"><span class="dc-tong-month">Tháng ' + esc(dcMonthLabel(r.month)) + "</span>" + (isSel ? '<span class="dc-tong-badge">Đang xem</span>' : "") + "</td>" +
+              '<td class="num" data-label="Tổng số đảng viên">' + (Number(r.total) || 0) + "</td>" +
+              '<td class="num" data-label="Đã đóng trên Cổng">' + (Number(r.paid) || 0) + "</td>" +
+              '<td class="num" data-label="Chưa đóng">' + (Number(r.unpaid) || 0) + "</td>" +
+              '<td class="num money" data-label="Tổng tiền Chi bộ giữ lại (đ)">' + fmt(keep) + "</td>" +
+              '<td class="num" data-label="Tổng đảng viên đã nộp (đ)">' + fmt(keep * 2) + "</td>" +
+              '<td class="num" data-label="Trích nộp cấp trên (đ)">' + fmt(keep) + "</td>" +
+              '<td class="actions-cell" data-label=""><div class="ct-actions">' +
+              '<button type="button" data-dc-act="edit">Sửa</button>' +
+              '<button type="button" data-dc-act="del">Xóa</button>' +
+              "</div></td></tr>";
+          }).join("");
+        }
+        function selectDcTongMonth(ym, openForm) {
+          if (!dcTongFor(ym)) return;
+          DB.dcTongSel = ym;
+          dcSyncTongMirror();
+          persist();
+          renderAll2();
+          if (openForm) openDcTongForm(ym);
+        }
+        function deleteDcTongMonth(ym) {
+          var rec = dcTongFor(ym);
+          if (!rec) return;
+          var label = dcMonthLabel(ym);
+          var msg = "Xóa hàng số liệu tháng " + label + " (Tổng " + rec.total + " đảng viên, đã đóng " + rec.paid + ", chưa đóng " + rec.unpaid + ", Chi bộ giữ lại " + fmt(rec.money) + " đ)? Dòng “Thu đảng phí tháng " + label + "” cũng biến mất khỏi Sổ quỹ và Sổ thu – chi. Các tháng khác giữ nguyên.";
+          function doDelete() {
+            delete DB.dcTongThang[ym];
+            if (DB.dcTongSel === ym) DB.dcTongSel = null;
+            dcSyncTongMirror();
+            persist();
+            var wrap = document.getElementById("dc-tong-form-wrap");
+            if (wrap) wrap.innerHTML = "";
+            renderAll2();
+          }
+          if (typeof window.__chiboConfirm === "function") {
+            window.__chiboConfirm("Xóa số liệu tháng " + label + "?", msg, "Xóa số liệu tháng", doDelete);
+          } else {
+            doDelete();
+          }
+        }
         function parseCount(v) {
           var d = String(v == null ? "" : v).replace(/[^\d]/g, "");
           return d ? parseInt(d, 10) : 0;
         }
-        function openDcTongForm() {
+        function openDcTongForm(ymOpt) {
           var wrap = document.getElementById("dc-tong-form-wrap");
-          var saved = (DB.dcTong && DB.dcTong.month) ? DB.dcTong : null;
+          if (!wrap) return;
+          var requested = (typeof ymOpt === "string" && dcValidYM(ymOpt)) ? ymOpt : "";
+          var saved = requested ? dcTongFor(requested) : dcSelectedTong();
+          var startMonth = saved ? saved.month : (requested || "2026-11");
           wrap.innerHTML =
             '<div class="form-card" id="dc-tong-form">' +
-            "<h3>" + (saved ? "Sửa" : "Nhập") + " tổng số liệu tháng — Đối chiếu Cổng</h3>" +
-            '<p style="margin:8px 0 0;color:var(--ink-soft);font-size:14px">Chép 4 số tổng từ bảng tổng hợp trên Cổng dịch vụ công của Đảng vào đây. Số đã nhập được lưu trong trình duyệt và hiện lên 4 thẻ tổng ở trên, kể cả khi bảng đảng viên bên dưới đã có danh sách.</p>' +
+            '<h3 id="dc-tong-form-title">' + (saved ? "Sửa" : "Nhập") + " tổng số liệu tháng " + dcMonthLabel(startMonth) + " — Đối chiếu Cổng</h3>" +
+            '<p style="margin:8px 0 0;color:var(--ink-soft);font-size:14px">Chép 4 số tổng từ bảng tổng hợp trên Cổng dịch vụ công của Đảng vào đây. Bấm “Lưu số liệu tháng” thì số liệu ghi vào <strong>đúng một hàng của tháng đã chọn</strong> trong bảng “Số liệu Đối chiếu Cổng theo từng tháng” ở dưới — tháng 10/2026 một hàng riêng, tháng 11/2026 một hàng riêng, không ghi đè tháng khác. Lưu lại cùng một tháng thì cập nhật đúng hàng của tháng đó. Số đã lưu hiện lên các thẻ tổng theo tháng đang chọn, kể cả khi bảng đảng viên bên dưới đã có danh sách.</p>' +
             '<div class="f-grid">' +
             '<div class="field" data-tfield="thang"><label for="dct-thang">Tháng <span class="req">*</span></label>' +
-            '<input type="month" id="dct-thang" data-tk="thang" value="' + esc(saved ? saved.month : "2026-11") + '" />' +
-            '<div class="f-hint">Tháng đối chiếu trên Cổng, mặc định tháng 11/2026.</div></div>' +
+            '<input type="month" id="dct-thang" data-tk="thang" value="' + esc(startMonth) + '" />' +
+            '<div class="f-hint">Tháng đối chiếu trên Cổng. Mỗi tháng lưu thành một hàng riêng trong bảng ở dưới.</div></div>' +
             '<div class="field" data-tfield="tong"><label for="dct-tong">Tổng số đảng viên <span class="req">*</span></label>' +
-            '<input type="text" inputmode="numeric" id="dct-tong" data-tk="tong" value="' + esc(saved ? saved.total : "") + '" placeholder="VD: 30" />' +
+            '<input type="text" inputmode="numeric" id="dct-tong" data-tk="tong" value="' + esc(saved ? saved.total : "") + '" placeholder="VD: 22" />' +
             '<div class="f-hint">Tổng số đảng viên của Chi bộ trong tháng đã chọn, theo bảng tổng hợp trên Cổng.</div></div>' +
             '<div class="field" data-tfield="dadong"><label for="dct-dadong">Đã đóng trên Cổng <span class="req">*</span></label>' +
-            '<input type="text" inputmode="numeric" id="dct-dadong" data-tk="dadong" value="' + esc(saved ? saved.paid : "") + '" placeholder="VD: 28" />' +
+            '<input type="text" inputmode="numeric" id="dct-dadong" data-tk="dadong" value="' + esc(saved ? saved.paid : "") + '" placeholder="VD: 22" />' +
             '<div class="f-hint">Số đảng viên đã đóng đảng phí trên Cổng trong tháng đã chọn.</div></div>' +
             '<div class="field" data-tfield="chuadong"><label for="dct-chuadong">Chưa đóng <span class="req">*</span></label>' +
-            '<input type="text" inputmode="numeric" id="dct-chuadong" data-tk="chuadong" value="' + esc(saved ? saved.unpaid : "") + '" placeholder="VD: 2" />' +
+            '<input type="text" inputmode="numeric" id="dct-chuadong" data-tk="chuadong" value="' + esc(saved ? saved.unpaid : "") + '" placeholder="VD: 0" />' +
             '<div class="f-hint">Tự gợi ý bằng Tổng số đảng viên trừ Đã đóng trên Cổng — sửa lại được nếu số trên Cổng khác.</div></div>' +
             '<div class="field" data-tfield="tongtien"><label for="dct-tongtien">Tổng tiền (đ) <span class="req">*</span></label>' +
-            '<input type="text" inputmode="numeric" id="dct-tongtien" data-tk="tongtien" value="' + esc(saved && saved.money != null ? fmt(saved.money) : "") + '" placeholder="VD: 6.160.000" />' +
+            '<input type="text" inputmode="numeric" id="dct-tongtien" data-tk="tongtien" value="' + esc(saved && saved.money != null ? fmt(saved.money) : "") + '" placeholder="VD: 1.466.000" />' +
             '<div class="f-hint">Số tiền Cổng phân bổ về cho Chi bộ giữ lại trong tháng đã chọn (giao dịch “Phân bổ đảng phí” trên Cổng) — đây đã là phần giữ lại 50% sau khi trừ trích nộp, không phải tổng số đảng viên đã nộp. Chỉ ghi số, trang tự thêm dấu chấm ngăn nghìn. Từ số này trang suy ra theo tỉ lệ 50%: tổng số tiền đảng viên đã nộp trong tháng gấp đôi số giữ lại, phần trích nộp cấp trên bằng số giữ lại.</div></div>' +
             "</div>" +
+            '<div class="f-info" data-tmonth-note style="display:block"></div>' +
             '<div class="f-warn" data-twarn></div>' +
             '<div class="form-actions">' +
             '<button class="btn solid" data-tsave style="min-height:2.6rem">Lưu số liệu tháng</button>' +
@@ -4839,20 +5101,51 @@
             "</div></div>";
           var form = document.getElementById("dc-tong-form");
           form.scrollIntoView({ behavior: "smooth", block: "start" });
+          var thangInp = form.querySelector('[data-tk="thang"]');
           var tongInp = form.querySelector('[data-tk="tong"]');
           var dadongInp = form.querySelector('[data-tk="dadong"]');
           var chuadongInp = form.querySelector('[data-tk="chuadong"]');
           var tienInp = form.querySelector('[data-tk="tongtien"]');
+          var titleEl = document.getElementById("dc-tong-form-title");
+          var monthNote = form.querySelector("[data-tmonth-note]");
           var unpaidDirty = false;
           if (saved) {
-            var sug = Math.max(0, (Number(saved.total) || 0) - (Number(saved.paid) || 0));
-            unpaidDirty = (Number(saved.unpaid) || 0) !== sug;
+            var sug0 = Math.max(0, (Number(saved.total) || 0) - (Number(saved.paid) || 0));
+            unpaidDirty = (Number(saved.unpaid) || 0) !== sug0;
           }
           function suggestUnpaid() {
             if (unpaidDirty) return;
             if (tongInp.value.trim() === "" && dadongInp.value.trim() === "") { chuadongInp.value = ""; return; }
             chuadongInp.value = Math.max(0, parseCount(tongInp.value) - parseCount(dadongInp.value));
           }
+          function fillFrom(rec) {
+            tongInp.value = rec.total;
+            dadongInp.value = rec.paid;
+            chuadongInp.value = rec.unpaid;
+            tienInp.value = fmt(rec.money);
+            unpaidDirty = (Number(rec.unpaid) || 0) !== Math.max(0, (Number(rec.total) || 0) - (Number(rec.paid) || 0));
+          }
+          function refreshMonthNote() {
+            var ym = thangInp.value;
+            var rec = dcValidYM(ym) ? dcTongFor(ym) : null;
+            if (titleEl) titleEl.textContent = (rec ? "Sửa" : "Nhập") + " tổng số liệu tháng " + (dcValidYM(ym) ? dcMonthLabel(ym) : "") + " — Đối chiếu Cổng";
+            if (!monthNote) return;
+            if (rec) {
+              monthNote.textContent = "Tháng " + dcMonthLabel(ym) + " đã có một hàng đã lưu trong bảng ở dưới, form đang hiện đúng số liệu của tháng " + dcMonthLabel(ym) + ". Bấm “Lưu số liệu tháng” sẽ cập nhật đúng hàng tháng " + dcMonthLabel(ym) + ", các tháng khác giữ nguyên.";
+            } else if (dcValidYM(ym)) {
+              monthNote.textContent = "Tháng " + dcMonthLabel(ym) + " chưa có hàng nào. Bấm “Lưu số liệu tháng” sẽ tạo một hàng riêng cho tháng " + dcMonthLabel(ym) + " trong bảng ở dưới, không ghi đè tháng khác.";
+            } else {
+              monthNote.textContent = "Chọn tháng để lưu số liệu vào đúng hàng của tháng đó.";
+            }
+          }
+          thangInp.addEventListener("change", function () {
+            var rec = dcValidYM(thangInp.value) ? dcTongFor(thangInp.value) : null;
+            if (rec) fillFrom(rec);
+            refreshMonthNote();
+          });
+          thangInp.addEventListener("click", function () {
+            try { if (typeof thangInp.showPicker === "function") thangInp.showPicker(); } catch (e) {}
+          });
           tongInp.addEventListener("input", suggestUnpaid);
           dadongInp.addEventListener("input", suggestUnpaid);
           chuadongInp.addEventListener("input", function () {
@@ -4862,6 +5155,7 @@
           tienInp.addEventListener("blur", function () {
             tienInp.value = tienInp.value.trim() === "" ? "" : fmt(parseMoney(tienInp.value));
           });
+          refreshMonthNote();
           form.querySelector("[data-tcancel]").addEventListener("click", function () {
             wrap.innerHTML = "";
           });
@@ -4877,7 +5171,7 @@
           var chuadongInp = form.querySelector('[data-tk="chuadong"]');
           var tienInp = form.querySelector('[data-tk="tongtien"]');
           var checks = [
-            [thangInp, "thang", thangInp.value.trim() === ""],
+            [thangInp, "thang", !dcValidYM(thangInp.value.trim())],
             [tongInp, "tong", tongInp.value.trim() === ""],
             [dadongInp, "dadong", dadongInp.value.trim() === ""],
             [chuadongInp, "chuadong", chuadongInp.value.trim() === ""],
@@ -4891,20 +5185,28 @@
           });
           var warn = form.querySelector("[data-twarn]");
           if (!ok) {
-            if (warn) { warn.textContent = "Điền đủ tháng và cả 4 số liệu chép từ Cổng rồi bấm Lưu."; warn.classList.add("show"); }
+            if (warn) { warn.textContent = "Điền đủ tháng và cả 4 số liệu chép từ Cổng rồi bấm Lưu — số liệu sẽ ghi vào đúng hàng của tháng đã chọn."; warn.classList.add("show"); }
             if (firstBad) { firstBad.focus(); firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); }
             return;
           }
-          DB.dcTong = {
-            month: thangInp.value || "2026-11",
+          /* Ghi vào đúng một hàng của tháng đã chọn: tháng khác giữ nguyên,
+             lưu lại cùng một tháng thì cập nhật đúng hàng của tháng đó. */
+          var rec = {
+            month: thangInp.value,
             total: parseCount(tongInp.value),
             paid: parseCount(dadongInp.value),
             unpaid: parseCount(chuadongInp.value),
             money: parseMoney(tienInp.value)
           };
+          if (!DB.dcTongThang || typeof DB.dcTongThang !== "object") DB.dcTongThang = {};
+          DB.dcTongThang[rec.month] = rec;
+          DB.dcTongSel = rec.month;
+          dcSyncTongMirror();
           persist();
           wrap.innerHTML = "";
           renderAll2();
+          var tw = document.getElementById("dc-tong-table-wrap");
+          if (tw) tw.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
         /* ---------- Nhập / sửa số dư đầu kỳ (Sổ quỹ & Sổ thu – chi) ---------- */
@@ -4984,7 +5286,11 @@
           rows.forEach(function (r) {
             if (r.trangthai !== "chuadong") { paid++; money += parseMoney(r.mucdong); }
           });
-          var manual = (DB.dcTong && DB.dcTong.month) ? DB.dcTong : null;
+          dcSyncTongMirror();
+          var manual = dcSelectedTong();
+          var dcRows = dcTongRows();
+          var dcLabels = dcPortalMonthLabels();
+          renderDcTongTable(manual);
           var mLabel = dcMonthLabel(manual ? manual.month : "2026-11");
           var dTotal = manual ? (Number(manual.total) || 0) : rows.length;
           var dPaid = manual ? (Number(manual.paid) || 0) : paid;
@@ -5018,7 +5324,7 @@
           var dcNote = document.getElementById("dc-tong-note");
           if (dcNote) {
             dcNote.style.display = manual ? "block" : "none";
-            if (manual) dcNote.textContent = "Bốn thẻ trên đang hiện số tổng chép từ Cổng tháng " + mLabel + " đã nhập tay — bảng đảng viên bên dưới chỉ để theo dõi từng người, không làm thay đổi các số tổng này." + (dMoney > 0 ? " Tổng tiền tháng " + fmt(dMoney) + " đ là phần Chi bộ giữ lại (50%), tự cộng vào Tồn quỹ tiền mặt và Tồn sổ thu – chi theo công thức: Số dư đầu kỳ + Tổng tiền tháng + Thu khác − Chi. Ba thẻ chia tỉ lệ ở trên suy ra từ chính số này: tổng số tiền đảng viên đã nộp trong tháng là " + fmt(dGross) + " đ (suy ra từ tỉ lệ 50%), Chi bộ giữ lại (50%) là " + fmt(dKeep) + " đ, trích nộp cấp trên (50%) là " + fmt(dRemit) + " đ." : "");
+            if (manual) dcNote.textContent = "Bảng “Số liệu Đối chiếu Cổng theo từng tháng” ở dưới đang có " + dcRows.length + " hàng (" + dcLabels + ") — mỗi tháng một hàng riêng. Bốn thẻ trên và ba thẻ chia tỉ lệ đang hiện tháng " + mLabel + " được chọn; bấm vào hàng tháng khác trong bảng để xem / sửa tháng đó." + (dMoney > 0 ? " Tổng tiền tháng " + mLabel + " là " + fmt(dMoney) + " đ (phần Chi bộ giữ lại 50%), hiện thành dòng “Thu đảng phí tháng " + mLabel + "” riêng của tháng này trong Sổ quỹ và Sổ thu – chi. Ba thẻ chia tỉ lệ ở trên suy ra từ chính số này: tổng số tiền đảng viên đã nộp trong tháng là " + fmt(dGross) + " đ (suy ra từ tỉ lệ 50%), Chi bộ giữ lại (50%) là " + fmt(dKeep) + " đ, trích nộp cấp trên (50%) là " + fmt(dRemit) + " đ." : "");
           }
           var ovTitle = document.getElementById("ov-dc-title");
           if (ovTitle) ovTitle.textContent = "Đóng đảng phí tháng " + mLabel + " trên Cổng";
@@ -5035,7 +5341,7 @@
           var ov = document.getElementById("ov-dc-p1");
           if (ov) {
             if (manual) {
-              ov.textContent = "Bốn số trên là số tổng chép từ bảng tổng hợp trên Cổng tháng " + mLabel + ", đã nhập ở mục Đối chiếu Cổng." + (dMoney > 0 ? " Tổng tiền tháng " + fmt(dMoney) + " đ (phần Chi bộ giữ lại) đã tự cộng vào Tồn quỹ tiền mặt và Tồn sổ thu – chi ở trên theo công thức." : "");
+              ov.textContent = "Bốn số trên là số tổng chép từ bảng tổng hợp trên Cổng tháng " + mLabel + " đang chọn ở mục Đối chiếu Cổng (đã lưu " + dcRows.length + " tháng: " + dcLabels + " — mỗi tháng một hàng riêng)." + (dMoney > 0 ? " Tổng tiền tháng " + mLabel + " là " + fmt(dMoney) + " đ (phần Chi bộ giữ lại), hiện thành dòng Thu đảng phí của đúng tháng này trong hai sổ và đã cộng vào tồn ở trên theo công thức." : "");
             } else if (rows.length) {
               ov.textContent = "Bốn số trên tính từ bảng theo dõi từng đảng viên ở mục Đối chiếu Cổng tháng " + mLabel + ". Muốn chép đúng số tổng trên Cổng, nhập số tổng tháng ở mục Đối chiếu.";
             } else {
@@ -5045,11 +5351,11 @@
           var ov2 = document.getElementById("ov-dc-p2");
           if (ov2) {
             ov2.textContent = rows.length
-              ? "Bảng theo dõi từng đảng viên tháng này đã có " + rows.length + " người: " + paid + " đã đóng, " + (rows.length - paid) + " chưa đóng."
-              : "Chưa nhập trạng thái đóng của từng đảng viên tháng này — số người đã đóng / chưa đóng lấy theo bảng tổng hợp trên Cổng. Muốn theo dõi tên từng người, nhập ở mục Đối chiếu.";
+              ? "Bảng theo dõi từng đảng viên tháng đang chọn " + mLabel + " đã có " + rows.length + " người: " + paid + " đã đóng, " + (rows.length - paid) + " chưa đóng."
+              : "Chưa nhập trạng thái đóng của từng đảng viên tháng đang chọn " + mLabel + " — số người đã đóng / chưa đóng lấy theo bảng tổng hợp trên Cổng. Muốn theo dõi tên từng người, nhập ở mục Đối chiếu.";
           }
           if (!rows.length) {
-            body.innerHTML = '<tr class="empty-row"><td colspan="6">' + DC_EMPTY + "</td></tr>";
+            body.innerHTML = '<tr class="empty-row"><td colspan="6">Chưa có bảng theo dõi từng đảng viên của tháng đang chọn ' + mLabel + '. Sau đợt thu trên Cổng, chép trạng thái của từng người vào bảng này để theo dõi.</td></tr>';
             return;
           }
           body.innerHTML = rows.map(function (r, i) {
@@ -5072,18 +5378,20 @@
             return (a._seq || 0) - (b._seq || 0);
           });
         }
-        /* Tiền đảng phí tháng trên Cổng: Tổng tiền tháng cô nhập ở mục Đối chiếu
-           (dcTong.money) CHÍNH LÀ phần Chi bộ giữ lại (50%) — số tiền giao dịch
-           “Phân bổ đảng phí” trên Cổng chuyển về cho Chi bộ sau khi đã trừ phần trích
-           nộp. Số này cộng NGUYÊN vào tồn của hai sổ và hiện thành một dòng tự động
-           “Thu đảng phí tháng …” ngay dưới dòng số dư đầu kỳ trong bảng của hai sổ —
-           dòng chỉ để hiển thị, không lưu thành dòng gõ tay, và chỉ tính một lần:
-           Tồn = Số dư đầu kỳ + Tổng tiền tháng + Thu khác − Chi.
-           TUYỆT ĐỐI không chia đôi số này: portalKeep = portalRemit = chính số đã nhập;
-           tổng số tiền đảng viên đã nộp trong tháng (portalTotal) = số đã nhập × 2,
-           suy ra từ tỉ lệ giữ lại 50% / trích nộp 50%. */
+        /* Tiền đảng phí trên Cổng theo từng tháng đã lưu: Tổng tiền của mỗi
+           tháng (dcTongThang[tháng].money) CHÍNH LÀ phần Chi bộ giữ lại (50%)
+           của tháng đó — số tiền giao dịch “Phân bổ đảng phí” trên Cổng chuyển
+           về sau khi đã trừ phần trích nộp. Mỗi tháng đã lưu hiện thành MỘT
+           dòng tự động “Thu đảng phí tháng …” đúng tháng của nó trong Sổ quỹ
+           và Sổ thu – chi (chỉ hiển thị, không lưu thành dòng gõ tay, mỗi
+           tháng tính đúng một lần); tháng chưa lưu số liệu thì không có dòng
+           thu của tháng đó. portalGross() là TỔNG phần giữ lại của tất cả các
+           tháng đã lưu, dùng cho tồn chung và báo cáo lũy kế.
+           TUYỆT ĐỐI không chia đôi số giữ lại: portalKeep = portalRemit =
+           chính tổng số đã nhập; tổng số tiền đảng viên đã nộp (portalTotal)
+           = tổng số đã nhập × 2, suy ra từ tỉ lệ giữ lại 50% / trích nộp 50%. */
         function portalGross() {
-          return (DB.dcTong && DB.dcTong.month) ? (Number(DB.dcTong.money) || 0) : 0;
+          return dcPortalTotalMoney();
         }
         function portalRemit() {
           return portalGross();
@@ -5346,13 +5654,27 @@
           var body = document.getElementById(ids.body);
           var td = (DB.tonDau && DB.tonDau[key]) ? DB.tonDau[key] : null;
           var openAmt = td ? (Number(td.amount) || 0) : 0;
-          var portalAmt = portalMoney();
-          var hasPortal = !!(DB.dcTong && DB.dcTong.month) && portalAmt > 0;
-          /* Cột Tồn và dòng Tổng cộng cộng dồn theo đúng các dòng hiện trong bảng:
-             dòng số dư đầu kỳ, rồi dòng tự động “Thu đảng phí tháng …” ngay dưới nó
-             (chỉ hiển thị, số tiền và tháng lấy từ mục Đối chiếu Cổng, không lưu
-             thành dòng gõ tay), rồi các dòng gõ tay. Tiền đảng phí tháng chỉ tính
-             MỘT lần qua dòng tự động đó — không cộng thêm ở ngoài bảng nữa. */
+          var portalRows = dcPortalRows();
+          var portalAmt = dcPortalTotalMoney();
+          var hasPortal = portalRows.length > 0;
+          /* Cột Tồn và dòng Tổng cộng cộng dồn theo đúng các dòng hiện trong
+             bảng theo thứ tự thời gian: dòng số dư đầu kỳ, rồi các dòng Thu
+             đảng phí tự động (mỗi tháng đã lưu ở Đối chiếu Cổng một dòng
+             riêng đúng tháng của nó, chỉ hiển thị, không lưu thành dòng gõ
+             tay) xen đúng vị trí thời gian với các dòng gõ tay. Tháng chưa
+             lưu số liệu thì không có dòng thu của tháng đó. Tiền đảng phí
+             mỗi tháng chỉ tính MỘT lần qua dòng tự động của tháng đó. */
+          var events = [];
+          portalRows.forEach(function (p) {
+            events.push({ sort: p.month + "-00", seq: -1, portal: p, rec: null });
+          });
+          rows.forEach(function (r) {
+            events.push({ sort: String(r.ngay || ""), seq: r._seq || 0, portal: null, rec: r });
+          });
+          events.sort(function (a, b) {
+            if (a.sort !== b.sort) return a.sort < b.sort ? -1 : 1;
+            return a.seq - b.seq;
+          });
           var run = openAmt, totThu = 0, totChi = 0;
           var html = "";
           if (td) {
@@ -5365,21 +5687,23 @@
               '<td class="actions-cell" data-label=""></td>' +
               "</tr>";
           }
-          if (hasPortal) {
-            run += portalAmt; totThu += portalAmt;
-            html += '<tr class="auto-row">' +
-              '<td data-label="Ngày">Tháng ' + dcMonthLabel(DB.dcTong.month) + "</td>" +
-              autoMidCells(dcMonthLabel(DB.dcTong.month)) +
-              '<td class="num" data-label="Thu (đ)">' + fmt(portalAmt) + "</td>" +
-              '<td class="num" data-label="Chi (đ)">—</td>' +
-              '<td class="num money" data-label="Tồn (đ)">' + fmt(run) + "</td>" +
-              '<td class="actions-cell" data-label=""></td>' +
-              "</tr>";
-          }
           if (!rows.length && !td && !hasPortal) {
             html = '<tr class="empty-row"><td colspan="7">' + emptyText + "</td></tr>";
           } else {
-            html += rows.map(function (r) {
+            html += events.map(function (e) {
+              if (e.portal) {
+                var pAmt = Number(e.portal.money) || 0;
+                run += pAmt; totThu += pAmt;
+                return '<tr class="auto-row">' +
+                  '<td data-label="Ngày">Tháng ' + dcMonthLabel(e.portal.month) + "</td>" +
+                  autoMidCells(dcMonthLabel(e.portal.month)) +
+                  '<td class="num" data-label="Thu (đ)">' + (pAmt ? fmt(pAmt) : "–") + "</td>" +
+                  '<td class="num" data-label="Chi (đ)">—</td>' +
+                  '<td class="num money" data-label="Tồn (đ)">' + fmt(run) + "</td>" +
+                  '<td class="actions-cell" data-label=""></td>' +
+                  "</tr>";
+              }
+              var r = e.rec;
               var thu = parseMoney(r.thu), chi = parseMoney(r.chi);
               totThu += thu; totChi += chi; run += thu - chi;
               return '<tr' + (r._ctGroup ? ' class="ct-row"' : "") + ">" +
@@ -5404,7 +5728,7 @@
           if (note) {
             var parts = [];
             if (td) parts.push("Số dư đầu kỳ đang áp dụng: " + fmt(openAmt) + " đ — tiền tồn các tháng trước chuyển sang, áp dụng từ tháng " + dcMonthLabel(td.month) + ". Số này hiện ở dòng đầu tiên của sổ và đã cộng vào cột Tồn, dòng Tổng cộng" + (ids.bal ? " và thẻ tồn ở mục Tổng quan" : "") + ". Muốn đổi số, bấm nút “Nhập / Sửa số dư đầu kỳ” — số mới thay số cũ, không cộng dồn.");
-            if (portalAmt > 0) parts.push("Đảng phí tháng " + dcMonthLabel(DB.dcTong.month) + " trên Cổng: " + fmt(portalAmt) + " đ (phần Chi bộ giữ lại) hiện thành dòng “Thu đảng phí tháng " + dcMonthLabel(DB.dcTong.month) + "” ngay dưới dòng số dư đầu kỳ trong sổ — dòng này tự cộng theo công thức từ Đối chiếu Cổng, cô không cần gõ tay — và đã tính vào cột Tồn, dòng Tổng cộng" + (ids.bal ? " và thẻ tồn ở mục Tổng quan" : "") + " theo công thức: Tồn = Số dư đầu kỳ + Đảng phí tháng trên Cổng + Thu khác − Chi. Đổi tháng hoặc sửa Tổng tiền tháng ở mục Đối chiếu Cổng thì dòng này và số tồn tự đổi theo, không cần bấm thêm nút nào.");
+            if (hasPortal) parts.push("Đảng phí trên Cổng đã lưu " + portalRows.length + " tháng (" + dcPortalMonthLabels() + "): tổng phần Chi bộ giữ lại " + fmt(portalAmt) + " đ. Mỗi tháng hiện thành một dòng “Thu đảng phí tháng …” riêng đúng tháng của nó trong sổ, xếp theo thứ tự thời gian — các dòng này tự cộng theo công thức từ Đối chiếu Cổng, cô không cần gõ tay — và đã tính vào cột Tồn, dòng Tổng cộng" + (ids.bal ? " và thẻ tồn ở mục Tổng quan" : "") + " theo công thức: Tồn = Số dư đầu kỳ + tổng đảng phí các tháng đã lưu + Thu khác − Chi. Lưu thêm tháng mới ở mục Đối chiếu Cổng thì sổ tự thêm đúng một dòng của tháng đó, không ghi đè dòng tháng cũ; tháng chưa lưu số liệu thì không có dòng thu của tháng đó.");
             note.style.display = parts.length ? "block" : "none";
             if (parts.length) note.textContent = parts.join(" ");
           }
@@ -5537,8 +5861,9 @@
         var phiSel = (function () {
           var now = new Date();
           var y = now.getFullYear(), m = now.getMonth() + 1;
-          if (DB.dcTong && DB.dcTong.month) {
-            var p = String(DB.dcTong.month).split("-");
+          var dcSel0 = dcSelectedTong();
+          if (dcSel0 && dcSel0.month) {
+            var p = String(dcSel0.month).split("-");
             if (p.length === 2) { y = parseInt(p[0], 10) || y; m = parseInt(p[1], 10) || m; }
           }
           if (y < 2026) y = 2026;
@@ -5560,7 +5885,8 @@
             trangthai: "chuadong",
             ghichu: String(member.ghichu || "")
           };
-          if (DB.dcTong && DB.dcTong.month === ym) {
+          var dcSel = dcSelectedTong();
+          if (dcSel && dcSel.month === ym) {
             var nm = normName(member.hoten);
             for (var i = 0; i < DB.doichieu.length; i++) {
               if (normName(DB.doichieu[i].hoten) === nm) {
@@ -5595,8 +5921,9 @@
           if (cntEl) cntEl.textContent = DB.dangvien.length ? ("Đã đóng: " + t.paid + " · Chưa đóng: " + t.unpaid) : "";
           var note = document.getElementById("phi-note");
           if (note) {
-            if (DB.dcTong && DB.dcTong.month === ym) {
-              var portal = Number(DB.dcTong.money) || 0;
+            var dcRec = dcTongFor(ym);
+            if (dcRec) {
+              var portal = Number(dcRec.money) || 0;
               var keepCalc = t.total * 0.5;
               note.style.display = "block";
               if (keepCalc === portal) {
@@ -6155,7 +6482,22 @@
           b.addEventListener("click", function () { openForm(b.getAttribute("data-add"), null); });
         });
         var dcTongBtn = document.getElementById("dc-tong-btn");
-        if (dcTongBtn) dcTongBtn.addEventListener("click", openDcTongForm);
+        if (dcTongBtn) dcTongBtn.addEventListener("click", function () { openDcTongForm(); });
+        /* Bấm vào hàng tháng nào trong bảng từng tháng thì các thẻ tổng hiện
+           tháng đó và form mở đúng số liệu của tháng đó để xem / sửa; nút Xóa
+           ở hàng nào chỉ xóa số liệu của tháng đó, có hỏi xác nhận. */
+        var dcTongBody = document.getElementById("dc-tong-body");
+        if (dcTongBody) dcTongBody.addEventListener("click", function (ev) {
+          var tr = ev.target.closest ? ev.target.closest("tr[data-dc-month]") : null;
+          if (!tr) return;
+          var ym = tr.getAttribute("data-dc-month");
+          var btn = ev.target.closest ? ev.target.closest("button[data-dc-act]") : null;
+          if (btn && btn.getAttribute("data-dc-act") === "del") {
+            deleteDcTongMonth(ym);
+            return;
+          }
+          selectDcTongMonth(ym, true);
+        });
         var sqTonDauBtn = document.getElementById("sq-tondau-btn");
         if (sqTonDauBtn) sqTonDauBtn.addEventListener("click", function () { openTonDauForm("soquy"); });
         var stcTonDauBtn = document.getElementById("stc-tondau-btn");
@@ -6257,7 +6599,7 @@
            trên trang (cùng bộ đóng gói ZIP của trang, không cần mạng, không thư viện
            ngoài). Tên sheet và thứ tự sheet: bộ Thủ quỹ 16 sheet
            (Hướng dẫn → Bàn giao quỹ), bộ Kế toán 7 sheet (Hướng dẫn → 6-Theo dõi nộp tiền).
-           Số liệu tự điền từ DB đang lưu trong trình duyệt: Đối chiếu Cổng (dcTong + doichieu),
+           Số liệu tự điền từ DB đang lưu trong trình duyệt: Đối chiếu Cổng (dcTongThang từng tháng + doichieu),
            Sổ quỹ, Sổ thu – chi, Đảng viên, Chứng từ; phần chưa có số liệu để trống kèm dòng trống
            kẻ ô để ghi tiếp. Bảng tra cứu trong cả hai bộ theo đúng bảng ở mục Tra cứu. */
         var TRACUU_PACK = [
@@ -6510,6 +6852,15 @@
           sHead(sh, "SỔ THEO DÕI CHỨNG TỪ CHI", "", true);
           sTableHead(sh, ["Số Phiếu chi", "Ngày", "Nội dung chi", "Số tiền (đ)", "Chứng từ gốc"]);
           var first = sh.rows.length + 1, pcs = packDocs().filter(function (d) { return d && d.type === "phieuchi" && d.data; });
+          /* Sổ chứng từ chi trong file Excel cũng xếp theo ngày tăng dần,
+             cùng ngày theo số Phiếu chi tăng dần như danh sách trên trang. */
+          pcs.sort(function (a, b) {
+            var ka = String(a.data.ngay || ""), kb = String(b.data.ngay || "");
+            if (ka && kb && ka !== kb) return ka < kb ? -1 : 1;
+            if (ka && !kb) return -1;
+            if (!ka && kb) return 1;
+            return String(a.data.so || "").localeCompare(String(b.data.so || ""), "vi", { numeric: true });
+          });
           pcs.forEach(function (d) {
             var goc = String(d.data.kemtheo || "").trim();
             if (!goc) goc = d.data.ctStatus === "thieu" ? "Còn thiếu" : "Đã đủ";
@@ -6547,6 +6898,59 @@
           sSign(sh, [{ label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 1, to: 1 }, { label: "KẾ TOÁN", name: "Lê Thị Cẩm Vân", from: 2, to: 2 }]);
           return sh;
         }
+        /* Sheet Đối chiếu Cổng trong bộ biểu mẫu Excel: mỗi tháng đã lưu một
+           hàng riêng (tháng 10/2026 một hàng, tháng 11/2026 một hàng), cột
+           Tổng đảng viên đã nộp và Trích nộp cấp trên là công thức suy ra từ
+           cột Chi bộ giữ lại theo tỉ lệ 50%. moneyRef trỏ tới ô Tổng đảng
+           viên đã nộp của dòng Tổng cộng để sheet Biên bản đối chiếu liên
+           kết công thức chia đôi đúng tổng các tháng. */
+        function packDoiChieuSheet(name, orgFull) {
+          var rows = dcTongRows();
+          var sh = newSheet(name, [18, 20, 20, 16, 27, 27, 27], true);
+          sHead(sh, "ĐỐI CHIẾU THU ĐẢNG PHÍ TRÊN CỔNG", "Mỗi tháng đã lưu một hàng riêng — số liệu chép từ bảng tổng hợp trên Cổng dịch vụ công của Đảng, đơn vị tính: đồng", orgFull);
+          sTableHead(sh, ["Tháng / Năm", "Tổng số đảng viên", "Đã đóng trên Cổng", "Chưa đóng", "Tổng tiền Chi bộ giữ lại (đ)", "Tổng đảng viên đã nộp (đ)", "Trích nộp cấp trên (đ)"]);
+          if (!rows.length) {
+            sBlankRows(sh, 6, 7);
+            sh.moneyRef = null;
+          } else {
+            var first = sh.rows.length + 1;
+            rows.forEach(function (r) {
+              var keep = Number(r.money) || 0;
+              var rn = sh.rows.length + 1;
+              sRow(sh, 21, [
+                cT("Tháng " + dcMonthLabel(r.month), 6),
+                cN(r.total), cN(r.paid), cN(r.unpaid),
+                cN(keep),
+                cF("E" + rn + "*2", keep * 2),
+                cF("E" + rn, keep)
+              ]);
+            });
+            var last = sh.rows.length;
+            var totKeep = dcPortalTotalMoney();
+            var totRow = sRow(sh, 22, [
+              cT("Tổng cộng các tháng đã lưu", 10),
+              cT("", 10), cT("", 10), cT("", 10),
+              cF("SUM(E" + first + ":E" + last + ")", totKeep, 11),
+              cF("SUM(F" + first + ":F" + last + ")", totKeep * 2, 11),
+              cF("SUM(G" + first + ":G" + last + ")", totKeep, 11)
+            ]);
+            sh.moneyRef = "F" + totRow;
+          }
+          sSign(sh, [{ label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 1, to: 3 }, { label: "KẾ TOÁN", name: "Lê Thị Cẩm Vân", from: 4, to: 7 }]);
+          return sh;
+        }
+        function packTrangThaiSheet() {
+          var sel = dcSelectedTong();
+          var sh = newSheet("Trạng thái đảng viên", [8, 34, 20, 22, 34], true);
+          sHead(sh, "TRẠNG THÁI ĐÓNG ĐẢNG PHÍ CỦA ĐẢNG VIÊN", sel ? "Tháng " + dcMonthLabel(sel.month) + " — theo Cổng dịch vụ công của Đảng" : "Theo Cổng dịch vụ công của Đảng", true);
+          sTableHead(sh, ["STT", "Họ và tên đảng viên", "Mức đóng (đ)", "Trạng thái trên Cổng", "Ghi chú"]);
+          (DB.doichieu || []).forEach(function (r, i) {
+            sRow(sh, 21, [cT(String(i + 1), 6), cT(r.hoten || "", 6), cN(r.mucdong), cT(r.trangthai === "chuadong" ? "Chưa đóng" : "Đã đóng", 6), cT(r.ghichu || "", 6)]);
+          });
+          sBlankRows(sh, 5, 5);
+          sSign(sh, [{ label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 1, to: 2 }, { label: "KẾ TOÁN", name: "Lê Thị Cẩm Vân", from: 3, to: 5 }]);
+          return sh;
+        }
         /* Số tồn cuối kỳ của một sổ, tính đúng như sheet sổ trong cùng file (Số dư đầu kỳ mặc
            định 2.093.000 đ như sheet sổ đang dùng khi chưa nhập số dư riêng). Tên hàm riêng
            packLedgerBalance để không trùng với hàm ledgerTotals của nút “Lấy dữ liệu hệ thống”
@@ -6555,13 +6959,13 @@
         function packLedgerBalance(key) {
           var td = (DB.tonDau && DB.tonDau[key]) ? DB.tonDau[key] : null;
           var openAmt = td ? (Number(td.amount) || 0) : 2093000;
-          var portalAmt = (DB.dcTong && DB.dcTong.month) ? (Number(DB.dcTong.money) || 0) : 0;
+          var portalAmt = dcPortalTotalMoney();
           var bal = openAmt + portalAmt;
           (DB[key] || []).forEach(function (r) { bal += (Number(r.thu) || 0) - (Number(r.chi) || 0); });
           return bal;
         }
         function packHasData() {
-          return !!((DB.dcTong && DB.dcTong.month) || (DB.tonDau && (DB.tonDau.soquy || DB.tonDau.sothuchi)) ||
+          return !!(dcTongRows().length || (DB.tonDau && (DB.tonDau.soquy || DB.tonDau.sothuchi)) ||
             (DB.soquy || []).length || (DB.sothuchi || []).length);
         }
         /* Điền phần số liệu của sheet Biên bản đối chiếu: Tồn hai sổ và Tổng tiền Cổng là CÔNG
@@ -6573,7 +6977,8 @@
         function fillBienBanRows(sh, refs) {
           sTableHead(sh, ["Nội dung đối chiếu", "Số tiền (đ)"]);
           var tonQuy = packLedgerBalance("soquy"), tonStc = packLedgerBalance("sothuchi");
-          var portal = (DB.dcTong && DB.dcTong.month) ? (Number(DB.dcTong.money) || 0) : 0;
+          var portal = dcPortalTotalMoney();
+          var hasDcRows = dcTongRows().length > 0;
           /* portal ở đây là phần Chi bộ giữ lại (50%): tổng đảng viên đã nộp = portal × 2,
              giữ lại = trích nộp = portal. refs.portal trỏ tới ô Tổng số tiền đảng viên đã
              nộp ở sheet Đối chiếu nên công thức chia đôi ô đó cho đúng hai phần 50/50. */
@@ -6583,11 +6988,11 @@
             r1 = sRow(sh, 21, [cT("Tồn theo Sổ quỹ (Thủ quỹ)", 6), refs.quy ? cF(refs.quy, tonQuy) : cN(tonQuy)]);
             r2 = sRow(sh, 21, [cT("Tồn theo Sổ thu – chi (Kế toán)", 6), refs.stc ? cF(refs.stc, tonStc) : cN(tonStc)]);
             sRow(sh, 21, [cT("Chênh lệch giữa hai sổ", 6), cF("B" + r1 + "-B" + r2, tonQuy - tonStc)]);
-            sRow(sh, 21, [cT("Tổng tiền đảng phí tháng trên Cổng", 6), (refs.portal && DB.dcTong && DB.dcTong.month) ? cF(refs.portal, totalB) : ((DB.dcTong && DB.dcTong.month) ? cN(totalB) : cT("", 8))]);
-            if (refs.portal && DB.dcTong && DB.dcTong.month) {
+            sRow(sh, 21, [cT("Tổng tiền đảng phí các tháng đã lưu trên Cổng", 6), (refs.portal && hasDcRows) ? cF(refs.portal, totalB) : (hasDcRows ? cN(totalB) : cT("", 8))]);
+            if (refs.portal && hasDcRows) {
               sRow(sh, 21, [cT("Trong đó: Chi bộ giữ lại (50%)", 6), cF(refs.portal + "-INT(" + refs.portal + "/2)", keepB)]);
               sRow(sh, 21, [cT("Trong đó: Trích nộp cấp trên (50%)", 6), cF("INT(" + refs.portal + "/2)", remitB)]);
-            } else if (DB.dcTong && DB.dcTong.month) {
+            } else if (hasDcRows) {
               sRow(sh, 21, [cT("Trong đó: Chi bộ giữ lại (50%)", 6), cN(keepB)]);
               sRow(sh, 21, [cT("Trong đó: Trích nộp cấp trên (50%)", 6), cN(remitB)]);
             } else {
@@ -6598,7 +7003,7 @@
             sRow(sh, 21, [cT("Tồn theo Sổ quỹ (Thủ quỹ)", 6), cT("", 8)]);
             sRow(sh, 21, [cT("Tồn theo Sổ thu – chi (Kế toán)", 6), cT("", 8)]);
             sRow(sh, 21, [cT("Chênh lệch giữa hai sổ", 6), cT("", 8)]);
-            sRow(sh, 21, [cT("Tổng tiền đảng phí tháng trên Cổng", 6), cT("", 8)]);
+            sRow(sh, 21, [cT("Tổng tiền đảng phí các tháng đã lưu trên Cổng", 6), cT("", 8)]);
             sRow(sh, 21, [cT("Trong đó: Chi bộ giữ lại (50%)", 6), cT("", 8)]);
             sRow(sh, 21, [cT("Trong đó: Trích nộp cấp trên (50%)", 6), cT("", 8)]);
           }
@@ -6611,7 +7016,7 @@
         }
         function packKiemQuySheet(refs) {
           var sh = newSheet("Kiểm quỹ đối chiếu", [76, 24], false);
-          sHead(sh, "BIÊN BẢN KIỂM QUỸ — ĐỐI CHIẾU BA BÊN", DB.dcTong ? "Tháng " + dcMonthLabel(DB.dcTong.month) : "", true);
+          sHead(sh, "BIÊN BẢN KIỂM QUỸ — ĐỐI CHIẾU BA BÊN", dcTongRows().length ? "Tháng " + dcPortalMonthLabels() : "", true);
           fillBienBanRows(sh, refs || {});
           sSign(sh, [{ label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 1, to: 1 }, { label: "THỦ QUỸ", name: "Trần Vĩnh Thiên Nhi", from: 2, to: 2 }]);
           return sh;
@@ -6635,11 +7040,13 @@
           var sh = newSheet("6-Theo dõi nộp tiền", [16, 22, 22, 22, 16, 26], true);
           sHead(sh, "THEO DÕI NỘP TIỀN ĐẢNG PHÍ LÊN CẤP TRÊN", "", false);
           sTableHead(sh, ["Tháng", "Tổng thu trên Cổng (đ)", "Trích nộp cấp trên (đ)", "Giữ lại tại Chi bộ (đ)", "Ngày nộp", "Ghi chú"]);
-          if (DB.dcTong && DB.dcTong.month) {
-            var keepN = Number(DB.dcTong.money) || 0; /* số đã nhập là phần Chi bộ giữ lại (50%) */
-            sRow(sh, 21, [cT(dcMonthLabel(DB.dcTong.month), 6), cN(keepN * 2), cN(keepN), cN(keepN), cT("", 6), cT("Tổng thu trên Cổng suy ra từ tỉ lệ 50%: Chi bộ giữ lại 50%, trích nộp cấp trên 50% (mỗi phần bằng số tiền Cổng phân bổ về cho Chi bộ)", 6)]);
-          }
-          sBlankRows(sh, 11, 6);
+          /* Mỗi tháng đã lưu một hàng riêng trong sheet theo dõi nộp tiền. */
+          var dcRowsTheoDoi = dcTongRows();
+          dcRowsTheoDoi.forEach(function (r) {
+            var keepN = Number(r.money) || 0; /* số đã nhập là phần Chi bộ giữ lại (50%) của tháng đó */
+            sRow(sh, 21, [cT(dcMonthLabel(r.month), 6), cN(keepN * 2), cN(keepN), cN(keepN), cT("", 6), cT("Tổng thu trên Cổng suy ra từ tỉ lệ 50%: Chi bộ giữ lại 50%, trích nộp cấp trên 50% (mỗi phần bằng số tiền Cổng phân bổ về cho Chi bộ)", 6)]);
+          });
+          sBlankRows(sh, Math.max(3, 11 - dcRowsTheoDoi.length), 6);
           sSign(sh, [{ label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 1, to: 3 }, { label: "KẾ TOÁN", name: "Lê Thị Cẩm Vân", from: 4, to: 6 }]);
           return sh;
         }
@@ -6707,7 +7114,7 @@
         }
         function packKiemQuySheet2(refs) {
           var sh = newSheet("5-Biên bản đối chiếu", [76, 24], false);
-          sHead(sh, "BIÊN BẢN ĐỐI CHIẾU BA BÊN", DB.dcTong ? "Tháng " + dcMonthLabel(DB.dcTong.month) : "", false);
+          sHead(sh, "BIÊN BẢN ĐỐI CHIẾU BA BÊN", dcTongRows().length ? "Tháng " + dcPortalMonthLabels() : "", false);
           fillBienBanRows(sh, refs || {});
           sSign(sh, [{ label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 1, to: 1 }, { label: "KẾ TOÁN", name: "Lê Thị Cẩm Vân", from: 2, to: 2 }]);
           return sh;
@@ -6820,13 +7227,14 @@
           var td = (DB.tonDau && DB.tonDau.sothuchi) ? DB.tonDau.sothuchi : null;
           var open = td ? (Number(td.amount) || 0) : 0;
           var rows = [];
-          var portalAmt = portalMoney();
-          if (DB.dcTong && DB.dcTong.month && portalAmt > 0) {
-            rows.push({ ngay: "Tháng " + dcMonthLabel(DB.dcTong.month), sohieu: "", diengiai: "Thu đảng phí tháng " + dcMonthLabel(DB.dcTong.month) + " (phần Chi bộ giữ lại)", thuDP: portalAmt, thuCap: 0, thuKhac: 0, chi: {} });
-          }
+          /* Mỗi tháng đã lưu ở Đối chiếu Cổng một dòng Thu đảng phí riêng
+             đúng tháng của nó; tháng chưa lưu thì không có dòng thu. */
+          dcPortalRows().forEach(function (p) {
+            rows.push({ ngay: "Tháng " + dcMonthLabel(p.month), sohieu: "", diengiai: "Thu đảng phí tháng " + dcMonthLabel(p.month) + " (phần Chi bộ giữ lại)", thuDP: Number(p.money) || 0, thuCap: 0, thuKhac: 0, chi: {}, _sort: p.month + "-00", _seq: -1 });
+          });
           sortedLedger(DB.sothuchi || []).forEach(function (r) {
             var thu = parseMoney(r.thu), chi = parseMoney(r.chi);
-            var row = { ngay: fmtDate(r.ngay), sohieu: "", diengiai: String(r.noidung || ""), thuDP: 0, thuCap: 0, thuKhac: 0, chi: {} };
+            var row = { ngay: fmtDate(r.ngay), sohieu: "", diengiai: String(r.noidung || ""), thuDP: 0, thuCap: 0, thuKhac: 0, chi: {}, _sort: String(r.ngay || ""), _seq: r._seq || 0 };
             if (thu > 0) {
               var ng = String(r.nguon || "Thu khác");
               if (ng === "Đảng phí") row.thuDP = thu;
@@ -6835,6 +7243,10 @@
             }
             if (chi > 0) row.chi[s01ChiCol(r.khoan, r.noidung)] = chi;
             rows.push(row);
+          });
+          rows.sort(function (a, b) {
+            if (a._sort !== b._sort) return a._sort < b._sort ? -1 : 1;
+            return a._seq - b._seq;
           });
           var tot = { thuDP: 0, thuCap: 0, thuKhac: 0, chi: {} };
           S01_CHI_KEYS.forEach(function (k) { tot.chi[k] = 0; });
@@ -6996,7 +7408,7 @@
         }
         function s11LatestDataMonth() {
           var months = [];
-          if (DB.dcTong && s11ValidYM(DB.dcTong.month)) months.push(DB.dcTong.month);
+          dcTongRows().forEach(function (r) { if (s11ValidYM(r.month)) months.push(r.month); });
           if (DB.tonDau && DB.tonDau.soquy && s11ValidYM(DB.tonDau.soquy.month)) months.push(DB.tonDau.soquy.month);
           (DB.soquy || []).forEach(function (r) {
             var ym = s11RowYM(r);
@@ -7052,7 +7464,8 @@
           if (mb) mb.textContent = "Xuất Excel Sổ quỹ tháng " + label + " (S11-H, Letter ngang)";
         }
         function s11MonthText(ym) {
-          var v = s11ValidYM(ym) ? ym : ((DB.dcTong && DB.dcTong.month) ? DB.dcTong.month : ((DB.tonDau && DB.tonDau.soquy) ? DB.tonDau.soquy.month : ""));
+          var dcSelS11 = dcSelectedTong();
+          var v = s11ValidYM(ym) ? ym : ((dcSelS11 && dcSelS11.month) ? dcSelS11.month : ((DB.tonDau && DB.tonDau.soquy) ? DB.tonDau.soquy.month : ""));
           var p = String(v || "").split("-");
           return (p.length === 2 && p[0] && p[1]) ? ("Tháng " + Number(p[1]) + " năm " + p[0]) : "Tháng …… năm ………";
         }
@@ -7061,10 +7474,13 @@
            thuộc tháng của ngày chứng từ. */
         function s11Events() {
           var ev = [];
-          var portalAmt = portalMoney();
-          if (DB.dcTong && s11ValidYM(DB.dcTong.month) && portalAmt > 0) {
-            ev.push({ ym: DB.dcTong.month, ngay: "Tháng " + dcMonthLabel(DB.dcTong.month), soPT: "", soPC: "", diengiai: "Thu đảng phí tháng " + dcMonthLabel(DB.dcTong.month) + " (Chi bộ giữ lại 50%)", thu: portalAmt, chi: 0, portal: true, rec: null, _sort: DB.dcTong.month + "-00", _seq: -1 });
-          }
+          /* Mỗi tháng đã lưu ở Đối chiếu Cổng một dòng Thu đảng phí riêng
+             thuộc đúng tháng đó (đứng đầu tháng); sổ tháng nào chỉ hiện
+             dòng thu của tháng đó, tháng chưa lưu thì không có dòng thu. */
+          dcPortalRows().forEach(function (p) {
+            if (!s11ValidYM(p.month)) return;
+            ev.push({ ym: p.month, ngay: "Tháng " + dcMonthLabel(p.month), soPT: "", soPC: "", diengiai: "Thu đảng phí tháng " + dcMonthLabel(p.month) + " (Chi bộ giữ lại 50%)", thu: Number(p.money) || 0, chi: 0, portal: true, rec: null, _sort: p.month + "-00", _seq: -1 });
+          });
           sortedLedger(DB.soquy || []).forEach(function (r) {
             var ym = s11RowYM(r);
             if (!ym) return;
@@ -7293,8 +7709,9 @@
           var sq = ledgerTotals("soquy");
           var stc = ledgerTotals("sothuchi");
           function setDc(k, txt) { var c = bb.querySelector('[data-dc="' + k + '"]'); if (c) c.textContent = txt; }
-          var has = sq.hasOpen || stc.hasOpen || stc.portal > 0 || (DB.soquy || []).length > 0 || (DB.sothuchi || []).length > 0;
+          var has = sq.hasOpen || stc.hasOpen || stc.portal > 0 || dcTongRows().length > 0 || (DB.soquy || []).length > 0 || (DB.sothuchi || []).length > 0;
           if (!has) {
+            setDc("thang", "…………");
             setDc("tonquy", ""); setDc("tonstc", ""); setDc("chenhlech", ""); setDc("portal", "");
             setDc("giulai", ""); setDc("nop", "");
             setDc("ketluan", "……………………………………………………………………");
@@ -7304,11 +7721,11 @@
           setDc("tonstc", fmt(stc.ton));
           var diff = sq.ton - stc.ton;
           setDc("chenhlech", fmt(diff));
-          var hasPortal = !!(DB.dcTong && DB.dcTong.month);
+          var hasPortal = dcTongRows().length > 0;
           setDc("portal", hasPortal ? fmt(portalTotal()) : "");
           setDc("giulai", hasPortal ? fmt(portalKeep()) : "");
           setDc("nop", hasPortal ? fmt(portalRemit()) : "");
-          if (hasPortal) setDc("thang", dcMonthLabel(DB.dcTong.month));
+          setDc("thang", hasPortal ? dcPortalMonthLabels() : "…………");
           setDc("ketluan", diff === 0
             ? "Hai sổ khớp nhau."
             : "Hai sổ chênh lệch " + fmt(Math.abs(diff)) + " đ (Tồn theo Sổ quỹ " + (diff > 0 ? "lớn hơn" : "nhỏ hơn") + " Tồn theo Sổ thu – chi " + fmt(Math.abs(diff)) + " đ), cần kiểm tra lại hai sổ.");
@@ -7355,8 +7772,8 @@
           bc01Res.warns.forEach(function (w) { warns.push(w); });
           if (!sq.hasOpen) warns.push("Sổ quỹ chưa nhập số dư đầu kỳ — đang tính 0 đ; cô nhập số dư đầu kỳ ở mục Sổ quỹ để số liệu khớp.");
           if (!stc.hasOpen) warns.push("Sổ thu – chi chưa nhập số dư đầu kỳ — đang tính 0 đ; cô nhập số dư đầu kỳ ở mục Sổ thu – chi để số liệu khớp.");
-          var hasPortal = !!(DB.dcTong && DB.dcTong.month);
-          if (!hasPortal) warns.push("Chưa nhập Tổng tiền tháng ở mục Đối chiếu Cổng — dòng “Thu đảng phí trích giữ lại tại Chi bộ trong kỳ” đang tính 0 đ.");
+          var hasPortal = dcTongRows().length > 0;
+          if (!hasPortal) warns.push("Chưa lưu số liệu tháng nào ở mục Đối chiếu Cổng — dòng “Thu đảng phí trích giữ lại tại Chi bộ trong kỳ” đang tính 0 đ. Bấm “Nhập / Sửa tổng số liệu tháng” rồi “Lưu số liệu tháng” để tạo hàng của tháng đó.");
           if (note) {
             note.style.display = "block";
             if (warns.length) {
@@ -7366,8 +7783,8 @@
                 '<div style="margin-top:6px">Số trong báo cáo đang lấy theo Sổ thu – chi của Kế toán. Sửa cho hai sổ khớp nhau rồi bấm lại nút “Lấy dữ liệu hệ thống” để cập nhật.</div>';
             } else {
               note.className = "hint baocao-note ok";
-              note.innerHTML = "<strong>Đã điền số liệu hệ thống vào báo cáo" + (hasPortal ? " tháng " + esc(dcMonthLabel(DB.dcTong.month)) : "") + ".</strong> " +
-                "Số dư đầu kỳ " + fmt(vals.dauky) + " đ, Thu đảng phí trích giữ lại " + fmt(vals.thudangphi) + " đ (phần Chi bộ giữ lại, 50% tổng đảng phí trên Cổng), Thu khác " + fmt(vals.thukhac) + " đ, Tổng chi " + fmt(vals.tongchi) + " đ, Tồn cuối kỳ " + fmt(vals.cuoiky) + " đ — lấy từ Sổ quỹ của Thủ quỹ, Sổ thu – chi của Kế toán và Tổng tiền tháng ở mục Đối chiếu Cổng; hai sổ đang khớp nhau. Phần trích nộp cấp trên " + fmt(vals.chinop) + " đ (50% còn lại) không tính vào Tổng chi của BC01-TCĐ vì Cổng đã trừ trước khi phân bổ về. Biên bản đối chiếu ba bên ở dưới cũng đã điền cùng số liệu: Tồn theo Sổ quỹ " + fmt(sq.ton) + " đ, Tồn theo Sổ thu – chi " + fmt(stc.ton) + " đ, Chênh lệch " + fmt(sq.ton - stc.ton) + " đ — riêng ô Tiền mặt thực tế vẫn để trống để cô điền tay sau khi đếm tiền thật. Bấm lại nút bất cứ lúc nào để cập nhật số mới nhất: trang chỉ thay các ô số liệu hệ thống này, phần cô đã sửa tay ở các ô khác vẫn giữ nguyên.";
+              note.innerHTML = "<strong>Đã điền số liệu hệ thống vào báo cáo" + (hasPortal ? " (đảng phí các tháng đã lưu: " + esc(dcPortalMonthLabels()) + ")" : "") + ".</strong> " +
+                "Số dư đầu kỳ " + fmt(vals.dauky) + " đ, Thu đảng phí trích giữ lại " + fmt(vals.thudangphi) + " đ (tổng phần Chi bộ giữ lại của các tháng đã lưu ở Đối chiếu Cổng, mỗi tháng một hàng), Thu khác " + fmt(vals.thukhac) + " đ, Tổng chi " + fmt(vals.tongchi) + " đ, Tồn cuối kỳ " + fmt(vals.cuoiky) + " đ — lấy từ Sổ quỹ của Thủ quỹ, Sổ thu – chi của Kế toán và Tổng tiền tháng ở mục Đối chiếu Cổng; hai sổ đang khớp nhau. Phần trích nộp cấp trên " + fmt(vals.chinop) + " đ (50% còn lại) không tính vào Tổng chi của BC01-TCĐ vì Cổng đã trừ trước khi phân bổ về. Biên bản đối chiếu ba bên ở dưới cũng đã điền cùng số liệu: Tồn theo Sổ quỹ " + fmt(sq.ton) + " đ, Tồn theo Sổ thu – chi " + fmt(stc.ton) + " đ, Chênh lệch " + fmt(sq.ton - stc.ton) + " đ — riêng ô Tiền mặt thực tế vẫn để trống để cô điền tay sau khi đếm tiền thật. Bấm lại nút bất cứ lúc nào để cập nhật số mới nhất: trang chỉ thay các ô số liệu hệ thống này, phần cô đã sửa tay ở các ô khác vẫn giữ nguyên.";
             }
             if (!warns.length) {
               note.innerHTML += '<div style="margin-top:6px">Báo cáo BC01-TCĐ theo kỳ ' + esc(fmtDate(bc01Res.per.from)) + " – " + esc(fmtDate(bc01Res.per.to)) + " ở dưới cũng đã điền cùng lúc: Số dư đầu kỳ " + fmt(bc01Res.stc.open) + " đ, Thu đảng phí trích giữ lại " + fmt(bc01Res.stc.thuDP) + " đ, Tổng thu " + fmt(bc01Res.stc.tongThu) + " đ, Tổng chi " + fmt(bc01Res.stc.tongChi) + " đ, Số dư cuối kỳ " + fmt(bc01Res.stc.cuoiKy) + " đ.</div>";
@@ -7400,14 +7817,18 @@
           var from = per.from, to = per.to;
           var thuDP = 0, thuCap = 0, thuKhac = 0;
           var chi = { bao: 0, daihoi: 0, khenthuong: 0, hotro: 0, pccapuy: 0, khac: 0 };
-          var pAmt = portalMoney();
-          if (DB.dcTong && DB.dcTong.month && pAmt > 0) {
-            var pp = String(DB.dcTong.month).split("-");
-            var pFirst = String(DB.dcTong.month) + "-01";
-            var pLast = String(DB.dcTong.month) + "-" + baocaoPad2(new Date(parseInt(pp[0], 10), parseInt(pp[1], 10), 0).getDate());
+          /* Đảng phí từng tháng đã lưu tính theo đúng tháng của nó: tháng
+             kết thúc trước kỳ thì nằm trong số dư đầu kỳ, tháng giao với kỳ
+             thì tính là Thu đảng phí trong kỳ, tháng sau kỳ thì chưa tính. */
+          dcPortalRows().forEach(function (p) {
+            var pAmt = Number(p.money) || 0;
+            if (!pAmt) return;
+            var pp = String(p.month).split("-");
+            var pFirst = String(p.month) + "-01";
+            var pLast = String(p.month) + "-" + baocaoPad2(new Date(parseInt(pp[0], 10), parseInt(pp[1], 10), 0).getDate());
             if (pLast < from) open += pAmt;
             else if (pFirst <= to) thuDP += pAmt;
-          }
+          });
           (DB[key] || []).forEach(function (r) {
             var ngay = String(r.ngay || "");
             var t = parseMoney(r.thu), c = parseMoney(r.chi);
@@ -7554,7 +7975,8 @@
            tới hai ngày này. */
         function baocaoPad2(n) { return (n < 10 ? "0" : "") + n; }
         function baocaoDefaultPeriod() {
-          var ym = (DB.dcTong && DB.dcTong.month) ? String(DB.dcTong.month) : currentMonthValue();
+          var dcSelBc = dcSelectedTong();
+          var ym = (dcSelBc && dcSelBc.month) ? String(dcSelBc.month) : currentMonthValue();
           var p = ym.split("-");
           var y = parseInt(p[0], 10), m = parseInt(p[1], 10);
           if (!y || !m) { var d0 = new Date(); y = d0.getFullYear(); m = d0.getMonth() + 1; }
@@ -7661,7 +8083,7 @@
            trang ghi ra (hoặc bản trên Drive của chính trang) nên đã đúng cấu
            trúc; chỉ kiểm tra kiểu cơ bản như lúc mở trang. */
         window.__chiboReloadSosach = function () {
-          var fresh = { doichieu: [], soquy: [], sothuchi: [], dangvien: [], dcTong: null, tonDau: { soquy: null, sothuchi: null }, duaVaoSo: {}, phiThang: {}, roleFixPhucDong: false, baocaoKy: null, s11: null };
+          var fresh = { doichieu: [], soquy: [], sothuchi: [], dangvien: [], dcTong: null, dcTongThang: {}, dcTongSel: null, tonDau: { soquy: null, sothuchi: null }, duaVaoSo: {}, phiThang: {}, roleFixPhucDong: false, baocaoKy: null, s11: null };
           try {
             var r = window.localStorage.getItem(KEY);
             var p = r ? JSON.parse(r) : null;
@@ -7669,7 +8091,9 @@
               ["doichieu", "soquy", "sothuchi", "dangvien"].forEach(function (k) {
                 if (Object.prototype.toString.call(p[k]) === "[object Array]") fresh[k] = p[k];
               });
-              if (p.dcTong && typeof p.dcTong === "object") fresh.dcTong = p.dcTong;
+              fresh.dcTong = dcCleanTong(p.dcTong);
+              fresh.dcTongThang = dcNormalizeTong(p);
+              if (dcValidYM(p.dcTongSel)) fresh.dcTongSel = String(p.dcTongSel);
               if (p.tonDau && typeof p.tonDau === "object") {
                 fresh.tonDau = { soquy: p.tonDau.soquy || null, sothuchi: p.tonDau.sothuchi || null };
               }
@@ -7685,6 +8109,9 @@
           DB.sothuchi = fresh.sothuchi;
           DB.dangvien = fresh.dangvien;
           DB.dcTong = fresh.dcTong;
+          DB.dcTongThang = fresh.dcTongThang;
+          DB.dcTongSel = fresh.dcTongSel;
+          dcSyncTongMirror();
           DB.tonDau = fresh.tonDau;
           DB.duaVaoSo = fresh.duaVaoSo;
           DB.phiThang = fresh.phiThang;
@@ -8390,7 +8817,18 @@
             if (sosach.tonDau && typeof sosach.tonDau === "object") {
               ["soquy", "sothuchi"].forEach(function (k) { if (sosach.tonDau[k]) c.tonDau++; });
             }
-            if (sosach.dcTong) c.dcTong = 1;
+            /* Số liệu Đối chiếu Cổng theo từng tháng: đếm đủ số hàng tháng
+               đã lưu (dữ liệu cũ chỉ có một dcTong thì tính là một hàng). */
+            var dcMonths = {};
+            if (sosach.dcTongThang && typeof sosach.dcTongThang === "object") {
+              Object.keys(sosach.dcTongThang).forEach(function (mk) {
+                var rec = sosach.dcTongThang[mk];
+                var month = rec && rec.month ? String(rec.month) : mk;
+                if (/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) dcMonths[month] = true;
+              });
+            }
+            if (sosach.dcTong && sosach.dcTong.month) dcMonths[String(sosach.dcTong.month)] = true;
+            c.dcTong = Object.keys(dcMonths).length;
           }
           if (Object.prototype.toString.call(chungtu) === "[object Array]") c.chungtu = chungtu.length;
           return c;
@@ -8404,7 +8842,7 @@
             c.phiThang + " lượt đóng đảng phí theo tháng (" + c.phiMonths + " tháng)",
             c.chungtu + " chứng từ"
           ];
-          if (c.dcTong) parts.push("số liệu tổng tháng trên Cổng");
+          if (c.dcTong) parts.push(c.dcTong + " hàng số liệu tổng tháng trên Cổng (mỗi tháng một hàng)");
           if (c.tonDau) parts.push(c.tonDau + " số dư đầu kỳ");
           return parts.join(", ");
         }
@@ -8733,6 +9171,7 @@
                 if (Object.prototype.toString.call(v[arrKeys[j]]) === "[object Array]" && v[arrKeys[j]].length) return true;
               }
               if (v.dcTong) return true;
+              if (v.dcTongThang && Object.keys(v.dcTongThang).length) return true;
               if (v.phiThang && Object.keys(v.phiThang).length) return true;
               if (v.duaVaoSo && Object.keys(v.duaVaoSo).length) return true;
               if (v.tonDau && (v.tonDau.soquy || v.tonDau.sothuchi)) return true;
