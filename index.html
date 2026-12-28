@@ -1005,9 +1005,13 @@
       .doc.doc-s01 table.dt{font-size:12px}
       .doc.doc-s01 table.dt th,.doc.doc-s01 table.dt td{padding:4px}
       .doc.doc-c17 table.dt{font-size:12.5px}
-      /* Bảng kê C44-HD: hàng gọn vừa một dòng chữ */
+      /* Bảng kê C44-HD: mỗi hàng dữ liệu đảng viên cao đúng 0,5cm, chữ canh
+         giữa theo chiều dọc (đệm trên/dưới của ô bằng 0 để chiều cao hàng
+         không vượt 0,5cm) */
       .doc.doc-c44 table.dt{font-size:12.5px;line-height:1.2;table-layout:fixed}
       .doc.doc-c44 table.dt th,.doc.doc-c44 table.dt td{padding:2px 6px}
+      .doc.doc-c44 table.dt tbody tr.c44-row{height:0.5cm}
+      .doc.doc-c44 table.dt tbody tr.c44-row td{height:0.5cm;padding-top:0;padding-bottom:0;vertical-align:middle}
       .doc.doc-c44 table.dt th{white-space:normal;overflow:hidden}
       .doc .cover-lines{max-width:520px;margin:14px auto 0;font-size:15.5px;line-height:2}
       /* Form Bảng kê C17-HD: bảng nhập nhiều dòng */
@@ -1182,6 +1186,10 @@
         #print-sheet .doc.doc-c44 table.dt col:nth-child(7){width:10%}
         #print-sheet .doc.doc-c44 table.dt col:nth-child(8){width:17.5%}
         #print-sheet .doc.doc-c44 table.dt th,#print-sheet .doc.doc-c44 table.dt td{padding:1.5px 5px;line-height:1.15}
+        /* Hàng dữ liệu đảng viên cao đúng 0,5cm khi in, chữ canh giữa dọc:
+           22 hàng × 0,5cm = 11cm, bảng vẫn vừa một trang A4 đứng */
+        #print-sheet .doc.doc-c44 table.dt tbody tr.c44-row{height:0.5cm}
+        #print-sheet .doc.doc-c44 table.dt tbody tr.c44-row td{height:0.5cm;padding-top:0;padding-bottom:0;vertical-align:middle}
         #print-sheet .doc.doc-c44 h4.doc-title{font-size:16px;margin:10px 0 3px}
         #print-sheet .doc.doc-c44 .sign-space{height:48px}
         #print-sheet .doc.doc-c44 .sign-row{flex-wrap:nowrap;margin-top:14px}
@@ -6590,7 +6598,7 @@
               [{ label: "NGƯỜI ĐI CÔNG TÁC", name: "", from: 1, to: 1 }, { label: "KẾ TOÁN TRƯỞNG", name: "Lê Thị Cẩm Vân", from: 2, to: 3 }, { label: "CHỦ TÀI KHOẢN", name: "Nguyễn Thị Hồng Thủy", from: 4, to: 4 }], true),
             packFormSheet("Bảng kê C44-HD", "BẢNG KÊ CHI TIỀN — Mẫu số C44-HD",
               ["- Nội dung: …………………………………………… tháng ……/…………", "- Địa điểm: Trường Tiểu học Tân Bình 2", "- Thời gian: ngày …… tháng …… năm ……… — Đơn vị tính: Đồng", "Số TT | Họ và tên | Chức vụ | Đơn vị công tác | Số lượng | Định mức | Số tiền | Ký nhận", "Tổng số người: …… người", "Tổng số tiền bằng chữ: …………………………………………………………………"],
-              [{ label: "NGƯỜI LẬP", name: "Lê Thị Cẩm Vân", from: 1, to: 1 }, { label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 2, to: 3 }, { label: "KẾ TOÁN TRƯỞNG", name: "Lê Thị Cẩm Vân", from: 4, to: 4 }], true),
+              [{ label: "NGƯỜI LẬP", name: "Trần Vĩnh Thiên Nhi", from: 1, to: 1 }, { label: "BÍ THƯ CHI BỘ", name: "Nguyễn Thị Hồng Thủy", from: 2, to: 3 }, { label: "KẾ TOÁN TRƯỞNG", name: "Lê Thị Cẩm Vân", from: 4, to: 4 }], true),
             packTraCuuSheet("Chứng từ theo khoản chi", true),
             packSoChungTuSheet(),
             packBC01Sheet("Báo cáo thu chi"),
@@ -7806,7 +7814,7 @@
         function c44DocHTML() { return c44DocHTMLV(c44LiveView()); }
         function c44DocHTMLV(c) {
           var rows = c.members.map(function (m, i) {
-            return "<tr><td class='c'>" + (i + 1) + "</td><td>" + esc(m.hoten) + "</td><td class='c'>" + esc(m.chucvu || "") + "</td><td class='c'>Chi bộ TH Tân Bình 2</td><td class='c'>1</td><td class='num'>" + fmt(c.dm) + "</td><td class='num'>" + fmt(c.dm) + "</td><td></td></tr>";
+            return "<tr class='c44-row'><td class='c'>" + (i + 1) + "</td><td>" + esc(m.hoten) + "</td><td class='c'>" + esc(m.chucvu || "") + "</td><td class='c'>Chi bộ TH Tân Bình 2</td><td class='c'>1</td><td class='num'>" + fmt(c.dm) + "</td><td class='num'>" + fmt(c.dm) + "</td><td></td></tr>";
           }).join("");
           if (!c.members.length) rows = '<tr><td colspan="8" style="text-align:center">Chưa có người nào được chọn vào bảng kê.</td></tr>';
           return '<p style="text-align:right;margin:0"><strong>Mẫu số: C44-HD</strong></p>' +
@@ -7826,7 +7834,7 @@
             "<p>Tổng số tiền bằng chữ: <strong>" + esc(soThanhChu(c.total)) + "</strong></p>" +
             '<p class="date-line">Tân Long, ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</p>" +
             '<div class="sign-row">' +
-            signCellHTML("Người lập", "Lê Thị Cẩm Vân") +
+            signCellHTML("Người lập", "Trần Vĩnh Thiên Nhi") +
             signCellHTML("Bí thư Chi bộ", "Nguyễn Thị Hồng Thủy") +
             signCellHTML("Kế toán trưởng", "Lê Thị Cẩm Vân") +
             "</div>";
@@ -7867,7 +7875,7 @@
         function c44WordHTML() { return c44WordHTMLV(c44LiveView()); }
         function c44WordHTMLV(c) {
           var rows = c.members.map(function (m, i) {
-            return "<tr><td style='text-align:center'>" + (i + 1) + "</td><td>" + esc(m.hoten) + "</td><td style='text-align:center'>" + esc(m.chucvu || "") + "</td><td class='dv' style='text-align:center'>Chi bộ TH Tân Bình 2</td><td style='text-align:center'>1</td><td class='num'>" + fmt(c.dm) + "</td><td class='num'>" + fmt(c.dm) + "</td><td></td></tr>";
+            return "<tr class='c44-row' style='height:0.5cm;mso-height-rule:exactly'><td style='text-align:center'>" + (i + 1) + "</td><td>" + esc(m.hoten) + "</td><td style='text-align:center'>" + esc(m.chucvu || "") + "</td><td class='dv' style='text-align:center'>Chi bộ TH Tân Bình 2</td><td style='text-align:center'>1</td><td class='num'>" + fmt(c.dm) + "</td><td class='num'>" + fmt(c.dm) + "</td><td></td></tr>";
           }).join("");
           /* Khổ trang khai báo rõ cho Word: A4 dọc 21 × 29,7cm qua section riêng
              Section1 (lề trên/dưới 19mm, trái/phải 6,4mm như file mẫu gốc C44-HD);
@@ -7895,14 +7903,14 @@
             '<p style="margin:1pt 0 0">Tổng số tiền bằng chữ: <b>' + esc(soThanhChu(c.total)) + "</b></p>" +
             '<p style="text-align:right;font-style:italic;white-space:nowrap;margin:4pt 0 0">Tân Long, ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</p>" +
             '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:4pt"><tr>' +
-            '<td style="text-align:center;vertical-align:top;width:33.33%"><b style="font-size:12pt">Người lập</b><br /><br /><br /><b>Lê Thị Cẩm Vân</b></td>' +
+            '<td style="text-align:center;vertical-align:top;width:33.33%"><b style="font-size:12pt">Người lập</b><br /><br /><br /><b>Trần Vĩnh Thiên Nhi</b></td>' +
             '<td style="text-align:center;vertical-align:top;width:33.33%"><b style="font-size:12pt">Bí thư Chi bộ</b><br /><br /><br /><b>Nguyễn Thị Hồng Thủy</b></td>' +
             '<td style="text-align:center;vertical-align:top;width:33.34%"><b style="font-size:12pt">Kế toán trưởng</b><br /><br /><br /><b>Lê Thị Cẩm Vân</b></td>' +
             "</tr></table>";
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>Bảng kê chi tiền C44-HD tháng ' + c.mp.m + "/" + c.mp.y + "</title>" +
             '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
-            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.3;color:#000}td.num{text-align:right}table.dt44{border-collapse:collapse;width:100%;table-layout:fixed}table.dt44 th,table.dt44 td{border:1pt solid #000;padding:1.5pt 3pt;font-size:10.5pt;line-height:1.12}table.dt44 th{text-align:center}table.dt44 td.dv{font-size:9.5pt}</style></head><body>' +
+            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.3;color:#000}td.num{text-align:right}table.dt44{border-collapse:collapse;width:100%;table-layout:fixed}table.dt44 th,table.dt44 td{border:1pt solid #000;padding:1.5pt 3pt;font-size:10.5pt;line-height:1.12}table.dt44 th{text-align:center}table.dt44 td.dv{font-size:9.5pt}table.dt44 tr.c44-row{height:0.5cm;mso-height-rule:exactly}table.dt44 tr.c44-row td{height:0.5cm;padding-top:0;padding-bottom:0;vertical-align:middle}</style></head><body>' +
             '<div class="Section1">' + body + "</div></body></html>";
         }
         function c44ExcelHTML() { return c44ExcelHTMLV(c44LiveView()); }
@@ -7919,7 +7927,9 @@
             "<tr>" + ["Số TT", "Họ và tên", "Chức vụ", "Đơn vị công tác", "Số lượng", "Định mức", "Số tiền", "Ký nhận"].map(function (h) { return '<td style="font-weight:bold;border:1px solid #000">' + h + "</td>"; }).join("") + "</tr>" +
             "<tr>" + ["1", "2", "3", "5", "6", "7", "9", "10"].map(function (h) { return '<td style="font-weight:bold;text-align:center;border:1px solid #000">' + h + "</td>"; }).join("") + "</tr>";
           c.members.forEach(function (m, i) {
-            trs += "<tr><td style='border:1px solid #000'>" + (i + 1) + "</td><td style='border:1px solid #000'>" + esc(m.hoten) + "</td><td style='border:1px solid #000'>" + esc(m.chucvu || "") + "</td><td style='border:1px solid #000'>Chi bộ TH Tân Bình 2</td><td style='border:1px solid #000'>1</td><td style='text-align:right;border:1px solid #000'>" + fmt(c.dm) + "</td><td style='text-align:right;border:1px solid #000'>" + fmt(c.dm) + "</td><td style='border:1px solid #000'></td></tr>";
+            /* Hàng dữ liệu cao đúng 0,5cm (14,17pt) trong Excel, chữ canh giữa dọc */
+            var c44td = "border:1px solid #000;vertical-align:middle;padding-top:0;padding-bottom:0";
+            trs += "<tr style='height:14.17pt;mso-height-source:userset'><td style='" + c44td + "'>" + (i + 1) + "</td><td style='" + c44td + "'>" + esc(m.hoten) + "</td><td style='" + c44td + "'>" + esc(m.chucvu || "") + "</td><td style='" + c44td + "'>Chi bộ TH Tân Bình 2</td><td style='" + c44td + "'>1</td><td style='text-align:right;" + c44td + "'>" + fmt(c.dm) + "</td><td style='text-align:right;" + c44td + "'>" + fmt(c.dm) + "</td><td style='" + c44td + "'></td></tr>";
           });
           trs += '<tr><td style="border:1px solid #000"></td><td style="font-weight:bold;border:1px solid #000">Tổng cộng</td><td style="border:1px solid #000"></td><td style="border:1px solid #000"></td><td style="text-align:center;font-weight:bold;border:1px solid #000">' + c.members.length + '</td><td style="border:1px solid #000"></td><td style="text-align:right;font-weight:bold;border:1px solid #000">' + fmt(c.total) + "</td><td style='border:1px solid #000'></td></tr>" +
             '<tr><td colspan="8">Tổng số người: ' + c.members.length + " người.</td></tr>" +
@@ -7927,7 +7937,7 @@
             '<tr><td colspan="8" style="text-align:right;font-style:italic;white-space:nowrap">Tân Long, ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</td></tr>" +
             '<tr><td colspan="3" style="text-align:center;font-weight:bold">Người lập</td><td colspan="2" style="text-align:center;font-weight:bold">Bí thư Chi bộ</td><td colspan="3" style="text-align:center;font-weight:bold">Kế toán trưởng</td></tr>' +
             "<tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr>" +
-            '<tr><td colspan="3" style="text-align:center;font-weight:bold">Lê Thị Cẩm Vân</td><td colspan="2" style="text-align:center;font-weight:bold">Nguyễn Thị Hồng Thủy</td><td colspan="3" style="text-align:center;font-weight:bold">Lê Thị Cẩm Vân</td></tr>';
+            '<tr><td colspan="3" style="text-align:center;font-weight:bold">Trần Vĩnh Thiên Nhi</td><td colspan="2" style="text-align:center;font-weight:bold">Nguyễn Thị Hồng Thủy</td><td colspan="3" style="text-align:center;font-weight:bold">Lê Thị Cẩm Vân</td></tr>';
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>Bảng kê chi tiền C44-HD</title>' +
             '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Bang ke C44-HD</x:Name>' +
