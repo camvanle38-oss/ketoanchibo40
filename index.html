@@ -346,38 +346,49 @@
       .doc.doc-a4 .dots{border-bottom:none}
       .doc.doc-a4 .sign-space{height:74px}
       .doc.doc-a4 h4.doc-title{margin:20px 0 4px}
-      /* Bảng đề nghị thanh toán C41-HD — dựng theo thông số đo trực tiếp trong file
-         mẫu gốc Mau_so_C41_HD_bang_de_nghi_thanh_toan.xlsx: A4 dọc (in ở tỉ lệ gốc,
-         lề trái 17,8mm / phải 11,4mm / trên 19,1mm / dưới 12,7mm gộp vào đệm tờ in
-         vì @page để 0), khung viền quanh trang như ảnh mẫu, lưới 9 cột của file gốc
-         (8,57 / 17,14 / 4,14 / 26,29 / 9 / 12,29 / 8,43 / 6,29 / 14,71 đơn vị cột),
-         hàng cao 16,5pt (dòng chi 49,5pt, dòng Cộng 27pt, khoảng ký 6 hàng ×
-         15,75pt), Times New Roman thân 13pt, Đơn vị / Mã số QHNS và khối ký 12pt
-         đậm, ghi chú mẫu số 11pt nghiêng, dòng ngày tháng và dòng “Tân Long, ngày…”
-         13pt nghiêng. Yêu cầu riêng của cô: KHÔNG tự động xuống dòng — mọi dòng
-         trường và mọi ô bảng đều white-space:nowrap + overflow:hidden, chiều cao
-         hàng cố định như mẫu; nội dung dài bị cắt ở mép ô, không đẩy hàng xuống
-         và không làm vỡ bố cục. */
-      .doc.doc-c41x{font-size:13pt;line-height:1.15;color:#000}
-      .doc-c41x .c41x-frame{border:1pt solid #000;padding:5mm 5mm 7mm}
+      /* Bảng đề nghị thanh toán C41-HD — A4 ĐỨNG đúng như ảnh mẫu cô gửi:
+         tờ giấy tỉ lệ 210 × 297, khung viền chạy quanh gần hết trang (cách mép
+         giấy khoảng 3,5mm), nội dung nằm ở nửa trên, nửa dưới để trống trong
+         khung như ảnh. Mọi cỡ chữ / chiều cao hàng đo theo tỉ lệ ảnh gốc
+         (thân chữ khoảng 11pt trên khổ A4, hàng thường 13,5pt, dòng chi
+         39,5pt, dòng Cộng 21,5pt, khoảng ký 76pt) và quy ra đơn vị cqw theo
+         bề ngang tờ giấy nên bản xem trước thu nhỏ trên điện thoại vẫn giữ
+         nguyên tỉ lệ A4 đứng, không vỡ hàng. Lưới 8 cột đặt các mốc đúng ảnh:
+         bảng STT 8% / Nội dung chi tới 72,2% / Số tiền tới 86,3% / Ghi chú;
+         “Từ ngày” và dòng “Tân Long, ngày…” bắt đầu ở 52,9%; khối Mẫu số canh
+         giữa nửa phải; Ngày/Số canh giữa trang; 4 cột ký tâm ở khoảng
+         12,5 / 37,5 / 62 / 87%. KHÔNG tự động xuống dòng: mọi hàng đều
+         white-space:nowrap + overflow:hidden, chiều cao cố định — nội dung
+         dài bị cắt ở mép ô, không đẩy hàng xuống. */
+      .doc.doc-c41x{
+        container-type:inline-size;
+        width:min(210mm,100%);aspect-ratio:210/297;
+        margin:10px auto 0;padding:1.68%;
+        font-size:11pt;line-height:1.15;color:#000;background:#fff;
+      }
+      /* Cỡ chữ cqw đặt trên khung trong (phần tử con của container tờ giấy)
+         để luôn tỉ lệ theo bề ngang tờ A4, không theo màn hình */
+      .doc-c41x .c41x-frame{border:1pt solid #000;height:100%;box-sizing:border-box;padding:9.04% 10.09% 0 8.52%;font-size:11pt;font-size:1.85cqw}
       table.c41x-t{width:100%;border-collapse:collapse;table-layout:fixed}
-      table.c41x-t td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0;vertical-align:top;height:16.5pt}
-      table.c41x-t td.b12{font-weight:700;font-size:12pt}
-      table.c41x-t td.mau{text-align:center;font-weight:700;font-size:13pt}
-      table.c41x-t td.tt{text-align:center;font-style:italic;font-size:11pt}
-      table.c41x-t td.title{text-align:center;font-weight:700;font-size:13pt;text-transform:uppercase}
-      table.c41x-t td.it{font-style:italic;font-size:13pt}
-      table.c41x-t td.pre{white-space:pre}
-      table.c41x-t td.bt{border:1pt solid #000;text-align:center;font-weight:700;vertical-align:middle}
-      table.c41x-t td.bc{border:1pt solid #000;vertical-align:middle}
+      table.c41x-t td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0;vertical-align:top;height:13.5pt;height:2.27cqw;border-bottom:none}
+      table.c41x-t td.mau{text-align:center;font-weight:700}
+      table.c41x-t td.tt{text-align:center;font-style:italic;font-size:10pt;font-size:1.68cqw}
+      table.c41x-t td.title{text-align:center;font-weight:700;text-transform:uppercase}
+      table.c41x-t td.it{font-style:italic}
+      table.c41x-t td.itc{font-style:italic;text-align:center}
+      table.c41x-t td.bt{border:1pt solid #000;text-align:center;font-weight:700;vertical-align:middle;padding:0 .5cqw}
+      table.c41x-t td.bc{border:1pt solid #000;vertical-align:middle;padding:0 .5cqw}
       table.c41x-t td.bc-c{border:1pt solid #000;text-align:center;vertical-align:middle}
-      table.c41x-t td.bc-n{border:1pt solid #000;text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums}
-      table.c41x-t tr.h49 td{height:49.5pt}
-      table.c41x-t tr.h27 td{height:27pt}
-      table.c41x-t tr.h18 td{height:18pt}
-      table.c41x-t tr.hspace td{height:94.5pt}
-      table.c41x-t td.sign{text-align:center;font-weight:700;font-size:12pt;height:15.75pt}
-      table.c41x-t td.sname{text-align:center;font-weight:700;font-size:12pt}
+      table.c41x-t td.bc-n{border:1pt solid #000;text-align:right;vertical-align:middle;padding:0 .5cqw;font-variant-numeric:tabular-nums}
+      table.c41x-t tr.hb12 td{height:12pt;height:2.02cqw}
+      table.c41x-t tr.hb10 td{height:10pt;height:1.68cqw}
+      table.c41x-t tr.hb4 td{height:4pt;height:.67cqw}
+      table.c41x-t tr.hb17 td{height:17pt;height:2.86cqw}
+      table.c41x-t tr.hdata td{height:39.5pt;height:6.64cqw}
+      table.c41x-t tr.hcong td{height:21.5pt;height:3.61cqw}
+      table.c41x-t tr.hspace td{height:76pt;height:12.77cqw}
+      table.c41x-t td.sign{text-align:center;font-weight:700}
+      table.c41x-t td.sname{text-align:center;font-weight:700}
 
       /* Report sheet */
       .report-table td:first-child{width:62%}
@@ -1049,12 +1060,13 @@
         #print-sheet .doc.doc-c16 .sign-space{height:40px}
         #print-sheet .doc.doc-c16 .sign-row{margin-top:14px}
         #print-sheet .doc.doc-c16 table.dt th,#print-sheet .doc.doc-c16 table.dt td{padding:3px 5px}
-        /* Bảng đề nghị thanh toán C41-HD in A4 dọc qua @page a4-doc (lề trang 0):
-           lề thật của file mẫu gốc (trên 19,1mm, phải 11,4mm, dưới 12,7mm, trái
-           17,8mm) gộp vào đệm tờ in, cỡ chữ và chiều cao hàng theo đúng file gốc,
-           khung viền quanh trang giữ nguyên trên bản in. */
+        /* Bảng đề nghị thanh toán C41-HD in A4 ĐỨNG đúng một trang qua
+           @page a4-doc (lề trang 0): tờ in đúng 210 × 297mm, đệm 3,5mm quanh
+           khung viền như ảnh mẫu; cỡ chữ và chiều cao hàng theo cqw của bề
+           ngang 210mm nên khớp bản xem trước. */
         #print-sheet .doc.doc-c41x{
-          padding:19.1mm 11.4mm 12.7mm 17.8mm;font-size:13pt;line-height:1.15;
+          page:a4-doc;width:210mm;height:297mm;max-height:297mm;overflow:hidden;
+          padding:3.5mm;font-size:11pt;line-height:1.15;
         }
         #print-sheet .doc.doc-c41x p{margin:0!important}
         /* Báo cáo thu – chi in khổ A4 dọc qua trang riêng @page baocao (lề trang 0) nên bản in
@@ -3826,11 +3838,11 @@
             wordSignTable([["Người đề nghị thanh toán", dt.nguoi || ""], ["Trưởng Ban", ""], ["Kế toán trưởng", "Lê Thị Cẩm Vân"], ["Chủ tài khoản", "Nguyễn Thị Hồng Thủy"]]);
           return tableWordWrap("Bảng kê thanh toán chi phí C17-HD " + (dt.so || ""), body, true);
         }
-        function excelWrapHTML(title, tableHTML, landscape) {
+        function excelWrapHTML(title, tableHTML, landscape, margins) {
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>' + esc(title) + "</title>" +
             '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>' + esc(title.slice(0, 28)) + "</x:Name>" +
-            '<x:WorksheetOptions><x:PageSetup><x:Layout x:Orientation="' + (landscape ? "Landscape" : "Portrait") + '" /><x:PaperSizeIndex>9</x:PaperSizeIndex><x:FitToPage /></x:PageSetup><x:FitToPage /><x:Print><x:FitWidth>1</x:FitWidth><x:FitHeight>1</x:FitHeight></x:Print></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
+            '<x:WorksheetOptions><x:PageSetup><x:Layout x:Orientation="' + (landscape ? "Landscape" : "Portrait") + '" /><x:PaperSizeIndex>9</x:PaperSizeIndex><x:FitToPage /></x:PageSetup>' + (margins || "") + '<x:FitToPage /><x:Print><x:FitWidth>1</x:FitWidth><x:FitHeight>1</x:FitHeight></x:Print></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
             '<style>td,th{font-family:"Times New Roman",Times,serif;font-size:12pt;vertical-align:top;padding:4px 6px}td.num{text-align:right}</style></head><body>' + tableHTML + "</body></html>";
         }
         function buildExcelC17(d) {
@@ -3981,26 +3993,30 @@
             '<tr><td colspan="2" style="text-align:center;font-weight:bold">' + esc(dt.hoten || "") + '</td><td colspan="2" style="text-align:center;font-weight:bold">Nguyễn Thị Hồng Thủy</td><td colspan="2" style="text-align:center;font-weight:bold">Lê Thị Cẩm Vân</td></tr>';
           return excelWrapHTML("Giay di duong C16-HD", '<table border="0" cellpadding="0" cellspacing="0">' + trs + "</table>", false);
         }
-        /* --- C41-HD: Bảng đề nghị thanh toán từ Giấy đề nghị chi (A4 dọc) ---
+        /* --- C41-HD: Bảng đề nghị thanh toán từ Giấy đề nghị chi (A4 đứng) ---
            KHÔNG thay thế Giấy đề nghị chi hiện tại — đây là mẫu xuất thêm từ
            cùng dữ liệu của giấy: người đề nghị, nội dung công việc (lý do chi),
            địa điểm / thời gian, một dòng chi (khoản chi + số tiền), kèm chứng
            từ gốc của giấy.
-           Dựng lại đúng y file mẫu gốc Mau_so_C41_HD_bang_de_nghi_thanh_toan.xlsx
-           và ảnh mẫu cô gửi: lưới 9 cột của file gốc, thứ tự hàng 1–28 của file
-           gốc (Đơn vị / Mã số QHNS — Mẫu số; tiêu đề; Ngày…tháng…năm + Nợ; Số +
-           Có; người đề nghị; nội dung công việc; địa điểm + Từ ngày/đến ngày;
-           bảng STT | Nội dung chi | Số tiền | Ghi chú với hàng mã A B C D, dòng
-           chi cao 49,5pt, dòng Cộng 27pt; kèm theo chứng từ gốc; số tiền bằng
-           chữ; dòng “Tân Long, ngày…” trên khối ký; 4 khối ký Người đề nghị TT /
-           Trưởng Ban / Kế toán trưởng / CHỦ TÀI KHOẢN, tên in sẵn: người đề nghị
-           của giấy, Trưởng Ban để trống, Kế toán trưởng Lê Thị Cẩm Vân — thay
-           tên Dương Thị Mỹ Duyên trong file mẫu — CHỦ TÀI KHOẢN Nguyễn Thị Hồng
-           Thủy). Tên chức danh ký giữ đúng mẫu (“Người đề nghị TT”, “Kế toán
-           trưởng” thường, “CHỦ TÀI KHOẢN” hoa) và mẫu KHÔNG có dòng (Ký, họ tên).
-           KHÔNG tự động xuống dòng theo yêu cầu của cô: mọi dòng trường và ô
-           bảng đều nowrap + overflow hidden với chiều cao hàng cố định như file
-           gốc — nội dung dài bị cắt ở mép ô, không đẩy hàng xuống. */
+           Thiết kế A4 ĐỨNG đúng ảnh mẫu cô gửi, áp dụng cho cả bản xem trước,
+           bản in, Word và Excel: khung viền quanh gần hết trang, nội dung ở
+           nửa trên, nửa dưới trống trong khung; thứ tự hàng giữ y hệt ảnh —
+           Đơn vị / Mã số QHNS bên trái, Mẫu số C41-HD đậm và ghi chú thông tư
+           nghiêng hai dòng bên phải; tiêu đề BẢNG ĐỀ NGHỊ THANH TOÁN canh
+           giữa; ngay dưới tiêu đề là “Ngày … tháng … năm …” và “Số: …” đều
+           nghiêng, canh giữa trang, Nợ/Có ở phía phải cùng vùng; Họ và tên
+           người đề nghị thanh toán; Nội dung công việc; Địa điểm tổ chức thực
+           hiện cùng hàng với Từ ngày/đến ngày; bảng STT | Nội dung chi | Số
+           tiền | Ghi chú, hàng mã A B C D, dòng chi STT 1, hàng Cộng; Kèm
+           theo chứng từ gốc; Số tiền đề nghị thanh toán (viết bằng chữ);
+           dòng “Tân Long, ngày … tháng … năm …” nghiêng phía phải trọn một
+           hàng; hàng ký 4 cột Người đề nghị TT / Trưởng Ban / Kế toán trưởng
+           / CHỦ TÀI KHOẢN; tên in sẵn: người đề nghị của giấy, Trưởng Ban để
+           trống, Kế toán trưởng Lê Thị Cẩm Vân (không dùng tên Dương Thị Mỹ
+           Duyên trong ảnh mẫu), CHỦ TÀI KHOẢN Nguyễn Thị Hồng Thủy. Mẫu
+           KHÔNG có dòng (Ký, họ tên). KHÔNG tự động xuống dòng: mọi hàng đều
+           nowrap + overflow hidden, chiều cao cố định như ảnh — nội dung dài
+           bị cắt ở mép ô, không đẩy hàng xuống. */
         function c41xDates(thoigian) {
           var ms = String(thoigian || "").match(/\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4}/g) || [];
           return { tu: ms[0] || "", den: ms[1] || "" };
@@ -4019,113 +4035,124 @@
           var amtTxt = blank ? "" : fmt(v.amt);
           return '<div class="doc doc-a4 doc-c41x"><div class="c41x-frame">' +
             '<table class="c41x-t"><colgroup>' +
-            '<col style="width:8.02%" /><col style="width:16.04%" /><col style="width:3.87%" /><col style="width:24.60%" /><col style="width:8.42%" /><col style="width:11.50%" /><col style="width:7.89%" /><col style="width:5.89%" /><col style="width:13.77%" /></colgroup>' +
-            '<tr><td colspan="4" class="b12">Đơn vị: Chi bộ Tiểu học Tân Bình 2</td><td colspan="5" class="mau">Mẫu số C41-HD</td></tr>' +
-            '<tr><td colspan="4" class="b12">Mã số QHNS: ….....................</td><td colspan="5" class="tt">(Ban hành kèm theo thông tư số 24/2024/TT-BTC</td></tr>' +
-            '<tr><td colspan="4"></td><td colspan="5" class="tt">ngày 17/4/2024 của Bộ trưởng Bộ Tài Chính)</td></tr>' +
-            '<tr><td colspan="9"></td></tr>' +
-            '<tr><td colspan="9" class="title">Bảng đề nghị thanh toán</td></tr>' +
-            '<tr><td colspan="7" class="it pre">                         Ngày ' + dp.d + "       tháng " + dp.m + "       năm " + dp.y + '</td><td></td><td>Nợ : ……</td></tr>' +
-            '<tr><td colspan="7" class="it pre">            Số: ' + esc(dt.so || "") + '</td><td></td><td>Có: ………</td></tr>' +
-            '<tr><td colspan="9">Họ và tên người đề nghị thanh toán: ' + esc(dt.nguoi || "") + "</td></tr>" +
-            '<tr><td colspan="9">Nội dung công việc: ' + esc(dt.lydo || "") + "</td></tr>" +
-            '<tr><td colspan="4">Địa điểm tổ chức thực hiện: ' + esc(dt.diadiem || "") + '</td><td colspan="5">Từ ngày: ' + (v.tg.tu || D) + " &nbsp; đến ngày: " + (v.tg.den || D) + "</td></tr>" +
-            '<tr><td colspan="9"></td></tr>' +
-            '<tr><td class="bt">STT</td><td colspan="5" class="bt">Nội dung chi</td><td colspan="2" class="bt">Số tiền</td><td class="bt">Ghi chú</td></tr>' +
-            '<tr><td class="bc-c">A</td><td colspan="5" class="bc-c">B</td><td colspan="2" class="bc-c">C</td><td class="bc-c">D</td></tr>' +
-            '<tr class="h49"><td class="bc-c">1</td><td colspan="5" class="bc">' + (blank ? "" : esc(v.ndChi)) + '</td><td colspan="2" class="bc-n">' + amtTxt + '</td><td class="bc"></td></tr>' +
-            '<tr class="h27"><td class="bc"></td><td colspan="5" class="bt">Cộng</td><td colspan="2" class="bc-n"><b>' + amtTxt + '</b></td><td class="bc"></td></tr>' +
-            '<tr><td colspan="9"></td></tr>' +
-            '<tr><td colspan="9">Kèm theo chứng từ gốc: ' + esc(dt.kemtheo || "") + "</td></tr>" +
-            '<tr><td colspan="9">Số tiền đề nghị thanh toán (viết bằng chữ): ' + (blank ? "" : esc(v.bangchu)) + "</td></tr>" +
-            '<tr class="h18"><td colspan="9"></td></tr>' +
-            '<tr><td colspan="4"></td><td colspan="5" class="it pre">Tân Long, ngày ' + dp.d + "    tháng " + dp.m + "    năm " + dp.y + "</td></tr>" +
-            '<tr><td colspan="2" class="sign">Người đề nghị TT</td><td colspan="2" class="sign">Trưởng Ban</td><td colspan="2" class="sign">Kế toán trưởng</td><td colspan="3" class="sign">CHỦ TÀI KHOẢN</td></tr>' +
-            '<tr class="hspace"><td colspan="9"></td></tr>' +
-            '<tr><td colspan="2" class="sname">' + esc(dt.nguoi || "") + '</td><td colspan="2"></td><td colspan="2" class="sname">Lê Thị Cẩm Vân</td><td colspan="3" class="sname">Nguyễn Thị Hồng Thủy</td></tr>' +
+            '<col style="width:8%" /><col style="width:17%" /><col style="width:25%" /><col style="width:2.9%" /><col style="width:19.3%" /><col style="width:1.8%" /><col style="width:12.3%" /><col style="width:13.7%" /></colgroup>' +
+            '<tr><td colspan="4">Đơn vị: Chi bộ Tiểu học Tân Bình 2</td><td colspan="4" class="mau">Mẫu số C41-HD</td></tr>' +
+            '<tr><td colspan="4">Mã số QHNS: ….....................</td><td colspan="4" class="tt">(Ban hành kèm theo thông tư số 24/2024/TT-BTC</td></tr>' +
+            '<tr><td colspan="4"></td><td colspan="4" class="tt">ngày 17/4/2024 của Bộ trưởng Bộ Tài Chính)</td></tr>' +
+            '<tr class="hb12"><td colspan="8"></td></tr>' +
+            '<tr><td colspan="8" class="title">Bảng đề nghị thanh toán</td></tr>' +
+            '<tr><td colspan="2"></td><td colspan="4" class="itc">Ngày &nbsp;&nbsp;&nbsp;' + dp.d + " &nbsp;&nbsp;&nbsp;&nbsp;tháng &nbsp;&nbsp;&nbsp;" + dp.m + " &nbsp;&nbsp;&nbsp;&nbsp;năm " + dp.y + '</td><td></td><td>Nợ: ……</td></tr>' +
+            '<tr><td colspan="2"></td><td colspan="4" class="itc">Số: ' + esc(dt.so || "……") + '</td><td></td><td>Có: ………</td></tr>' +
+            '<tr><td colspan="8">Họ và tên người đề nghị thanh toán: ' + esc(dt.nguoi || "") + "</td></tr>" +
+            '<tr><td colspan="8">Nội dung công việc: ' + esc(dt.lydo || "") + "</td></tr>" +
+            '<tr><td colspan="4">Địa điểm tổ chức thực hiện: ' + esc(dt.diadiem || "") + '</td><td colspan="4">Từ ngày: ' + (v.tg.tu || D) + " &nbsp;&nbsp;&nbsp;đến ngày: " + (v.tg.den || D) + "</td></tr>" +
+            '<tr class="hb10"><td colspan="8"></td></tr>' +
+            '<tr><td class="bt">STT</td><td colspan="4" class="bt">Nội dung chi</td><td colspan="2" class="bt">Số tiền</td><td class="bt">Ghi chú</td></tr>' +
+            '<tr><td class="bc-c">A</td><td colspan="4" class="bc-c">B</td><td colspan="2" class="bc-c">C</td><td class="bc-c">D</td></tr>' +
+            '<tr class="hdata"><td class="bc-c">1</td><td colspan="4" class="bc">' + (blank ? "" : esc(v.ndChi)) + '</td><td colspan="2" class="bc-n">' + amtTxt + '</td><td class="bc"></td></tr>' +
+            '<tr class="hcong"><td class="bc"></td><td colspan="4" class="bt">Cộng</td><td colspan="2" class="bc-n"><b>' + amtTxt + '</b></td><td class="bc"></td></tr>' +
+            '<tr class="hb4"><td colspan="8"></td></tr>' +
+            '<tr><td colspan="8">Kèm theo chứng từ gốc: ' + esc(dt.kemtheo || "") + "</td></tr>" +
+            '<tr><td colspan="8">Số tiền đề nghị thanh toán (viết bằng chữ): ' + (blank ? "" : esc(v.bangchu)) + "</td></tr>" +
+            '<tr class="hb17"><td colspan="8"></td></tr>' +
+            '<tr><td colspan="4"></td><td colspan="4" class="it">Tân Long, ngày ' + dp.d + " &nbsp;&nbsp;tháng " + dp.m + " &nbsp;&nbsp;năm " + dp.y + "</td></tr>" +
+            '<tr><td colspan="2" class="sign">Người đề nghị TT</td><td class="sign">Trưởng Ban</td><td colspan="3" class="sign">Kế toán trưởng</td><td colspan="2" class="sign">CHỦ TÀI KHOẢN</td></tr>' +
+            '<tr class="hspace"><td colspan="8"></td></tr>' +
+            '<tr><td colspan="2" class="sname">' + esc(dt.nguoi || "") + '</td><td></td><td colspan="3" class="sname">Lê Thị Cẩm Vân</td><td colspan="2" class="sname">Nguyễn Thị Hồng Thủy</td></tr>' +
             "</table></div></div>";
         }
-        /* Word C41-HD: cùng lưới 9 cột, cùng thứ tự hàng và cỡ chữ như bản in;
-           lề trang theo file mẫu gốc (trên 19,1mm, phải 11,4mm, dưới 12,7mm,
-           trái 17,8mm); mọi ô đặt white-space:nowrap và bảng table-layout:fixed
-           để Word không tự xuống dòng làm vỡ hàng như yêu cầu của cô. Khung
-           viền quanh trang bằng bảng ngoài 1 ô có viền. */
+        /* Word C41-HD: A4 đứng đúng một trang như ảnh mẫu — lề trang 3mm,
+           khung viền là bảng ngoài 1 ô cao 289mm chạy quanh gần hết trang,
+           đệm trong khung trên 52pt / trái 49pt / phải 58pt; cùng lưới 8 cột,
+           thứ tự hàng, cỡ chữ (thân 11pt, ghi chú mẫu số 10pt nghiêng) và
+           chiều cao hàng như bản xem trước/in; mọi ô white-space:nowrap để
+           Word không tự xuống dòng làm vỡ hàng. */
         function buildWordC41HD(dn) {
           var v = c41xVals(dn), dt = v.dt, dp = v.dp, D = "…………";
-          var NW = "white-space:nowrap;overflow:hidden";
+          var NW = "white-space:nowrap;overflow:hidden;padding:0";
+          var F = "font-size:11pt;" + NW, B = "font-weight:bold;font-size:11pt;" + NW;
+          var BC = "border:1pt solid #000;vertical-align:middle;font-size:11pt;" + NW;
+          function tr(h, cells) { return '<tr style="height:' + h + 'pt">' + cells + "</tr>"; }
+          function td(span, style, txt) { return '<td colspan="' + span + '" style="' + style + '">' + txt + "</td>"; }
           var inner = '<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed">' +
-            '<colgroup><col width="8%" /><col width="16%" /><col width="4%" /><col width="25%" /><col width="8%" /><col width="12%" /><col width="8%" /><col width="6%" /><col width="13%" /></colgroup>' +
-            '<tr style="height:16.5pt"><td colspan="4" style="font-weight:bold;font-size:12pt;' + NW + '">Đơn vị: Chi bộ Tiểu học Tân Bình 2</td><td colspan="5" align="center" style="text-align:center;font-weight:bold;font-size:13pt;' + NW + '">Mẫu số C41-HD</td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="4" style="font-weight:bold;font-size:12pt;' + NW + '">Mã số QHNS: ….....................</td><td colspan="5" align="center" style="text-align:center;font-style:italic;font-size:11pt;' + NW + '">(Ban hành kèm theo thông tư số 24/2024/TT-BTC</td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="4"></td><td colspan="5" align="center" style="text-align:center;font-style:italic;font-size:11pt;' + NW + '">ngày 17/4/2024 của Bộ trưởng Bộ Tài Chính)</td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="9"></td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="9" align="center" style="text-align:center;font-weight:bold;font-size:13pt;text-transform:uppercase;' + NW + '">Bảng đề nghị thanh toán</td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="7" style="font-style:italic;font-size:13pt;' + NW + '">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ngày ' + dp.d + " &nbsp;&nbsp;&nbsp; tháng " + dp.m + " &nbsp;&nbsp;&nbsp; năm " + dp.y + '</td><td></td><td style="font-size:13pt;' + NW + '">Nợ : ……</td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="7" style="font-style:italic;font-size:13pt;' + NW + '">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Số: ' + esc(dt.so || "") + '</td><td></td><td style="font-size:13pt;' + NW + '">Có: ………</td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="9" style="font-size:13pt;' + NW + '">Họ và tên người đề nghị thanh toán: ' + esc(dt.nguoi || "") + "</td></tr>" +
-            '<tr style="height:16.5pt"><td colspan="9" style="font-size:13pt;' + NW + '">Nội dung công việc: ' + esc(dt.lydo || "") + "</td></tr>" +
-            '<tr style="height:16.5pt"><td colspan="4" style="font-size:13pt;' + NW + '">Địa điểm tổ chức thực hiện: ' + esc(dt.diadiem || "") + '</td><td colspan="5" style="font-size:13pt;' + NW + '">Từ ngày: ' + (v.tg.tu || D) + " &nbsp; đến ngày: " + (v.tg.den || D) + "</td></tr>" +
-            '<tr style="height:16.5pt"><td colspan="9"></td></tr>' +
-            '<tr style="height:16.5pt"><td align="center" style="border:1pt solid #000;text-align:center;font-weight:bold;font-size:13pt;vertical-align:middle;' + NW + '">STT</td><td colspan="5" align="center" style="border:1pt solid #000;text-align:center;font-weight:bold;font-size:13pt;vertical-align:middle;' + NW + '">Nội dung chi</td><td colspan="2" align="center" style="border:1pt solid #000;text-align:center;font-weight:bold;font-size:13pt;vertical-align:middle;' + NW + '">Số tiền</td><td align="center" style="border:1pt solid #000;text-align:center;font-weight:bold;font-size:13pt;vertical-align:middle;' + NW + '">Ghi chú</td></tr>' +
-            '<tr style="height:16.5pt"><td align="center" style="border:1pt solid #000;text-align:center;font-size:13pt;vertical-align:middle;' + NW + '">A</td><td colspan="5" align="center" style="border:1pt solid #000;text-align:center;font-size:13pt;vertical-align:middle;' + NW + '">B</td><td colspan="2" align="center" style="border:1pt solid #000;text-align:center;font-size:13pt;vertical-align:middle;' + NW + '">C</td><td align="center" style="border:1pt solid #000;text-align:center;font-size:13pt;vertical-align:middle;' + NW + '">D</td></tr>' +
-            '<tr style="height:49.5pt"><td align="center" style="border:1pt solid #000;text-align:center;font-size:13pt;vertical-align:middle;' + NW + '">1</td><td colspan="5" style="border:1pt solid #000;font-size:13pt;vertical-align:middle;' + NW + '">' + esc(v.ndChi) + '</td><td colspan="2" align="right" style="border:1pt solid #000;text-align:right;font-size:13pt;vertical-align:middle;' + NW + '">' + fmt(v.amt) + '</td><td style="border:1pt solid #000;vertical-align:middle"></td></tr>' +
-            '<tr style="height:27pt"><td style="border:1pt solid #000;vertical-align:middle"></td><td colspan="5" align="center" style="border:1pt solid #000;text-align:center;font-weight:bold;font-size:13pt;vertical-align:middle;' + NW + '">Cộng</td><td colspan="2" align="right" style="border:1pt solid #000;text-align:right;font-weight:bold;font-size:13pt;vertical-align:middle;' + NW + '">' + fmt(v.amt) + '</td><td style="border:1pt solid #000;vertical-align:middle"></td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="9"></td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="9" style="font-size:13pt;' + NW + '">Kèm theo chứng từ gốc: ' + esc(dt.kemtheo || "") + "</td></tr>" +
-            '<tr style="height:16.5pt"><td colspan="9" style="font-size:13pt;' + NW + '">Số tiền đề nghị thanh toán (viết bằng chữ): ' + esc(v.bangchu) + "</td></tr>" +
-            '<tr style="height:18pt"><td colspan="9"></td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="4"></td><td colspan="5" style="font-style:italic;font-size:13pt;' + NW + '">Tân Long, ngày ' + dp.d + " &nbsp; tháng " + dp.m + " &nbsp; năm " + dp.y + "</td></tr>" +
-            '<tr style="height:15.75pt"><td colspan="2" align="center" style="text-align:center;font-weight:bold;font-size:12pt;' + NW + '">Người đề nghị TT</td><td colspan="2" align="center" style="text-align:center;font-weight:bold;font-size:12pt;' + NW + '">Trưởng Ban</td><td colspan="2" align="center" style="text-align:center;font-weight:bold;font-size:12pt;' + NW + '">Kế toán trưởng</td><td colspan="3" align="center" style="text-align:center;font-weight:bold;font-size:12pt;' + NW + '">CHỦ TÀI KHOẢN</td></tr>' +
-            '<tr style="height:94.5pt"><td colspan="9"></td></tr>' +
-            '<tr style="height:16.5pt"><td colspan="2" align="center" style="text-align:center;font-weight:bold;font-size:12pt;' + NW + '">' + esc(dt.nguoi || "") + '</td><td colspan="2"></td><td colspan="2" align="center" style="text-align:center;font-weight:bold;font-size:12pt;' + NW + '">Lê Thị Cẩm Vân</td><td colspan="3" align="center" style="text-align:center;font-weight:bold;font-size:12pt;' + NW + '">Nguyễn Thị Hồng Thủy</td></tr>' +
+            '<colgroup><col width="8%" /><col width="17%" /><col width="25%" /><col width="2.9%" /><col width="19.3%" /><col width="1.8%" /><col width="12.3%" /><col width="13.7%" /></colgroup>' +
+            tr(13.5, td(4, F, "Đơn vị: Chi bộ Tiểu học Tân Bình 2") + td(4, "text-align:center;" + B, "Mẫu số C41-HD")) +
+            tr(13.5, td(4, F, "Mã số QHNS: ….....................") + td(4, "text-align:center;font-style:italic;font-size:10pt;" + NW, "(Ban hành kèm theo thông tư số 24/2024/TT-BTC")) +
+            tr(13.5, td(4, F, "") + td(4, "text-align:center;font-style:italic;font-size:10pt;" + NW, "ngày 17/4/2024 của Bộ trưởng Bộ Tài Chính)")) +
+            tr(12, td(8, F, "")) +
+            tr(13.5, td(8, "text-align:center;text-transform:uppercase;" + B, "Bảng đề nghị thanh toán")) +
+            tr(13.5, td(2, F, "") + td(4, "text-align:center;font-style:italic;" + F, "Ngày &nbsp;&nbsp;&nbsp;" + dp.d + " &nbsp;&nbsp;&nbsp;&nbsp;tháng &nbsp;&nbsp;&nbsp;" + dp.m + " &nbsp;&nbsp;&nbsp;&nbsp;năm " + dp.y) + td(1, F, "") + td(1, F, "Nợ: ……")) +
+            tr(13.5, td(2, F, "") + td(4, "text-align:center;font-style:italic;" + F, "Số: " + esc(dt.so || "……")) + td(1, F, "") + td(1, F, "Có: ………")) +
+            tr(13.5, td(8, F, "Họ và tên người đề nghị thanh toán: " + esc(dt.nguoi || ""))) +
+            tr(13.5, td(8, F, "Nội dung công việc: " + esc(dt.lydo || ""))) +
+            tr(13.5, td(4, F, "Địa điểm tổ chức thực hiện: " + esc(dt.diadiem || "")) + td(4, F, "Từ ngày: " + (v.tg.tu || D) + " &nbsp;&nbsp;&nbsp;đến ngày: " + (v.tg.den || D))) +
+            tr(10, td(8, F, "")) +
+            tr(13.5, td(1, BC + "text-align:center;font-weight:bold", "STT") + td(4, BC + "text-align:center;font-weight:bold", "Nội dung chi") + td(2, BC + "text-align:center;font-weight:bold", "Số tiền") + td(1, BC + "text-align:center;font-weight:bold", "Ghi chú")) +
+            tr(13.5, td(1, BC + "text-align:center", "A") + td(4, BC + "text-align:center", "B") + td(2, BC + "text-align:center", "C") + td(1, BC + "text-align:center", "D")) +
+            tr(39.5, td(1, BC + "text-align:center", "1") + td(4, BC, esc(v.ndChi)) + td(2, BC + "text-align:right", fmt(v.amt)) + td(1, BC, "")) +
+            tr(21.5, td(1, BC, "") + td(4, BC + "text-align:center;font-weight:bold", "Cộng") + td(2, BC + "text-align:right;font-weight:bold", fmt(v.amt)) + td(1, BC, "")) +
+            tr(4, td(8, F, "")) +
+            tr(13.5, td(8, F, "Kèm theo chứng từ gốc: " + esc(dt.kemtheo || ""))) +
+            tr(13.5, td(8, F, "Số tiền đề nghị thanh toán (viết bằng chữ): " + esc(v.bangchu))) +
+            tr(17, td(8, F, "")) +
+            tr(13.5, td(4, F, "") + td(4, "font-style:italic;" + F, "Tân Long, ngày " + dp.d + " &nbsp;&nbsp;tháng " + dp.m + " &nbsp;&nbsp;năm " + dp.y)) +
+            tr(13.5, td(2, "text-align:center;" + B, "Người đề nghị TT") + td(1, "text-align:center;" + B, "Trưởng Ban") + td(3, "text-align:center;" + B, "Kế toán trưởng") + td(2, "text-align:center;" + B, "CHỦ TÀI KHOẢN")) +
+            tr(76, td(8, F, "")) +
+            tr(13.5, td(2, "text-align:center;" + B, esc(dt.nguoi || "")) + td(1, F, "") + td(3, "text-align:center;" + B, "Lê Thị Cẩm Vân") + td(2, "text-align:center;" + B, "Nguyễn Thị Hồng Thủy")) +
             "</table>";
-          var body = '<table width="100%" cellpadding="0" cellspacing="0" style="border:1pt solid #000"><tr><td style="padding:14pt 14pt 20pt">' + inner + "</td></tr></table>";
-          var pageStyle = "@page Section1{size:210mm 297mm;margin:19.1mm 11.4mm 12.7mm 17.8mm;mso-header-margin:0mm;mso-footer-margin:0mm}div.Section1{page:Section1}";
+          var body = '<table width="100%" cellpadding="0" cellspacing="0" style="border:1pt solid #000;border-collapse:collapse"><tr style="height:289mm"><td style="padding:52pt 58pt 0 49pt;vertical-align:top">' + inner + "</td></tr></table>";
+          var pageStyle = "@page Section1{size:210mm 297mm;mso-page-orientation:portrait;margin:3mm;mso-header-margin:0mm;mso-footer-margin:0mm}div.Section1{page:Section1}";
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>Bảng đề nghị thanh toán C41-HD ' + esc(dt.so || "") + "</title>" +
             '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
-            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:13pt;line-height:1.15;color:#000}p{margin:0}</style></head><body>' +
+            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:11pt;line-height:1.15;color:#000}p{margin:0}</style></head><body>' +
             '<div class="Section1">' + body + "</div></body></html>";
         }
-        /* Excel C41-HD: cùng lưới 9 cột (độ rộng quy từ đơn vị cột của file gốc
-           sang px), cùng thứ tự hàng, chiều cao hàng và cỡ chữ như bản in; mọi ô
-           white-space:nowrap để Excel không tự xuống dòng. Khung viền quanh
-           trang bằng bảng ngoài 1 ô có viền. */
+        /* Excel C41-HD: A4 đứng, vừa đúng một trang (FitToPage 1 × 1, lề in
+           0,12 inch quanh trang) như ảnh mẫu. Khung viền quanh trang bằng
+           bảng ngoài 1 ô có viền; bên trong thêm cột đệm trái 65px / phải
+           77px, hàng đệm trên 52pt và hàng trống dưới 378pt để khung chạy
+           hết chiều cao trang, nội dung ở nửa trên như ảnh. Cùng lưới 8 cột,
+           thứ tự hàng, cỡ chữ và chiều cao hàng như bản xem trước/in/Word;
+           mọi ô white-space:nowrap, đệm ô 0 để Excel không tự xuống dòng. */
         function buildExcelC41HD(dn) {
           var v = c41xVals(dn), dt = v.dt, dp = v.dp, D = "…………";
-          var NW = "white-space:nowrap";
-          function tr(h, cells) { return '<tr style="height:' + h + 'pt">' + cells + "</tr>"; }
+          var NW = "white-space:nowrap;padding:0";
+          var F = "font-size:11pt;" + NW, B = "font-weight:bold;font-size:11pt;" + NW;
+          var BD = "border:1px solid #000;vertical-align:middle;font-size:11pt;" + NW;
           function td(span, style, txt) { return '<td colspan="' + span + '" style="' + style + '">' + txt + "</td>"; }
-          var F13 = "font-size:13pt;" + NW, B12 = "font-weight:bold;font-size:12pt;" + NW;
-          var BD = "border:1px solid #000;vertical-align:middle;font-size:13pt;" + NW;
+          function tr(h, cells) { return '<tr style="height:' + h + 'pt">' + td(1, NW, "") + cells + td(1, NW, "") + "</tr>"; }
           var inner = '<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed">' +
-            '<colgroup><col width="60" /><col width="120" /><col width="29" /><col width="184" /><col width="63" /><col width="86" /><col width="59" /><col width="44" /><col width="103" /></colgroup>' +
-            tr(16.5, td(4, B12, "Đơn vị: Chi bộ Tiểu học Tân Bình 2") + td(5, "text-align:center;font-weight:bold;font-size:13pt;" + NW, "Mẫu số C41-HD")) +
-            tr(16.5, td(4, B12, "Mã số QHNS: ….....................") + td(5, "text-align:center;font-style:italic;font-size:11pt;" + NW, "(Ban hành kèm theo thông tư số 24/2024/TT-BTC")) +
-            tr(16.5, td(4, "", "") + td(5, "text-align:center;font-style:italic;font-size:11pt;" + NW, "ngày 17/4/2024 của Bộ trưởng Bộ Tài Chính)")) +
-            tr(16.5, td(9, "", "")) +
-            tr(16.5, td(9, "text-align:center;font-weight:bold;font-size:13pt;" + NW, "BẢNG ĐỀ NGHỊ THANH TOÁN")) +
-            tr(16.5, td(7, "font-style:italic;font-size:13pt;" + NW, "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ngày " + dp.d + " &nbsp;&nbsp;&nbsp; tháng " + dp.m + " &nbsp;&nbsp;&nbsp; năm " + dp.y) + td(1, "", "") + td(1, F13, "Nợ : ……")) +
-            tr(16.5, td(7, "font-style:italic;font-size:13pt;" + NW, "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Số: " + esc(dt.so || "")) + td(1, "", "") + td(1, F13, "Có: ………")) +
-            tr(16.5, td(9, F13, "Họ và tên người đề nghị thanh toán: " + esc(dt.nguoi || ""))) +
-            tr(16.5, td(9, F13, "Nội dung công việc: " + esc(dt.lydo || ""))) +
-            tr(16.5, td(4, F13, "Địa điểm tổ chức thực hiện: " + esc(dt.diadiem || "")) + td(5, F13, "Từ ngày: " + (v.tg.tu || D) + " &nbsp; đến ngày: " + (v.tg.den || D))) +
-            tr(16.5, td(9, "", "")) +
-            tr(16.5, td(1, BD + "text-align:center;font-weight:bold", "STT") + td(5, BD + "text-align:center;font-weight:bold", "Nội dung chi") + td(2, BD + "text-align:center;font-weight:bold", "Số tiền") + td(1, BD + "text-align:center;font-weight:bold", "Ghi chú")) +
-            tr(16.5, td(1, BD + "text-align:center", "A") + td(5, BD + "text-align:center", "B") + td(2, BD + "text-align:center", "C") + td(1, BD + "text-align:center", "D")) +
-            tr(49.5, td(1, BD + "text-align:center", "1") + td(5, BD, esc(v.ndChi)) + td(2, BD + "text-align:right", fmt(v.amt)) + td(1, BD, "")) +
-            tr(27, td(1, BD, "") + td(5, BD + "text-align:center;font-weight:bold", "Cộng") + td(2, BD + "text-align:right;font-weight:bold", fmt(v.amt)) + td(1, BD, "")) +
-            tr(16.5, td(9, "", "")) +
-            tr(16.5, td(9, F13, "Kèm theo chứng từ gốc: " + esc(dt.kemtheo || ""))) +
-            tr(16.5, td(9, F13, "Số tiền đề nghị thanh toán (viết bằng chữ): " + esc(v.bangchu))) +
-            tr(18, td(9, "", "")) +
-            tr(16.5, td(4, "", "") + td(5, "font-style:italic;font-size:13pt;" + NW, "Tân Long, ngày " + dp.d + " &nbsp; tháng " + dp.m + " &nbsp; năm " + dp.y)) +
-            tr(15.75, td(2, "text-align:center;" + B12, "Người đề nghị TT") + td(2, "text-align:center;" + B12, "Trưởng Ban") + td(2, "text-align:center;" + B12, "Kế toán trưởng") + td(3, "text-align:center;" + B12, "CHỦ TÀI KHOẢN")) +
-            tr(94.5, td(9, "", "")) +
-            tr(16.5, td(2, "text-align:center;" + B12, esc(dt.nguoi || "")) + td(2, "", "") + td(2, "text-align:center;" + B12, "Lê Thị Cẩm Vân") + td(3, "text-align:center;" + B12, "Nguyễn Thị Hồng Thủy")) +
+            '<colgroup><col width="65" /><col width="50" /><col width="106" /><col width="156" /><col width="18" /><col width="120" /><col width="11" /><col width="77" /><col width="86" /><col width="77" /></colgroup>' +
+            '<tr style="height:52pt">' + td(10, NW, "") + "</tr>" +
+            tr(13.5, td(4, F, "Đơn vị: Chi bộ Tiểu học Tân Bình 2") + td(4, "text-align:center;" + B, "Mẫu số C41-HD")) +
+            tr(13.5, td(4, F, "Mã số QHNS: ….....................") + td(4, "text-align:center;font-style:italic;font-size:10pt;" + NW, "(Ban hành kèm theo thông tư số 24/2024/TT-BTC")) +
+            tr(13.5, td(4, F, "") + td(4, "text-align:center;font-style:italic;font-size:10pt;" + NW, "ngày 17/4/2024 của Bộ trưởng Bộ Tài Chính)")) +
+            tr(12, td(8, F, "")) +
+            tr(13.5, td(8, "text-align:center;" + B, "BẢNG ĐỀ NGHỊ THANH TOÁN")) +
+            tr(13.5, td(2, F, "") + td(4, "text-align:center;font-style:italic;" + F, "Ngày &nbsp;&nbsp;&nbsp;" + dp.d + " &nbsp;&nbsp;&nbsp;&nbsp;tháng &nbsp;&nbsp;&nbsp;" + dp.m + " &nbsp;&nbsp;&nbsp;&nbsp;năm " + dp.y) + td(1, F, "") + td(1, F, "Nợ: ……")) +
+            tr(13.5, td(2, F, "") + td(4, "text-align:center;font-style:italic;" + F, "Số: " + esc(dt.so || "……")) + td(1, F, "") + td(1, F, "Có: ………")) +
+            tr(13.5, td(8, F, "Họ và tên người đề nghị thanh toán: " + esc(dt.nguoi || ""))) +
+            tr(13.5, td(8, F, "Nội dung công việc: " + esc(dt.lydo || ""))) +
+            tr(13.5, td(4, F, "Địa điểm tổ chức thực hiện: " + esc(dt.diadiem || "")) + td(4, F, "Từ ngày: " + (v.tg.tu || D) + " &nbsp;&nbsp;&nbsp;đến ngày: " + (v.tg.den || D))) +
+            tr(10, td(8, F, "")) +
+            tr(13.5, td(1, BD + "text-align:center;font-weight:bold", "STT") + td(4, BD + "text-align:center;font-weight:bold", "Nội dung chi") + td(2, BD + "text-align:center;font-weight:bold", "Số tiền") + td(1, BD + "text-align:center;font-weight:bold", "Ghi chú")) +
+            tr(13.5, td(1, BD + "text-align:center", "A") + td(4, BD + "text-align:center", "B") + td(2, BD + "text-align:center", "C") + td(1, BD + "text-align:center", "D")) +
+            tr(39.5, td(1, BD + "text-align:center", "1") + td(4, BD, esc(v.ndChi)) + td(2, BD + "text-align:right", fmt(v.amt)) + td(1, BD, "")) +
+            tr(21.5, td(1, BD, "") + td(4, BD + "text-align:center;font-weight:bold", "Cộng") + td(2, BD + "text-align:right;font-weight:bold", fmt(v.amt)) + td(1, BD, "")) +
+            tr(4, td(8, F, "")) +
+            tr(13.5, td(8, F, "Kèm theo chứng từ gốc: " + esc(dt.kemtheo || ""))) +
+            tr(13.5, td(8, F, "Số tiền đề nghị thanh toán (viết bằng chữ): " + esc(v.bangchu))) +
+            tr(17, td(8, F, "")) +
+            tr(13.5, td(4, F, "") + td(4, "font-style:italic;" + F, "Tân Long, ngày " + dp.d + " &nbsp;&nbsp;tháng " + dp.m + " &nbsp;&nbsp;năm " + dp.y)) +
+            tr(13.5, td(2, "text-align:center;" + B, "Người đề nghị TT") + td(1, "text-align:center;" + B, "Trưởng Ban") + td(3, "text-align:center;" + B, "Kế toán trưởng") + td(2, "text-align:center;" + B, "CHỦ TÀI KHOẢN")) +
+            tr(76, td(8, F, "")) +
+            tr(13.5, td(2, "text-align:center;" + B, esc(dt.nguoi || "")) + td(1, F, "") + td(3, "text-align:center;" + B, "Lê Thị Cẩm Vân") + td(2, "text-align:center;" + B, "Nguyễn Thị Hồng Thủy")) +
+            '<tr style="height:378pt">' + td(10, NW, "") + "</tr>" +
             "</table>";
-          var framed = '<table border="0" cellpadding="0" cellspacing="0"><tr><td style="border:1px solid #000;padding:14px">' + inner + "</td></tr></table>";
-          return excelWrapHTML("Bang de nghi thanh toan C41-HD", framed, false);
+          var framed = '<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td style="border:1px solid #000;padding:0;vertical-align:top">' + inner + "</td></tr></table>";
+          return excelWrapHTML("Bang de nghi thanh toan C41-HD", framed, false,
+            '<x:PageMargins x:Left="0.12" x:Right="0.12" x:Top="0.12" x:Bottom="0.12" x:Header="0" x:Footer="0" />');
         }
         /* Khối xem trước C41-HD: hiện ngay trong mục Chứng từ khi bấm nút
            “Mẫu C41-HD” trên thẻ Giấy đề nghị chi hoặc nút trong hộp thoại xuất. */
