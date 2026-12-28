@@ -1276,6 +1276,38 @@
           var ov = document.getElementById("login-overlay");
           if (ov) ov.style.display = "flex";
         }
+        /* Lối vào bằng dữ liệu trên máy gắn NGAY tại đây, trước mọi mã khác
+           của trang: dù phần sổ sách hay phần đăng nhập Google ở cuối trang
+           có lỗi khởi tạo (dữ liệu cũ lạ dạng, thư viện Google không tải
+           được…), bấm “Dùng dữ liệu trên máy này” vẫn luôn vào được trang.
+           Phần đăng nhập ở cuối trang đọc cờ __chiboLocalOnly để đồng bộ
+           thanh tài khoản và không hiện lại màn hình đăng nhập nữa. */
+        var localBtn = document.getElementById("local-only-btn");
+        if (localBtn) {
+          localBtn.addEventListener("click", function () {
+            window.__chiboLocalOnly = true;
+            var o = document.getElementById("login-overlay");
+            if (o) o.style.display = "none";
+            if (typeof window.__chiboEnterLocalOnly === "function") {
+              try { window.__chiboEnterLocalOnly(); } catch (e) {}
+            }
+          });
+        }
+        /* Nút Google: nếu mã đăng nhập ở cuối trang chưa sẵn sàng (chưa tải
+           xong hoặc lỗi khởi tạo) thì báo rõ nguyên nhân ngay tại chỗ thay
+           vì bấm không thấy gì; mã sẵn sàng thì để mã đó xử lí như cũ. */
+        var googleBtn = document.getElementById("google-login-btn");
+        if (googleBtn) {
+          googleBtn.addEventListener("click", function () {
+            if (window.__chiboLoginReady) return;
+            var st = document.getElementById("login-status");
+            if (st) {
+              st.textContent = "Phần đăng nhập Google chưa sẵn sàng (có thể do mạng chậm hoặc thư viện Google chưa tải xong). Cô chờ vài giây rồi bấm lại, hoặc bấm “Dùng dữ liệu trên máy này” ở dưới để vào trang trước — dữ liệu trên máy vẫn còn nguyên.";
+              st.className = "login-status warn";
+              st.style.display = "block";
+            }
+          });
+        }
       })();
     </script>
     <header class="mobile-bar">
@@ -4544,11 +4576,20 @@
               /* Số liệu Đối chiếu Cổng lưu theo từng tháng trong dcTongThang
                  (mỗi tháng một hàng). Dữ liệu cũ chỉ có một dcTong duy nhất
                  (ví dụ tháng 11/2026: 22, 22, 0, 1.466.000đ) được di trú
-                 thành đúng hàng của tháng đó, không mất số liệu. */
-              DB.dcTong = dcCleanTong(parsed.dcTong);
-              DB.dcTongThang = dcNormalizeTong(parsed);
-              if (dcValidYM(parsed.dcTongSel)) DB.dcTongSel = String(parsed.dcTongSel);
-              dcSyncTongMirror();
+                 thành đúng hàng của tháng đó, không mất số liệu. Di trú bọc
+                 riêng một lớp chống lỗi: dữ liệu cũ lạ dạng cũng không làm
+                 hỏng phần sổ sách còn lại hay khóa lưu trữ. */
+              try {
+                DB.dcTong = dcCleanTong(parsed.dcTong);
+                DB.dcTongThang = dcNormalizeTong(parsed);
+                var selYm = dcNormalizeMonth(parsed.dcTongSel);
+                if (dcValidYM(selYm)) DB.dcTongSel = selYm;
+                dcSyncTongMirror();
+              } catch (eDc) {
+                DB.dcTongThang = {};
+                try { DB.dcTongThang = dcNormalizeTong({ dcTong: parsed.dcTong }); } catch (eDc2) {}
+                try { dcSyncTongMirror(); } catch (eDc3) {}
+              }
               if (parsed.tonDau && typeof parsed.tonDau === "object") {
                 ["soquy", "sothuchi"].forEach(function (k) {
                   var t = parsed.tonDau[k];
@@ -4942,16 +4983,35 @@
         function dcValidYM(ym) {
           return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(ym || ""));
         }
+        /* Tháng trong dữ liệu cũ có thể ghi "2026-11", "11/2026", "2026/11"
+           hay "2026-11-01" — chuẩn hoá hết về "YYYY-MM" để hàng tháng cũ
+           không bị bỏ mất khi di trú. Không nhận dạng được thì trả "". */
+        function dcNormalizeMonth(v) {
+          var s = String(v == null ? "" : v).trim();
+          var m = s.match(/^(\d{4})[-/](0?[1-9]|1[0-2])(?:[-/]\d{1,2})?$/);
+          if (m) return m[1] + "-" + (m[2].length < 2 ? "0" : "") + m[2];
+          m = s.match(/^(0?[1-9]|1[0-2])[-/](\d{4})$/);
+          if (m) return m[2] + "-" + (m[1].length < 2 ? "0" : "") + m[1];
+          return "";
+        }
+        /* Số trong dữ liệu cũ có thể là chuỗi có dấu chấm ngăn nghìn
+           ("1.466.000") — đọc đúng giá trị thay vì thành 0. */
+        function dcNum(v) {
+          if (typeof v === "number") return isFinite(v) ? v : 0;
+          var d = String(v == null ? "" : v).replace(/[^\d-]/g, "");
+          var n = d ? parseInt(d, 10) : 0;
+          return isFinite(n) ? n : 0;
+        }
         function dcCleanTong(rec, ymFallback) {
           if (!rec || typeof rec !== "object") return null;
-          var month = String(rec.month || ymFallback || "");
+          var month = dcNormalizeMonth(rec.month) || dcNormalizeMonth(ymFallback);
           if (!dcValidYM(month)) return null;
           return {
             month: month,
-            total: Number(rec.total) || 0,
-            paid: Number(rec.paid) || 0,
-            unpaid: Number(rec.unpaid) || 0,
-            money: Number(rec.money) || 0
+            total: dcNum(rec.total),
+            paid: dcNum(rec.paid),
+            unpaid: dcNum(rec.unpaid),
+            money: dcNum(rec.money)
           };
         }
         function dcNormalizeTong(source) {
@@ -8091,9 +8151,14 @@
               ["doichieu", "soquy", "sothuchi", "dangvien"].forEach(function (k) {
                 if (Object.prototype.toString.call(p[k]) === "[object Array]") fresh[k] = p[k];
               });
-              fresh.dcTong = dcCleanTong(p.dcTong);
-              fresh.dcTongThang = dcNormalizeTong(p);
-              if (dcValidYM(p.dcTongSel)) fresh.dcTongSel = String(p.dcTongSel);
+              try {
+                fresh.dcTong = dcCleanTong(p.dcTong);
+                fresh.dcTongThang = dcNormalizeTong(p);
+                var selYm2 = dcNormalizeMonth(p.dcTongSel);
+                if (dcValidYM(selYm2)) fresh.dcTongSel = selYm2;
+              } catch (eDc) {
+                try { fresh.dcTongThang = dcNormalizeTong({ dcTong: p.dcTong }); } catch (eDc2) {}
+              }
               if (p.tonDau && typeof p.tonDau === "object") {
                 fresh.tonDau = { soquy: p.tonDau.soquy || null, sothuchi: p.tonDau.sothuchi || null };
               }
@@ -9078,6 +9143,7 @@
         var syncTimer = null;
         var applyingRemote = false; /* đang ghi dữ liệu từ Drive xuống — không đẩy ngược lên */
         var enteredLocalOnly = false;
+        var enteredApp = false; /* đã vào trong trang (đăng nhập hoặc dữ liệu trên máy) */
         var sharedModifiedTime = null; /* mốc sửa đổi của file chung lần cuối trang biết */
         var lastSavedInfo = null; /* {name, email, at} — người lưu gần nhất lên sổ chung */
         var sharedNotReady = false; /* thầy Nhi đăng nhập mà sổ chung chưa được tạo */
@@ -9090,9 +9156,20 @@
           loginStatus.className = "login-status " + (kind || "info");
           loginStatus.style.display = "block";
         }
-        function hideOverlay() { if (overlay) overlay.style.display = "none"; }
+        function hideOverlay() {
+          enteredApp = true;
+          if (overlay) overlay.style.display = "none";
+        }
         function showOverlay(msg) {
           if (!overlay || !isWeb) return;
+          /* Đã vào trong trang rồi thì lỗi đồng bộ / hết phiên Google không
+             được kéo màn hình đăng nhập trở lại che mất trang đang làm việc
+             (đây là lỗi khiến bấm “Dùng dữ liệu trên máy này” tưởng như
+             không vào được). Chỉ báo ở thanh tài khoản phía trên trang. */
+          if (enteredApp || enteredLocalOnly || window.__chiboLocalOnly) {
+            if (msg) setSyncStatus(msg);
+            return;
+          }
           overlay.style.display = "flex";
           if (msg) showLoginStatus(msg, "warn");
         }
@@ -9187,17 +9264,18 @@
           try { if (window.__chiboReloadHop) window.__chiboReloadHop(); } catch (e) {}
         }
         function applyRemoteData(map) {
+          /* Bản trên Drive trống / không đọc được thì tuyệt đối không đụng
+             vào dữ liệu trên máy. Khi áp bản Drive: chỉ ghi đè đúng các khóa
+             có trong bản Drive, khóa nào máy có mà Drive chưa có (ví dụ
+             chứng từ vừa lập trên máy này) thì giữ nguyên — không xóa sạch
+             rồi ghi lại để tránh mất dữ liệu khi bản Drive thiếu khóa. */
+          if (!dataMapHasContent(map)) return;
           applyingRemote = true;
           try {
-            var oldKeys = [];
-            for (var i = 0; i < window.localStorage.length; i++) {
-              var k = window.localStorage.key(i);
-              if (k && k.indexOf("chibo_") === 0) oldKeys.push(k);
-            }
-            oldKeys.forEach(function (k) { window.localStorage.removeItem(k); });
             Object.keys(map).forEach(function (k) {
               if (k.indexOf("chibo_") !== 0) return;
               var v = map[k];
+              if (v == null) return;
               window.localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
             });
           } catch (e) {}
@@ -9246,11 +9324,40 @@
             if (waited >= 6000) { clearInterval(t); cb(false); }
           }, 250);
         }
+        /* Báo rõ nguyên nhân đăng nhập Google không thành công, kèm mã lỗi
+           của Google trong ngoặc để đối chiếu khi cần kiểm tra cấu hình. */
+        function googleErrorMessage(code) {
+          var c = String(code || "").toLowerCase();
+          var tail = " Cô cũng có thể bấm “Dùng dữ liệu trên máy này” ở dưới để vào trang trước — dữ liệu trên máy vẫn còn nguyên.";
+          if (c === "popup_failed_to_open" || c === "popup_blocked") {
+            return "Trình duyệt đang chặn cửa sổ đăng nhập Google. Cô cho phép trang này mở cửa sổ bật lên (popup) rồi bấm đăng nhập lại." + tail;
+          }
+          if (c === "popup_closed" || c === "popup_closed_by_user") {
+            return "Cửa sổ đăng nhập Google đã bị đóng trước khi hoàn tất. Cô bấm đăng nhập lại và chọn đúng tài khoản " + OWNER_EMAIL + "." + tail;
+          }
+          if (c === "access_denied" || c === "user_cancelled" || c === "consent_required") {
+            return "Google chưa cấp quyền cho tài khoản vừa chọn — có thể cô chọn nhầm tài khoản hoặc chưa bấm Cho phép. Cô đăng nhập lại bằng đúng tài khoản " + OWNER_EMAIL + " và bấm Cho phép ở màn hình cấp quyền." + tail;
+          }
+          if (c === "invalid_client" || c === "unauthorized_client" || c === "redirect_uri_mismatch" || c === "invalid_request" || c === "origin_mismatch" || c === "idpiframe_initialization_failed") {
+            return "Google chưa cho phép đăng nhập từ địa chỉ trang này (mã lỗi: " + c + "). Cô chụp màn hình này gửi lại để kiểm tra cấu hình đăng nhập." + tail;
+          }
+          if (c === "immediate_failed" || c === "interaction_required" || c === "login_required") {
+            return "Google cần cô chọn tài khoản và xác nhận trực tiếp. Cô bấm đăng nhập lại, chọn đúng tài khoản " + OWNER_EMAIL + "." + tail;
+          }
+          return "Đăng nhập Google chưa thành công" + (c ? " (mã lỗi: " + c + ")" : "") + ". Cô thử lại và chọn đúng tài khoản " + OWNER_EMAIL + "." + tail;
+        }
+        function reportGoogleError(code) {
+          var msg = googleErrorMessage(code);
+          if (enteredApp || enteredLocalOnly || window.__chiboLocalOnly) setSyncStatus(msg);
+          else showLoginStatus(msg, "warn");
+        }
         function signIn() {
           if (!isWeb) return;
           waitForGoogle(function (ok) {
             if (!ok) {
-              showLoginStatus("Chưa tải được thư viện Google — cô kiểm tra lại mạng rồi bấm đăng nhập lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.", "warn");
+              var msgLib = "Chưa tải được thư viện Google — cô kiểm tra lại mạng rồi bấm đăng nhập lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.";
+              if (enteredApp || enteredLocalOnly || window.__chiboLocalOnly) setSyncStatus(msgLib);
+              else showLoginStatus(msgLib, "warn");
               return;
             }
             try {
@@ -9259,20 +9366,20 @@
                   client_id: GOOGLE_CLIENT_ID,
                   scope: GOOGLE_SCOPE,
                   callback: onTokenResponse,
-                  error_callback: function () {
-                    showLoginStatus("Đăng nhập Google chưa thành công. Cô thử lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.", "warn");
+                  error_callback: function (err) {
+                    reportGoogleError(err && (err.type || err.error || err.message));
                   }
                 });
               }
               tokenClient.requestAccessToken({ prompt: "" });
             } catch (e) {
-              showLoginStatus("Chưa mở được cửa sổ đăng nhập Google. Cô thử lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.", "warn");
+              reportGoogleError(e && e.message);
             }
           });
         }
         function onTokenResponse(resp) {
           if (!resp || resp.error || !resp.access_token) {
-            showLoginStatus("Đăng nhập Google chưa thành công. Cô thử lại, hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.", "warn");
+            reportGoogleError(resp && resp.error);
             return;
           }
           accessToken = resp.access_token;
@@ -9351,7 +9458,24 @@
             return res.json();
           }).then(function (info) {
             currentUser = { name: (info && info.name) || "", email: (info && info.email) || "" };
+            var emailLc = (currentUser.email || "").toLowerCase();
+            if (emailLc && emailLc !== OWNER_EMAIL && emailLc !== GUEST_EMAIL) {
+              /* Chọn nhầm tài khoản Google: báo rõ tài khoản nào vừa chọn và
+                 tài khoản đúng, không đồng bộ bằng tài khoản lạ. Đã vào trang
+                 bằng dữ liệu trên máy thì ở yên trong trang, chỉ báo ở thanh
+                 tài khoản; chưa vào thì ở lại màn hình đăng nhập kèm lối
+                 “Dùng dữ liệu trên máy này” vẫn bấm được. */
+              var wrongMsg = "Tài khoản " + currentUser.email + " không nằm trong danh sách được dùng sổ này. Cô đăng nhập lại bằng đúng tài khoản " + OWNER_EMAIL + ", hoặc bấm “Dùng dữ liệu trên máy này” để vào trang trước.";
+              accessToken = null;
+              tokenExpiresAt = 0;
+              currentUser = null;
+              renderAuthBar();
+              if (enteredApp || enteredLocalOnly || window.__chiboLocalOnly) setSyncStatus(wrongMsg);
+              else showOverlay(wrongMsg);
+              return;
+            }
             enteredLocalOnly = false;
+            window.__chiboLocalOnly = false;
             renderAuthBar();
             hideOverlay();
             setSyncStatus("Đang kiểm tra dữ liệu trên Google Drive…");
@@ -9391,9 +9515,10 @@
           renderLastSaved();
           if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
           renderAuthBar();
-          /* Hiện lại màn hình đăng nhập kèm nút đăng nhập (vẫn có lối vào bằng
-             dữ liệu trên máy ở ngay dưới nút). */
-          showOverlay("Phiên đăng nhập Google đã hết hạn. Cô đăng nhập lại để tiếp tục đồng bộ dữ liệu lên Drive.");
+          /* Chưa vào trang thì hiện màn hình đăng nhập; đã vào trong trang
+             thì showOverlay tự chuyển thành dòng báo ở thanh tài khoản,
+             không che trang đang làm việc. Dữ liệu trên máy giữ nguyên. */
+          showOverlay("Phiên đăng nhập Google đã hết hạn — dữ liệu trên máy này vẫn còn nguyên. Cô bấm Đăng nhập bằng Google để tiếp tục đồng bộ lên Drive.");
         }
         function driveFindSharedFile() {
           /* File chung: tìm theo tên trên toàn Drive của tài khoản đang đăng
@@ -9645,16 +9770,22 @@
             checkSharedUpdates(true);
           });
         }
-        if (localOnlyBtn) {
-          localOnlyBtn.addEventListener("click", function () {
-            enteredLocalOnly = true;
-            hideOverlay();
-            renderAuthBar();
-          });
+        function enterLocalOnly() {
+          enteredLocalOnly = true;
+          window.__chiboLocalOnly = true;
+          hideOverlay();
+          renderAuthBar();
         }
+        /* Lối vào sớm ở đầu trang gọi hàm này khi mã đăng nhập đã sẵn sàng;
+           bấm trước lúc mã này chạy xong thì cờ __chiboLocalOnly được đọc
+           ngay bên dưới để vào thẳng trang, không kẹt ở màn hình đăng nhập. */
+        window.__chiboEnterLocalOnly = enterLocalOnly;
+        if (localOnlyBtn) localOnlyBtn.addEventListener("click", enterLocalOnly);
         /* Mở file .html trên máy (file://): bỏ qua màn hình đăng nhập, vào thẳng
            trang như cũ — thanh tài khoản chỉ ghi chú dữ liệu lưu trên máy. */
         renderAuthBar();
+        if (window.__chiboLocalOnly) enterLocalOnly();
+        window.__chiboLoginReady = true;
         if (isWeb) {
           /* Thư viện Google không tải được (mất mạng) thì báo rõ trên màn hình
              đăng nhập và vẫn còn lối “Dùng dữ liệu trên máy này” để vào trang. */
