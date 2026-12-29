@@ -409,47 +409,49 @@
       .doc.doc-a4 .dots{border-bottom:none}
       .doc.doc-a4 .sign-space{height:74px}
       .doc.doc-a4 h4.doc-title{margin:20px 0 4px}
-      /* Bảng đề nghị thanh toán C41-HD — A4 ĐỨNG đúng như ảnh mẫu cô gửi:
-         tờ giấy tỉ lệ 210 × 297, khung viền chạy quanh gần hết trang (cách mép
-         giấy khoảng 3,5mm), nội dung nằm ở nửa trên, nửa dưới để trống trong
-         khung như ảnh. Mọi cỡ chữ / chiều cao hàng đo theo tỉ lệ ảnh gốc
-         (thân chữ khoảng 11pt trên khổ A4, hàng thường 13,5pt, dòng chi
-         39,5pt, dòng Cộng 21,5pt, khoảng ký 76pt) và quy ra đơn vị cqw theo
-         bề ngang tờ giấy nên bản xem trước thu nhỏ trên điện thoại vẫn giữ
-         nguyên tỉ lệ A4 đứng, không vỡ hàng. Lưới 8 cột đặt các mốc đúng ảnh:
-         bảng STT 8% / Nội dung chi tới 72,2% / Số tiền tới 86,3% / Ghi chú;
-         “Từ ngày” và dòng “Tân Long, ngày…” bắt đầu ở 52,9%; khối Mẫu số canh
-         giữa nửa phải; Ngày/Số canh giữa trang; 4 cột ký tâm ở khoảng
-         12,5 / 37,5 / 62 / 87%. KHÔNG tự động xuống dòng: mọi hàng đều
-         white-space:nowrap + overflow:hidden, chiều cao cố định — nội dung
-         dài bị cắt ở mép ô, không đẩy hàng xuống. */
+      /* Bảng đề nghị thanh toán C41-HD — A4 ĐỨNG một trang, canh đều:
+         lề trên / dưới / trái / phải đều 1cm tới khung viền quanh trang
+         (khung 190 × 277mm), đệm trong khung trên 12mm, trái / phải 10mm
+         nên cột nội dung rộng đúng 170mm, mép trái và mép phải nội dung
+         cách mép giấy đều 20mm. Thân chữ 11pt, hàng thường 13,5pt, dòng
+         chi 39,5pt, dòng Cộng 21,5pt, khoảng ký 76pt, quy ra cqw theo bề
+         ngang tờ giấy (1cqw = 2,1mm) nên xem trước trên điện thoại giữ
+         nguyên tỉ lệ. Bố cục chia theo từng bảng riêng cùng bề ngang
+         170mm như bản Word / Excel: đầu trang hai nửa 85 + 85mm (Đơn vị /
+         Mã số QHNS trái, Mẫu số và dòng Thông tư canh giữa nửa phải);
+         Ngày / Số canh giữa trang, Nợ / Có phía phải; Địa điểm 100mm
+         cùng hàng với Từ ngày – đến ngày 70mm; bảng chi STT 14 / Nội
+         dung chi 94 / Số tiền 31 / Ghi chú 31mm; Tân Long ở nửa phải;
+         khối ký 4 cột bằng nhau 42,5mm. Nội dung dài tự xuống dòng trong
+         ô (không nowrap, không cắt chữ ở mép phải), hàng tự cao thêm. */
       .doc.doc-c41x{
         container-type:inline-size;
         width:min(210mm,100%);aspect-ratio:210/297;
-        margin:10px auto 0;padding:1.68%;
-        font-size:11pt;line-height:1.15;color:#000;background:#fff;
+        margin:10px auto 0;padding:4.76%;
+        font-size:11pt;line-height:1.227;color:#000;background:#fff;
       }
-      /* Cỡ chữ cqw đặt trên khung trong (phần tử con của container tờ giấy)
-         để luôn tỉ lệ theo bề ngang tờ A4, không theo màn hình */
-      .doc-c41x .c41x-frame{border:1pt solid #000;height:100%;box-sizing:border-box;padding:9.04% 10.09% 0 8.52%;font-size:11pt;font-size:1.85cqw}
+      /* Đệm khung tính theo bề ngang vùng chứa (190mm): trên 6,32% = 12mm,
+         trái / phải 5,26% = 10mm. Cỡ chữ cqw theo tờ giấy 210mm. */
+      .doc-c41x .c41x-frame{border:1pt solid #000;height:100%;box-sizing:border-box;padding:6.32% 5.26% 0;font-size:11pt;font-size:1.85cqw;line-height:1.227}
+      .doc-c41x .c41x-frame p{margin:0;min-height:13.5pt;min-height:2.27cqw}
+      .doc-c41x p.c41x-title{margin-top:12pt;margin-top:2.02cqw;text-align:center;font-weight:700;text-transform:uppercase}
+      .doc-c41x p.c41x-after{margin-top:4pt;margin-top:.67cqw}
       table.c41x-t{width:100%;border-collapse:collapse;table-layout:fixed}
-      table.c41x-t td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0;vertical-align:top;height:13.5pt;height:2.27cqw;border-bottom:none}
+      table.c41x-t td{padding:0;vertical-align:top;height:13.5pt;height:2.27cqw}
       table.c41x-t td.mau{text-align:center;font-weight:700}
       table.c41x-t td.tt{text-align:center;font-style:italic;font-size:10pt;font-size:1.68cqw}
-      table.c41x-t td.title{text-align:center;font-weight:700;text-transform:uppercase}
       table.c41x-t td.it{font-style:italic}
       table.c41x-t td.itc{font-style:italic;text-align:center}
+      table.c41x-t td.c41x-no{padding-left:12mm;padding-left:5.71cqw}
+      table.c41x-data{margin-top:10pt;margin-top:1.68cqw}
       table.c41x-t td.bt{border:1pt solid #000;text-align:center;font-weight:700;vertical-align:middle;padding:0 .5cqw}
       table.c41x-t td.bc{border:1pt solid #000;vertical-align:middle;padding:0 .5cqw}
-      table.c41x-t td.bc-c{border:1pt solid #000;text-align:center;vertical-align:middle}
+      table.c41x-t td.bc-c{border:1pt solid #000;text-align:center;vertical-align:middle;padding:0 .5cqw}
       table.c41x-t td.bc-n{border:1pt solid #000;text-align:right;vertical-align:middle;padding:0 .5cqw;font-variant-numeric:tabular-nums}
-      table.c41x-t tr.hb12 td{height:12pt;height:2.02cqw}
-      table.c41x-t tr.hb10 td{height:10pt;height:1.68cqw}
-      table.c41x-t tr.hb4 td{height:4pt;height:.67cqw}
-      table.c41x-t tr.hb17 td{height:17pt;height:2.86cqw}
       table.c41x-t tr.hdata td{height:39.5pt;height:6.64cqw}
       table.c41x-t tr.hcong td{height:21.5pt;height:3.61cqw}
       table.c41x-t tr.hspace td{height:76pt;height:12.77cqw}
+      table.c41x-tanlong{margin-top:17pt;margin-top:2.86cqw}
       table.c41x-t td.sign{text-align:center;font-weight:700}
       table.c41x-t td.sname{text-align:center;font-weight:700}
 
@@ -622,6 +624,17 @@
       .pair-status{font-size:14px;font-weight:700;line-height:1.5}
       .pair-status.ok{color:var(--green)}
       .pair-status.warn{color:#8c1d1d}
+      /* Thanh rà soát toàn bộ dữ liệu: hiện ở Tổng quan (và ở Chứng từ khi
+         có cảnh báo) sau khi trang tự chỉnh dữ liệu cho nhất quán; chỗ nào
+         mâu thuẫn không tự quyết được thì liệt kê rõ để cô quyết, trang
+         không tự sửa số tiền, không tự xóa chứng từ/dòng sổ của cô */
+      .data-health{
+        margin-top:18px;border:1px solid #bcd8c2;border-radius:14px;background:#f2fbf4;
+        padding:14px 18px;font-size:14.5px;line-height:1.55;color:var(--ink);
+      }
+      .data-health.warn{border-color:#e3b3b3;background:#fdf3f3}
+      .data-health ul{margin:8px 0 0;padding-left:20px}
+      .data-health li{margin-top:4px}
       .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
       .chip{
         border:1px solid var(--line);background:var(--surface);color:var(--ink);
@@ -1182,12 +1195,13 @@
         #print-sheet .doc.doc-c16 .sign-row{margin-top:14px}
         #print-sheet .doc.doc-c16 table.dt th,#print-sheet .doc.doc-c16 table.dt td{padding:3px 5px}
         /* Bảng đề nghị thanh toán C41-HD in A4 ĐỨNG đúng một trang qua
-           @page a4-doc (lề trang 0): tờ in đúng 210 × 297mm, đệm 3,5mm quanh
-           khung viền như ảnh mẫu; cỡ chữ và chiều cao hàng theo cqw của bề
-           ngang 210mm nên khớp bản xem trước. */
+           @page a4-doc (lề trang 0): tờ in đúng 210 × 297mm, đệm 10mm
+           (1cm) cả bốn phía tới khung viền — lề trên / dưới 1cm như bản
+           Word / Excel; cỡ chữ và chiều cao hàng theo cqw của bề ngang
+           210mm nên khớp bản xem trước, không cắt mép phải. */
         #print-sheet .doc.doc-c41x{
           page:a4-doc;width:210mm;height:297mm;max-height:297mm;overflow:hidden;
-          padding:3.5mm;font-size:11pt;line-height:1.15;
+          padding:10mm;font-size:11pt;line-height:1.227;
         }
         #print-sheet .doc.doc-c41x p{margin:0!important}
         /* Báo cáo thu – chi in khổ A4 dọc qua trang riêng @page baocao (lề trang 0) nên bản in
@@ -1416,6 +1430,8 @@
             </div>
           </div>
 
+          <div class="data-health" id="data-health" role="status" aria-label="Kết quả rà soát toàn bộ dữ liệu" style="display:none"></div>
+
           <div class="card">
             <div class="card-head">
               <h2 id="ov-dc-title">Đóng đảng phí tháng 11/2026 trên Cổng</h2>
@@ -1584,7 +1600,7 @@
               <li>Mỗi lần thu hoặc chi tiền mặt đều ghi ngay một dòng, kèm số Phiếu thu / Phiếu chi tương ứng.</li>
               <li>Cột Tồn là số tiền mặt Thủ quỹ đang giữ sau giao dịch đó; cuối tháng đối chiếu số tồn với tiền mặt thực tế.</li>
               <li>Chỉ ghi khoản chi đã có Giấy đề nghị chi được Bí thư duyệt và Phiếu chi kèm theo.</li>
-              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Mỗi Giấy đề nghị chi đi với đúng một Phiếu chi liên kết cùng số, cùng ngày; sửa số, ngày hoặc số tiền ở chứng từ thì dòng sổ này cập nhật đúng số Phiếu, ngày và số tiền mới, không sinh dòng trùng. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ; các ô khác cô sửa tay trong sổ vẫn được giữ nguyên khi sổ đồng bộ lại từ chứng từ.</li>
+              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Mỗi Giấy đề nghị chi đi với đúng một Phiếu chi liên kết cùng số, cùng ngày, số thứ tự theo ngày tăng dần (ngày trước số trước, ngày sau số sau); sửa ngày hoặc số tiền ở chứng từ thì số thứ tự tự sắp xếp lại theo ngày và dòng sổ này cập nhật đúng số Phiếu mới, ngày và số tiền mới, không sinh dòng trùng. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ; các ô khác cô sửa tay trong sổ vẫn được giữ nguyên khi sổ đồng bộ lại từ chứng từ.</li>
               <li>In hoặc xuất file: nút In, Tải Word và Tải Excel đều chỉ xuất đúng tháng đang chọn, mỗi tháng một file riêng, tên file ghi rõ tháng năm (ví dụ So-quy-tien-mat-thang-11-2026) để dễ in, dễ lưu. Cần sổ giấy để điền tay cũng chọn tháng rồi bấm nút xuất Excel Sổ quỹ S11-H ở dưới.</li>
             </ul>
           </div>
@@ -1651,7 +1667,7 @@
               <li>Thu đảng phí tự hiện theo từng tháng đã lưu ở mục Đối chiếu Cổng: mỗi tháng một dòng “Thu đảng phí tháng …” với số tiền Chi bộ giữ lại của tháng đó, xếp đúng thứ tự thời gian trong sổ; tháng chưa lưu số liệu thì không có dòng thu của tháng đó.</li>
               <li>Mỗi khoản chi ghi kèm số Phiếu chi và khoản chi theo bảng Tra cứu khoản chi để cuối kỳ lập báo cáo.</li>
               <li>Khoản chi vượt định mức của Quy chế chỉ ghi khi đã có ý kiến đồng ý của Bí thư trên Giấy đề nghị chi.</li>
-              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Mỗi Giấy đề nghị chi đi với đúng một Phiếu chi liên kết cùng số, cùng ngày; sửa số, ngày hoặc số tiền ở chứng từ thì dòng sổ này cập nhật đúng số Phiếu, ngày và số tiền mới, không sinh dòng trùng. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ; các ô khác cô sửa tay trong sổ vẫn được giữ nguyên khi sổ đồng bộ lại từ chứng từ.</li>
+              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Mỗi Giấy đề nghị chi đi với đúng một Phiếu chi liên kết cùng số, cùng ngày, số thứ tự theo ngày tăng dần (ngày trước số trước, ngày sau số sau); sửa ngày hoặc số tiền ở chứng từ thì số thứ tự tự sắp xếp lại theo ngày và dòng sổ này cập nhật đúng số Phiếu mới, ngày và số tiền mới, không sinh dòng trùng. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ; các ô khác cô sửa tay trong sổ vẫn được giữ nguyên khi sổ đồng bộ lại từ chứng từ.</li>
               <li>Cần sổ giấy để điền tay: bấm nút “Xuất Excel Sổ thu – chi S01-TCĐ (A4 ngang)” ở dưới để tải file Excel đúng mẫu Sổ thu, chi tài chính S01-TCĐ, in ra rồi ghi tay.</li>
             </ul>
           </div>
@@ -1802,6 +1818,7 @@
           </div>
 
           <div class="pair-counts" id="ct-pair-counts" role="status" aria-label="Tổng số Giấy đề nghị chi và Phiếu chi"></div>
+          <div class="data-health warn" id="ct-data-health" role="alert" aria-label="Cảnh báo dữ liệu chưa nhất quán" style="display:none"></div>
 
           <div id="ct-form-wrap"></div>
           <div id="c41hd-wrap"></div>
@@ -2511,10 +2528,10 @@
               "Người đề nghị là người trực tiếp phụ trách việc cần chi (Thủ quỹ, Kế toán hoặc Chi ủy viên được phân công việc đó) — ghi họ tên và chức vụ.",
               "Chọn đúng khoản chi để trang đối chiếu với định mức Quy chế; số tiền vượt định mức phải có ý kiến đồng ý của Bí thư mới được chi (Điều 8).",
               "Phần duyệt ở cuối form chỉ điền khi đã có ý kiến thật của Kế toán và Bí thư; chưa duyệt thì để trống.",
-              "Mỗi Giấy đề nghị chi đi với đúng một Phiếu chi liên kết CÙNG SỐ, CÙNG NGÀY (ví dụ ĐN-10/2026 đi với PC-10/2026): lưu Giấy xong, trang tự tạo sẵn Phiếu chi liên kết, điền sẵn ngày, người nhận, nội dung chi, khoản chi, số tiền, chứng từ gốc kèm theo đúng như giấy đề nghị — tổng số Giấy và tổng số Phiếu luôn bằng nhau. Sửa số hoặc ngày của Giấy thì Phiếu liên kết tự đổi theo cho giống; sửa số hoặc ngày của Phiếu chi thì Giấy liên kết cũng tự theo. Sửa lại Giấy bao nhiêu lần cũng chỉ cập nhật đúng Phiếu liên kết đó, không tạo thêm phiếu mới."
+              "Mỗi Giấy đề nghị chi đi với đúng một Phiếu chi liên kết CÙNG SỐ, CÙNG NGÀY (ví dụ ĐN-10/2026 đi với PC-10/2026): lưu Giấy xong, trang tự tạo sẵn Phiếu chi liên kết, điền sẵn ngày, người nhận, nội dung chi, khoản chi, số tiền, chứng từ gốc kèm theo đúng như giấy đề nghị — tổng số Giấy và tổng số Phiếu luôn bằng nhau. Số thứ tự cấp theo thứ tự ngày chứng từ trong năm: ngày trước số trước, ngày sau số sau, cùng ngày thì theo thứ tự lập; lập chứng từ ngày sớm hơn hoặc sửa ngày thì trang tự đánh số lại toàn bộ cặp Giấy – Phiếu cho đúng thứ tự ngày, dòng ở hai sổ tự cập nhật số Phiếu chi mới. Sửa lại Giấy bao nhiêu lần cũng chỉ cập nhật đúng Phiếu liên kết đó, không tạo thêm phiếu mới."
             ],
             fields: [
-              { k: "so", label: "Số Giấy đề nghị chi", hint: "Trang tự cấp số tiếp theo, ví dụ ĐN-10/2026 đi với Phiếu chi PC-10/2026 cùng số, cùng ngày. Cô sửa số Giấy thì Phiếu chi liên kết tự đổi số theo cho giống." },
+              { k: "so", label: "Số Giấy đề nghị chi", hint: "Trang tự cấp số theo thứ tự ngày trong năm (ngày trước số trước, ngày sau số sau), ví dụ ĐN-10/2026 đi với Phiếu chi PC-10/2026 cùng số, cùng ngày. Cô chọn/sửa ngày thì số tự sắp xếp lại theo ngày cho khoa học." },
               { k: "ngay", label: "Ngày lập", type: "date", req: 1 },
               { k: "nguoi", label: "Người đề nghị", req: 1, hint: "Người trực tiếp phụ trách việc cần chi: Thủ quỹ, Kế toán hoặc Chi ủy viên được phân công." },
               { k: "chucvu", label: "Chức vụ", hint: "Ví dụ: Thủ quỹ Chi bộ, Kế toán Chi bộ, Chi ủy viên." },
@@ -2537,14 +2554,14 @@
           },
           phieuchi: {
             guide: [
-              "Phiếu chi chỉ lập sau khi Giấy đề nghị chi đã được Bí thư duyệt. Mỗi Phiếu chi đi với đúng một Giấy đề nghị chi liên kết CÙNG SỐ, CÙNG NGÀY (ví dụ PC-10/2026 đi với ĐN-10/2026) — tổng số Phiếu và tổng số Giấy luôn bằng nhau.",
+              "Phiếu chi chỉ lập sau khi Giấy đề nghị chi đã được Bí thư duyệt. Mỗi Phiếu chi đi với đúng một Giấy đề nghị chi liên kết CÙNG SỐ, CÙNG NGÀY (ví dụ PC-10/2026 đi với ĐN-10/2026) — tổng số Phiếu và tổng số Giấy luôn bằng nhau. Số thứ tự cấp theo thứ tự ngày chứng từ trong năm: ngày trước số trước, ngày sau số sau, cùng ngày thì theo thứ tự lập.",
               "Lập Phiếu chi mới ở đây, trang tự tạo Giấy đề nghị chi liên kết cùng số, cùng ngày, cùng nội dung, người nhận và số tiền. Giấy đã có sẵn thì bấm Sửa đúng Phiếu chi liên kết của giấy đó, không lập thêm phiếu mới cho cùng một khoản chi.",
-              "Sửa số hoặc ngày của Phiếu chi thì Giấy đề nghị liên kết tự đổi theo cho giống; sửa số hoặc ngày của Giấy thì Phiếu cũng tự theo.",
+              "Sửa ngày của Phiếu chi thì Giấy đề nghị liên kết tự đổi ngày theo cho giống và trang tự đánh số lại toàn bộ cặp Giấy – Phiếu theo thứ tự ngày; sửa ngày của Giấy thì Phiếu cũng tự theo như vậy.",
               "Sau khi chi, thu lại chứng từ gốc (hóa đơn, giấy biên nhận…); nếu chưa thu đủ, chọn “Chưa đủ chứng từ gốc” để Sổ theo dõi chứng từ chi nhắc số tiền còn thiếu.",
               "Số tiền trên Phiếu chi phải khớp số tiền thực chi và chứng từ gốc kèm theo."
             ],
             fields: [
-              { k: "so", label: "Số Phiếu chi", hint: "Trang tự cấp số tiếp theo, ví dụ PC-10/2026 đi với Giấy đề nghị ĐN-10/2026 cùng số, cùng ngày. Cô sửa số Phiếu thì Giấy liên kết tự đổi số theo cho giống." },
+              { k: "so", label: "Số Phiếu chi", hint: "Trang tự cấp số theo thứ tự ngày trong năm (ngày trước số trước, ngày sau số sau), ví dụ PC-10/2026 đi với Giấy đề nghị ĐN-10/2026 cùng số, cùng ngày. Cô chọn/sửa ngày thì số tự sắp xếp lại theo ngày cho khoa học." },
               { k: "maqhns", label: "Mã QHNS", hint: "Mã quan hệ ngân sách của đơn vị theo mẫu C41-BB — chưa có thì để trống." },
               { k: "quyenso", label: "Quyển số", hint: "Số quyển phiếu chi đang dùng theo mẫu C41-BB — chưa có thì để trống." },
               { k: "notk", label: "Nợ", hint: "Tài khoản ghi Nợ theo mẫu C41-BB — chưa hạch toán thì để trống." },
@@ -2745,10 +2762,12 @@
           if (pv) pv.innerHTML = "";
           c41Doc = null;
           var vals = doc ? doc.data : {};
-          /* Lập mới Giấy đề nghị chi / Phiếu chi: trang tự cấp số tiếp theo
-             trong năm (tính cả số Giấy lẫn số Phiếu đã có để không trùng),
-             ví dụ ĐN-10/2026 đi với PC-10/2026 — chứng từ liên kết còn lại
-             được tạo cùng số, cùng ngày khi bấm Lưu. */
+          /* Lập mới Giấy đề nghị chi / Phiếu chi: trang tự cấp số theo thứ
+             tự ngày chứng từ trong năm (ngày trước số trước, ngày sau số
+             sau), ví dụ ĐN-10/2026 đi với PC-10/2026 — chứng từ liên kết
+             còn lại được tạo cùng số, cùng ngày khi bấm Lưu. Chưa chọn
+             ngày thì hiện tạm số tiếp theo; chọn ngày xong ô số tự đổi
+             đúng vị trí của ngày đó (xem previewPairSo ở dưới). */
           if (!doc && (type === "denghi" || type === "phieuchi")) {
             var autoNum = nextPairNum(new Date().getFullYear());
             vals = { so: formatSoCt(type === "denghi" ? "ĐN" : "PC", autoNum, new Date().getFullYear()) };
@@ -2859,22 +2878,30 @@
           }
           refreshMoney();
 
-          if (!doc && (type === "denghi" || type === "phieuchi")) {
+          /* Số Giấy đề nghị / Phiếu chi tự theo ngày: chọn hoặc sửa ngày
+             thì ô số hiện đúng số thứ tự của ngày đó trong năm (ngày trước
+             số trước, ngày sau số sau, cùng ngày theo thứ tự lập — chứng
+             từ mới lập xếp sau các chứng từ cùng ngày đã có). Khi bấm Lưu,
+             toàn bộ cặp Giấy – Phiếu được đánh số lại theo ngày nên số
+             hiện ở đây là số cuối cùng của cặp này. */
+          if (type === "denghi" || type === "phieuchi") {
             var soInpAuto = form.querySelector('[data-k="so"]');
             var ngayInpAuto = form.querySelector('[data-k="ngay"]');
             var cancuInpAuto = form.querySelector('[data-k="cancu"]');
-            var autoSoVal = soInpAuto ? soInpAuto.value : "";
+            var pairDnIdAuto = doc ? (type === "denghi" ? doc.id : ((dnForPc(doc) || {}).id || "")) : "";
+            var pairSeqAuto = doc ? (Number(doc._pairSeq) || (soPartsCt(doc.data.so, doc.data.ngay) || {}).num || 0) : Infinity;
+            var previewPairSo = function () {
+              if (!soInpAuto || !ngayInpAuto) return;
+              var ngayVal = String(ngayInpAuto.value || "");
+              if (!/^\d{4}-\d{2}-\d{2}$/.test(ngayVal)) return;
+              var yy = parseInt(ngayVal.slice(0, 4), 10);
+              var rank = pairRankForDate(ngayVal, pairDnIdAuto, pairSeqAuto);
+              soInpAuto.value = formatSoCt(type === "denghi" ? "ĐN" : "PC", rank, yy);
+              if (cancuInpAuto) cancuInpAuto.value = formatSoCt("ĐN", rank, yy);
+            };
             if (ngayInpAuto && soInpAuto) {
-              ngayInpAuto.addEventListener("change", function () {
-                var yy = parseInt(String(ngayInpAuto.value || "").slice(0, 4), 10);
-                if (!yy || soInpAuto.value !== autoSoVal) return;
-                autoSoVal = nextPairSo(type === "denghi" ? "ĐN" : "PC", yy);
-                soInpAuto.value = autoSoVal;
-                if (cancuInpAuto) {
-                  var pp = soPartsCt(autoSoVal, ngayInpAuto.value);
-                  if (pp) cancuInpAuto.value = formatSoCt("ĐN", pp.num, pp.year);
-                }
-              });
+              ngayInpAuto.addEventListener("change", previewPairSo);
+              ngayInpAuto.addEventListener("input", previewPairSo);
             }
             if (type === "phieuchi" && soInpAuto && cancuInpAuto) {
               soInpAuto.addEventListener("input", function () {
@@ -2992,10 +3019,12 @@
               }
             }
           }
-          /* Số Giấy đề nghị / Phiếu chi: trang tự cấp khi lập mới và chuẩn
-             hóa dạng ĐN-10/2026 / PC-10/2026. Cô xóa trắng ô số khi sửa thì
-             giữ số cũ; lập mới mà xóa trắng thì cấp số tiếp theo. Số của
-             chứng từ liên kết còn lại tự đổi theo cho cùng số khi lưu. */
+          /* Số Giấy đề nghị / Phiếu chi: chuẩn hóa dạng ĐN-10/2026 /
+             PC-10/2026 ở bước này; số cuối cùng do bước đánh số lại theo
+             thứ tự ngày trong năm quyết định khi lưu xong (ngày trước số
+             trước, ngày sau số sau) — cả cặp Giấy – Phiếu cùng một số.
+             Cô xóa trắng ô số khi sửa thì giữ số cũ làm căn cứ tạm; lập
+             mới mà xóa trắng thì cấp số tiếp theo làm căn cứ tạm. */
           if (type === "denghi" || type === "phieuchi") {
             var soPrefix = type === "denghi" ? "ĐN" : "PC";
             var ngayYear = /^\d{4}-/.test(String(data.ngay || "")) ? parseInt(String(data.ngay).slice(0, 4), 10) : new Date().getFullYear();
@@ -3020,11 +3049,23 @@
             for (var i = 0; i < docs.length; i++) {
               if (docs[i].id === editingId) {
                 try { prevDoc = JSON.parse(JSON.stringify(docs[i])); } catch (e) { prevDoc = null; }
-                docs[i].data = data; saved = docs[i]; break;
+                docs[i].data = data; saved = docs[i];
+                if ((type === "denghi" || type === "phieuchi") && !saved._pairSeq) {
+                  var oldSeqParts = prevDoc ? soPartsCt(prevDoc.data.so, prevDoc.data.ngay) : null;
+                  saved._pairSeq = oldSeqParts ? oldSeqParts.num : nextPairSeq();
+                }
+                break;
               }
             }
           } else {
-            saved = { id: "ct" + Date.now().toString(36), type: type, data: data };
+            /* Mã chứng từ phải duy nhất tuyệt đối (kèm phần ngẫu nhiên):
+               hai chứng từ lập cùng một mili-giây mà trùng mã thì liên
+               kết cặp Giấy – Phiếu sẽ ghép nhầm một Phiếu cho nhiều Giấy */
+            saved = { id: "ct" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), type: type, data: data };
+            /* Thứ tự lập của cặp mới: lớn hơn mọi cặp đã có để chứng từ
+               cùng ngày xếp sau chứng từ lập trước; số thứ tự cuối cùng
+               vẫn theo ngày (đánh số lại khi lưu xong). */
+            if (type === "denghi" || type === "phieuchi") saved._pairSeq = nextPairSeq();
             docs.unshift(saved);
           }
           persist();
@@ -3037,7 +3078,10 @@
              đổi số/ngày theo Phiếu. Lập mới một bên thì trang tạo bên còn
              lại cùng số, cùng ngày, cùng nội dung, người nhận, số tiền để
              tổng số Giấy và tổng số Phiếu luôn bằng nhau. Sau đó rà soát
-             toàn bộ cặp còn thiếu (ensureDnPcPairs) cho dữ liệu cũ. */
+             toàn bộ cặp còn thiếu và ĐÁNH SỐ LẠI toàn bộ cặp theo thứ tự
+             ngày trong năm (ensureDnPcPairs) — lập chứng từ ngày sớm hơn
+             hay sửa ngày thì số của các cặp liên quan tự sắp xếp lại cho
+             khoa học, không trùng số, không tạo chứng từ trùng. */
           if (type === "denghi" && saved) {
             syncAutoPcFromDn(saved);
             ensureDnPcPairs();
@@ -3077,12 +3121,20 @@
            sổ mới. (Lỗi cũ: quét tạo phiếu theo Căn cứ trước khi cập nhật
            phiếu liên kết, đổi số Giấy là sinh thêm phiếu trùng số PC tiếp
            theo.)
-           Đồng bộ số/ngày hai chiều: sửa Giấy thì Phiếu đổi số/ngày theo
-           Giấy; sửa Phiếu thì Giấy đổi số/ngày theo Phiếu. Dữ liệu cũ khi mở
-           trang: số Giấy đồng bộ theo số Phiếu, ngày Phiếu đồng bộ theo
-           ngày Giấy; Giấy chưa có Phiếu hoặc Phiếu chưa có Giấy thì tự bổ
-           sung bên còn thiếu đúng số, ngày, nội dung, người nhận, số tiền
-           từ chứng từ đã có — không tạo trùng, không xóa chứng từ gốc.
+           Đồng bộ ngày hai chiều: sửa Giấy thì Phiếu đổi ngày theo Giấy;
+           sửa Phiếu thì Giấy đổi ngày theo Phiếu. Số thứ tự của cả hai bên
+           cấp theo thứ tự ngày chứng từ trong năm (ngày trước số trước,
+           ngày sau số sau, cùng ngày theo thứ tự lập — _pairSeq): mỗi lần
+           mở trang, nạp dữ liệu đồng bộ, lập mới, sửa ngày hay xóa chứng
+           từ, toàn bộ cặp được đánh số lại đồng thời cả Giấy đề nghị và
+           Phiếu chi theo ngày tăng dần (renumberDnPcPairsByDate), giữ
+           nguyên ngày, nội dung, người nhận, số tiền; dòng Sổ quỹ và Sổ
+           thu – chi cập nhật số PC mới qua điểm móc sổ sách, tổng chi và
+           tồn không đổi. Dữ liệu cũ khi mở trang: ngày Phiếu đồng bộ theo
+           ngày Giấy rồi đánh số lại theo ngày; Giấy chưa có Phiếu hoặc
+           Phiếu chưa có Giấy thì tự bổ sung bên còn thiếu đúng ngày, nội
+           dung, người nhận, số tiền từ chứng từ đã có — không tạo trùng,
+           không xóa chứng từ gốc.
            Phiếu trùng đã lỡ phát sinh từ trước (một Giấy có thêm Phiếu thứ
            hai cùng liên kết) được giữ nguyên để cô tự xóa phiếu trùng; trang
            không tự tạo thêm Giấy cho phiếu trùng đó và thanh tổng số ở mục
@@ -3129,6 +3181,42 @@
           return formatSoCt(prefix, nextPairNum(year), year);
         }
         function nextPcSo(year) { return nextPairSo("PC", year); }
+        /* Thứ tự lập của cặp mới: lớn hơn thứ tự lập và số thứ tự của mọi
+           cặp đã có, để chứng từ cùng ngày luôn xếp sau chứng từ lập
+           trước khi đánh số lại theo ngày. */
+        function nextPairSeq() {
+          var max = 0;
+          docs.forEach(function (d) {
+            if (d.type !== "denghi" && d.type !== "phieuchi") return;
+            var sv = Number(d._pairSeq) || 0;
+            var pp = soPartsCt(d.data && d.data.so, d.data && d.data.ngay);
+            if (pp && pp.num > sv) sv = pp.num;
+            if (sv > max) max = sv;
+          });
+          return max + 1;
+        }
+        /* Số thứ tự một cặp sẽ nhận nếu ngày chứng từ là `ngay`: đếm các
+           cặp cùng năm có ngày sớm hơn, cộng các cặp cùng ngày lập trước
+           (selfSeq là thứ tự lập của chính cặp; cặp mới lập truyền
+           Infinity để xếp sau mọi cặp cùng ngày đã có), rồi cộng 1.
+           excludeDnId là id Giấy của chính cặp đang sửa (không tự đếm). */
+        function pairRankForDate(ngay, excludeDnId, selfSeq) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(String(ngay || ""))) return nextPairNum(new Date().getFullYear());
+          var year = parseInt(String(ngay).slice(0, 4), 10);
+          var rank = 1;
+          docs.forEach(function (d) {
+            if (d.type !== "denghi" || d.id === excludeDnId) return;
+            var dNgay = String((d.data && d.data.ngay) || "");
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dNgay)) return;
+            if (parseInt(dNgay.slice(0, 4), 10) !== year) return;
+            if (dNgay < ngay) rank += 1;
+            else if (dNgay === ngay) {
+              var dSeq = Number(d._pairSeq) || (soPartsCt(d.data.so, d.data.ngay) || {}).num || 0;
+              if (dSeq < selfSeq) rank += 1;
+            }
+          });
+          return rank;
+        }
         /* Mọi Phiếu chi đang liên kết với một Giấy (phiếu chính + phiếu
            trùng lỡ phát sinh nếu có), xếp số nhỏ trước — phiếu gốc luôn là
            phiếu số nhỏ hơn phiếu trùng tạo sau. */
@@ -3151,6 +3239,10 @@
           pc._pairId = dn.id;
           dn._linkedPcId = pc.id;
           dn._pairId = dn.id;
+          /* Hai bên cùng một thứ tự lập của cặp (dùng để xếp chứng từ
+             cùng ngày khi đánh số lại theo ngày) */
+          var seqPair = Number(dn._pairSeq) || Number(pc._pairSeq) || 0;
+          if (seqPair) { dn._pairSeq = seqPair; pc._pairSeq = seqPair; }
           if (dn._noAutoPc) delete dn._noAutoPc;
         }
         /* Phiếu chính của một Giấy: ưu tiên liên kết bền theo id; dữ liệu cũ
@@ -3363,14 +3455,90 @@
           syncPairNumberDate(dn, pc, "pc");
           return dn;
         }
+        /* Đánh số lại toàn bộ cặp Giấy đề nghị – Phiếu chi theo thứ tự
+           ngày chứng từ trong từng năm: ngày sớm hơn số nhỏ hơn, ngày
+           muộn hơn số lớn hơn, cùng ngày thì theo thứ tự lập (_pairSeq;
+           dữ liệu cũ chưa có _pairSeq thì lấy số thứ tự cũ làm thứ tự
+           lập, ví dụ hai khoản công tác phí cùng 17/12 giữ đúng thứ tự
+           PC-06 cũ trước PC-07 cũ). Mỗi cặp ĐN và PC nhận CÙNG một số
+           thứ tự, liên tục 01, 02, 03… trong năm, không trùng, không
+           nhảy số; ngày hai bên lấy theo ngày Giấy (khi sửa Phiếu, ngày
+           Giấy đã được đồng bộ theo Phiếu trước bước này). Chỉ đổi số
+           (và ô Căn cứ / Thủ quỹ: số Phiếu chi đi kèm số) — giữ nguyên
+           ngày, nội dung, người nhận, số tiền của từng chứng từ. Dòng
+           Sổ quỹ / Sổ thu – chi cập nhật số PC mới qua điểm móc sổ sách
+           sau bước này nên tổng chi và tồn không đổi. */
+        function renumberDnPcPairsByDate(dnPrimary) {
+          var pairs = [];
+          Object.keys(dnPrimary).forEach(function (dnId) {
+            var dn = findDocById(dnId), pc = dnPrimary[dnId];
+            if (!dn || !pc) return;
+            if (!dn.data) dn.data = {};
+            if (!pc.data) pc.data = {};
+            var ngay = dn.data.ngay || pc.data.ngay || "";
+            if (ngay) { dn.data.ngay = ngay; pc.data.ngay = ngay; }
+            var dp = soPartsCt(dn.data.so, dn.data.ngay);
+            var pp = soPartsCt(pc.data.so, pc.data.ngay);
+            var seq = Number(dn._pairSeq) || Number(pc._pairSeq) || (pp ? pp.num : 0) || (dp ? dp.num : 0) || 0;
+            var year = /^\d{4}-/.test(String(ngay))
+              ? parseInt(String(ngay).slice(0, 4), 10)
+              : ((pp && pp.year) || (dp && dp.year) || new Date().getFullYear());
+            pairs.push({
+              dn: dn, pc: pc, ngay: String(ngay || ""), seq: seq, year: year,
+              oldNum: pp ? pp.num : (dp ? dp.num : 999999), idx: docs.indexOf(dn)
+            });
+          });
+          var byYear = {};
+          pairs.forEach(function (pr) {
+            if (!byYear[pr.year]) byYear[pr.year] = [];
+            byYear[pr.year].push(pr);
+          });
+          Object.keys(byYear).forEach(function (y) {
+            var list = byYear[y].sort(function (a, b) {
+              if (a.ngay && b.ngay && a.ngay !== b.ngay) return a.ngay < b.ngay ? -1 : 1;
+              if (a.ngay && !b.ngay) return -1;
+              if (!a.ngay && b.ngay) return 1;
+              if (a.seq !== b.seq) return a.seq - b.seq;
+              if (a.oldNum !== b.oldNum) return a.oldNum - b.oldNum;
+              return b.idx - a.idx;
+            });
+            list.forEach(function (pr, i) {
+              var num = i + 1;
+              if (!pr.seq) pr.seq = num;
+              pr.dn._pairSeq = pr.seq;
+              pr.pc._pairSeq = pr.seq;
+              pr.dn.data.so = formatSoCt("ĐN", num, pr.year);
+              pr.pc.data.so = formatSoCt("PC", num, pr.year);
+              pr.pc.data.cancu = pr.dn.data.so;
+              pr.dn.data.tqSoPhieu = pr.pc.data.so;
+              pairDnPc(pr.dn, pr.pc);
+            });
+          });
+          return pairs.length;
+        }
         /* Rà soát toàn bộ cặp Giấy – Phiếu (mở trang, nạp dữ liệu đồng bộ,
            sau mỗi lần lưu/xóa): gắn liên kết bền cho cặp cũ khớp theo Căn
-           cứ/cùng số, bổ sung bên còn thiếu cho Giấy/Phiếu mồ côi, đồng bộ
-           số Giấy theo số Phiếu và ngày Phiếu theo ngày Giấy. Không tạo
-           trùng, không xóa chứng từ gốc; mở trang nhiều lần kết quả như cũ.
+           cứ/cùng số, bổ sung bên còn thiếu cho Giấy/Phiếu mồ côi, rồi
+           đánh số lại đồng thời cả Giấy đề nghị và Phiếu chi theo thứ tự
+           ngày tăng dần trong năm. Không tạo trùng, không xóa chứng từ
+           gốc; mở trang nhiều lần kết quả như cũ (đánh số lại là ổn định).
            Trả về danh sách chứng từ vừa bổ sung. */
         function ensureDnPcPairs() {
           var created = [];
+          /* Mã chứng từ trùng nhau (dữ liệu cũ lập cùng mili-giây, nạp
+             đồng bộ/khôi phục sao lưu): chứng từ đầu tiên giữ mã cũ, các
+             chứng từ trùng phía sau được cấp mã mới duy nhất để liên kết
+             cặp Giấy – Phiếu không ghép nhầm một Phiếu cho nhiều Giấy;
+             cặp nào thiếu Phiếu/Giấy sau khi tách mã sẽ được bổ sung ở
+             các bước dưới, không xóa chứng từ gốc nào. */
+          var seenDocIds = {};
+          docs.forEach(function (d) {
+            if (!d.id || seenDocIds[d.id]) {
+              d.id = "ct" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+              if (d.type === "denghi") d._pairId = d.id;
+            }
+            seenDocIds[d.id] = true;
+          });
           docs.forEach(function (d) {
             if (!d.data) d.data = {};
             if (d._noAutoPc) delete d._noAutoPc;
@@ -3442,11 +3610,11 @@
             dnPrimary[dn.id] = pc;
             pcHasDn[pc.id] = dn;
           });
-          /* 6. Đồng bộ số/ngày từng cặp chính; phiếu trùng chỉ theo Căn cứ */
-          Object.keys(dnPrimary).forEach(function (dnId) {
-            var dn = findDocById(dnId), pc = dnPrimary[dnId];
-            if (dn && pc) syncPairNumberDate(dn, pc, "load");
-          });
+          /* 6. Đánh số lại toàn bộ cặp chính theo ngày tăng dần trong
+                năm (cả Giấy đề nghị và Phiếu chi cùng một số thứ tự);
+                phiếu trùng lỡ phát sinh chỉ cập nhật Căn cứ theo số
+                Giấy mới ở bước dưới, giữ nguyên để cô tự xóa */
+          renumberDnPcPairsByDate(dnPrimary);
           pcs.forEach(function (pc) {
             var dn = pcHasDn[pc.id];
             if (dn && dnPrimary[dn.id] && dnPrimary[dn.id].id !== pc.id) pc.data.cancu = dn.data.so;
@@ -3571,10 +3739,13 @@
           return "Người nộp: " + (dt.nguoiNop || "—");
         }
         /* Sắp xếp danh sách chứng từ theo thời gian tăng dần: tháng trước
-           trước, trong tháng ngày nào trước xếp trước; cùng ngày thì theo số
-           chứng từ tăng dần (ĐN-01 trước ĐN-02, PC-2 trước PC-10), rồi theo
-           loại chứng từ. Chứng từ chưa ghi ngày xếp cuối. Chỉ đổi thứ tự
-           hiển thị, không đổi dữ liệu đã lưu. */
+           trước, trong tháng ngày nào trước xếp trước; cùng ngày thì theo
+           số thứ tự tăng dần — cặp Giấy đề nghị / Phiếu chi xếp theo số
+           thứ tự của cặp (ĐN-08, PC-08, ĐN-09, PC-09), Giấy trước Phiếu
+           trong cùng một số — rồi theo loại chứng từ. Vì số thứ tự cấp
+           theo ngày nên danh sách Giấy đề nghị và danh sách Phiếu chi đều
+           hiện đúng thứ tự số tăng dần theo ngày. Chứng từ chưa ghi ngày
+           xếp cuối. Chỉ đổi thứ tự hiển thị, không đổi dữ liệu đã lưu. */
         function docDateKey(d) {
           var dt = (d && d.data) || {};
           var ngay = String(dt.ngay || "");
@@ -3620,6 +3791,15 @@
             if (ka && kb && ka !== kb) return ka < kb ? -1 : 1;
             if (ka && !kb) return -1;
             if (!ka && kb) return 1;
+            if ((a.d.type === "denghi" || a.d.type === "phieuchi") &&
+                (b.d.type === "denghi" || b.d.type === "phieuchi")) {
+              var paSort = soPartsCt(a.d.data.so, a.d.data.ngay);
+              var pbSort = soPartsCt(b.d.data.so, b.d.data.ngay);
+              if (paSort && pbSort) {
+                if (paSort.year !== pbSort.year) return paSort.year - pbSort.year;
+                if (paSort.num !== pbSort.num) return paSort.num - pbSort.num;
+              }
+            }
             var cs = compareDocSo(a.d, b.d);
             if (cs) return cs;
             var ta = DOC_TYPE_ORDER[a.d.type], tb = DOC_TYPE_ORDER[b.d.type];
@@ -3639,7 +3819,7 @@
             var pcCount = docs.filter(function (d) { return d.type === "phieuchi"; }).length;
             var pairStatus;
             if (dnCount === pcCount) {
-              pairStatus = '<span class="pair-status ok">Đủ cặp hai bên — mỗi Giấy đề nghị chi có đúng một Phiếu chi liên kết cùng số, cùng ngày.</span>';
+              pairStatus = '<span class="pair-status ok">Đủ cặp hai bên — mỗi Giấy đề nghị chi có đúng một Phiếu chi liên kết cùng số, cùng ngày; số thứ tự theo ngày tăng dần (ngày trước số trước, ngày sau số sau).</span>';
             } else if (pcCount > dnCount) {
               pairStatus = '<span class="pair-status warn">Chưa bằng nhau — thừa ' + (pcCount - dnCount) + ' Phiếu chi so với Giấy đề nghị chi, cô kiểm tra phiếu trùng giúp em.</span>';
             } else {
@@ -4164,14 +4344,30 @@
           }
           return esc(ln[1]);
         }
-        /* ---------- Word / Excel Phiếu thu C40-BB / Phiếu chi C41-BB ----------
-           Cùng bố cục và cùng chuỗi chấm VD với bản in, theo thông số file mẫu
-           gốc: A5 ngang 210 × 148mm, lề trên 3,5mm, phải 7,5mm, dưới 9,9mm,
-           trái 10mm; Times New Roman 12pt, tiêu đề 18pt (chi) / 16pt (thu),
-           khối ký 11pt; cột phải của đầu phiếu bắt đầu ở 69% bề ngang; hàng
-           chấm họ tên theo tab stop của file gốc (77,3mm / 140,3mm ở hàng 3
-           người, 145,8mm ở hàng 2 người). Ô chưa có giá trị in chuỗi chấm
-           nguyên văn của file mẫu; ô đã điền in giá trị, không chấm. */
+        /* ---------- Word Phiếu thu C40-BB / Phiếu chi C41-BB ----------
+           File Word tải về dựng y ảnh mẫu Phiếu chi PC-01/2026 cô chụp:
+           A5 ngang 210 × 148mm một trang, lề ít (trên 2,5mm, phải 7,5mm,
+           dưới 3mm, trái 10mm), cột nội dung rộng 192,5mm, Times New Roman
+           thân 12pt, tiêu đề PHIẾU CHI 18pt đậm (Phiếu thu 16pt), khối ký
+           11pt. Đầu phiếu ba cột cố định 69,3 / 57,8 / 65,4mm: trái Đơn vị
+           + Mã QHNS, giữa tiêu đề + Ngày tháng năm + Số canh giữa, phải
+           Quyển số + Nợ + Có. Mọi bảng khai bề rộng cột tuyệt đối (width px
+           + style pt trên col và ô, table-layout:fixed) để Word giữ đúng
+           cột, không tự giãn cắt mép phải; thân phiếu cho xuống dòng tự
+           nhiên, không khóa nowrap.
+           Ba chỗ cô chỉ sửa riêng: (1) “Mã QHNS:” và hàng chấm nằm cùng một
+           hàng: chấm dùng dấu chấm thường với số lượng tính vừa cột trái
+           (bản cũ dùng chuỗi dấu … mỗi dấu rộng hơn 4mm nên tổng dài vượt
+           cột, hàng chấm rớt xuống hàng riêng); Quyển số, Địa chỉ trống và
+           hai dòng Tỷ giá / Số tiền quy đổi cũng dùng số chấm vừa đúng bề
+           ngang còn lại, mép phải thẳng hàng, không chạy chấm, không lồng
+           bảng trong ô.
+           (2) Ngày tháng năm ở tiêu đề canh giữa cột giữa; ngày ở khối
+           NGƯỜI NHẬN TIỀN canh giữa đúng cột ký phải, thẳng hàng với chức
+           danh và tên người nhận, trọn một hàng. (3) Hai gạch đầu dòng
+           “- Bằng số” và “- Bằng chữ” nằm trong cùng một cột gạch của một
+           bảng: gạch thẳng cột bằng nhau, khoảng cách sau gạch đều nhau,
+           dòng đầu giữ “Đã nhận đủ số tiền:” ở cột nhãn cùng hàng. */
         function vxw(v, dots) { return v ? esc(v) : dots; }
         function voucherParts2(d) {
           var dt = d.data, dp = dateParts(dt.ngay), isChi = d.type === "phieuchi", D = isChi ? VD.c41 : VD.c40;
@@ -4185,71 +4381,123 @@
             ngayC: "Ngày " + dp.d + " tháng " + dp.m + " năm " + dp.y
           };
         }
-        function sign3Word() {
-          return '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:4pt"><tr>' +
-            '<td width="33%" align="center" style="text-align:center;vertical-align:top;font-size:11pt"><b>Bí thư chi bộ</b><br /><i>(Ký, họ tên, đóng dấu)</i></td>' +
-            '<td width="34%" align="center" style="text-align:center;vertical-align:top;font-size:11pt"><b>Phụ trách kế toán</b><br /><i>(Ký, họ tên)</i></td>' +
-            '<td width="33%" align="center" style="text-align:center;vertical-align:top;font-size:11pt"><b>Phụ trách kế toán</b><br /><i>(Ký, họ tên)</i></td>' +
-            "</tr></table>";
-        }
-        function dots3Word() {
-          return '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:40pt"><tr>' +
-            '<td width="33%" align="center" style="text-align:center;font-size:11pt"><b>Nguyễn Thị Hồng Thủy</b></td>' +
-            '<td width="34%" align="center" style="text-align:center;font-size:11pt"><b>Lê Thị Cẩm Vân</b></td>' +
-            '<td width="33%" align="center" style="text-align:center;font-size:11pt"><b>Lê Thị Cẩm Vân</b></td>' +
-            "</tr></table>";
-        }
-        function dots2Word(a, b) {
-          return '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:40pt"><tr>' +
-            '<td width="37%" align="center" style="text-align:center;font-size:11pt"><b>' + a + "</b></td>" +
-            '<td width="30%"></td>' +
-            '<td width="33%" align="center" style="text-align:center;font-size:11pt"><b>' + b + "</b></td>" +
-            "</tr></table>";
-        }
         function buildWordVoucher(d) {
           var p = voucherParts2(d), dt = p.dt, D = p.D;
-          var body = '<table width="100%" cellpadding="0" cellspacing="0"><tr>' +
-            '<td width="36%" style="vertical-align:top">Đơn vị: Chi bộ Tiểu học Tân Bình 2<br />Mã QHNS: ' + vxw(dt.maqhns, D.ma) + "</td>" +
-            '<td width="30%" align="center" style="text-align:center;vertical-align:top;padding-top:20pt"><b style="font-size:' + (p.isChi ? "18pt" : "16pt") + '">' + p.title + "</b><br />" + p.ngayC + "<br />Số: " + vxw(dt.so, D.so) + "</td>" +
-            '<td width="34%" style="vertical-align:top;padding-top:20pt;padding-left:11pt">Quyển số: ' + vxw(dt.quyenso, D.quyen) + "<br />Nợ: " + vxw(dt.notk, D.no) + "<br />Có: " + vxw(dt.cotk, D.co) + "</td>" +
-            "</tr></table>" +
-            '<p>' + p.labNguoi + vxw(p.nguoi, D.nguoi) + "</p>" +
-            '<p>Địa chỉ: ' + vxw(dt.diachi, D.diachi) + "</p>" +
-            '<p>Nội dung: ' + vxw(dt.noidung, D.noidung) + "</p>" +
-            '<p>Số tiền: ' + vxw(p.tien, D.tien) + (p.isChi ? " VND" : " (VND)") + "</p>" +
-            '<p>(viết bằng chữ): ' + vxw(dt.bangchu, D.bangchu) + "</p>" +
-            '<p>Kèm theo: ' + vxw(p.kem, D.kem) + "</p>" +
-            sign3Word() + dots3Word();
-          var nhanSo = (p.isChi ? "Đã nhận đủ số tiền:- Bằng số: " : "Đã nhận đủ số tiền: - Bằng số: ") + vxw(p.tien, D.bs) + " (VND)";
-          var nhanChu = "- Bằng chữ: " + vxw(dt.bangchu, D.bc);
-          if (p.isChi) {
-            body += '<p style="margin-top:3pt">' + nhanSo + "</p>" +
-              '<p style="margin-left:62pt">' + nhanChu + "</p>" +
-              '<p align="right" style="text-align:right;font-style:italic;margin-top:4pt;white-space:nowrap">' + p.ngayC + "</p>" +
-              '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:2pt"><tr>' +
-              '<td width="37%" align="center" style="text-align:center;vertical-align:top;font-size:11pt"><b>Thủ quỹ</b><br /><i>(Ký, họ tên)</i></td><td width="30%"></td>' +
-              '<td width="33%" align="center" style="text-align:center;vertical-align:top;font-size:11pt"><b>NGƯỜI NHẬN TIỀN</b><br /><i>(Ký, họ tên)</i></td></tr></table>' +
-              dots2Word("Trần Vĩnh Thiên Nhi", vxw(p.nguoi, D.s2[1]));
-          } else {
-            body += '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:3pt"><tr>' +
-              '<td width="67%" style="vertical-align:top">' + nhanSo + '</td>' +
-              '<td width="33%" align="right" style="text-align:right;font-style:italic;vertical-align:top;white-space:nowrap">' + p.ngayC + "</td></tr></table>" +
-              '<table width="100%" cellpadding="0" cellspacing="0"><tr>' +
-              '<td width="67%" style="vertical-align:top"><p style="margin-left:101pt">' + nhanChu + '</p></td>' +
-              '<td width="33%" align="center" style="text-align:center;vertical-align:top;font-size:11pt"><b>Thủ quỹ</b></td></tr></table>' +
-              '<table width="100%" cellpadding="0" cellspacing="0"><tr>' +
-              '<td width="67%" style="vertical-align:top"><p style="margin-left:45pt;font-size:11pt"><b>NGƯỜI NỘP</b></p></td>' +
-              '<td width="33%" align="center" style="text-align:center;vertical-align:top;font-size:11pt"><i>(Ký, họ tên)</i></td></tr></table>' +
-              dots2Word(vxw(p.nguoi, D.s2[0]), "Trần Vĩnh Thiên Nhi");
+          function pt(mm) { return (mm * 2.83465).toFixed(1) + "pt"; }
+          function px(mm) { return Math.round(mm * 3.7795); }
+          function tbl(cols, rows, extra) {
+            var cg = cols.map(function (c) { return '<col width="' + px(c) + '" style="width:' + pt(c) + '" />'; }).join("");
+            var w = cols.reduce(function (a, b) { return a + b; }, 0);
+            return '<table width="' + px(w) + '" cellpadding="0" cellspacing="0" style="width:' + pt(w) +
+              ";border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm" +
+              (extra || "") + '"><colgroup>' + cg + "</colgroup>" + rows + "</table>";
           }
-          body += '<p style="margin-top:4pt">+ Tỷ giá ngoại tệ: ' + D.tygia + "</p>" +
-            '<p>+ Số tiền quy đổi: ' + D.quydoi + "</p>";
-          var pageStyle = "@page Section1{size:210mm 148mm;mso-page-orientation:landscape;margin:2.5mm 7.5mm 5mm 10mm;mso-header-margin:0mm;mso-footer-margin:0mm}div.Section1{page:Section1}";
+          function td(w, style, txt, span) {
+            return '<td' + (span ? ' colspan="' + span + '"' : "") + ' width="' + px(w) + '" style="width:' + pt(w) +
+              ";padding:0;vertical-align:top;" + style + '">' + txt + "</td>";
+          }
+          function tr(h, cells, rule) {
+            return '<tr style="height:' + h + "pt;mso-height-rule:" + (rule || "atLeast") + '">' + cells + "</tr>";
+          }
+          var F = "font-size:12pt;line-height:14.2pt;";
+          var C = "text-align:center;";
+          var ROLE = C + "font-size:11pt;line-height:13pt;font-weight:bold;";
+          var NOTE = C + "font-size:11pt;line-height:13pt;font-style:italic;";
+          var NAME = C + "font-size:11pt;line-height:13pt;font-weight:bold;";
+          /* Hàng chấm: số dấu chấm tính theo bề rộng thật ở 12pt (mỗi dấu
+             khoảng 1,06mm) để nhãn + chấm vừa đúng cột, cùng một hàng,
+             không rớt hàng và không tràn mép phải. */
+          function dots(n) { return new Array(n + 1).join("."); }
+          function dotLine(label, value, n) {
+            return '<p style="margin:0;font-size:12pt;line-height:14.2pt' +
+              (value ? "" : ";white-space:nowrap") + '">' + label +
+              (value ? esc(value) : dots(n)) + "</p>";
+          }
+          var headLeft =
+            '<p style="margin:0;font-size:12pt;line-height:14.2pt">Đơn vị: Chi bộ Tiểu học Tân Bình 2</p>' +
+            dotLine("Mã QHNS: ", dt.maqhns, 42);
+          var headCenter =
+            '<p style="margin:0;text-align:center;font-size:' + (p.isChi ? "18pt" : "16pt") +
+            ';line-height:20pt;font-weight:bold">' + p.title + "</p>" +
+            '<p style="margin:0;text-align:center;font-size:12pt;line-height:14.2pt">' + p.ngayC + "</p>" +
+            '<p style="margin:0;text-align:center;font-size:12pt;line-height:14.2pt">Số: ' + vxw(dt.so, D.so) + "</p>";
+          var headRight =
+            dotLine("Quyển số: ", dt.quyenso, 38) +
+            '<p style="margin:0;font-size:12pt;line-height:14.2pt">Nợ: ' + vxw(dt.notk, D.no) + "</p>" +
+            '<p style="margin:0;font-size:12pt;line-height:14.2pt">Có: ' + vxw(dt.cotk, D.co) + "</p>";
+          var head = tbl([69.3, 57.8, 65.4],
+            tr(48.4, td(69.3, F, headLeft) + td(57.8, F, headCenter) +
+              td(65.4, F + "padding-left:6mm;", headRight)));
+          function line(txt) {
+            return '<p style="margin:0;font-size:12pt;line-height:14.2pt">' + txt + "</p>";
+          }
+          function field(label, value, n, suffix) {
+            if (value) return line(label + esc(value) + (suffix || ""));
+            return '<p style="margin:0;font-size:12pt;line-height:14.2pt;white-space:nowrap">' +
+              label + dots(n) + (suffix || "") + "</p>";
+          }
+          var body = head +
+            field(p.labNguoi, p.nguoi, 120) +
+            dotLine("Địa chỉ: ", dt.diachi, 70) +
+            field("Nội dung: ", dt.noidung, 160) +
+            field("Số tiền: ", p.tien, 60, p.isChi ? " VND" : " (VND)") +
+            field("(viết bằng chữ): ", dt.bangchu, 140) +
+            field("Kèm theo: ", p.kem, 160);
+          /* Khối ký 3 cột bằng nhau: chức danh, (Ký, họ tên), khoảng ký
+             38pt và tên in sẵn cùng một bảng nên tên luôn canh giữa đúng cột. */
+          var sign3 = tbl([64.2, 64.1, 64.2],
+            tr(13, td(64.2, ROLE, "Bí thư chi bộ") + td(64.1, ROLE, "Phụ trách kế toán") + td(64.2, ROLE, "Phụ trách kế toán")) +
+            tr(13, td(64.2, NOTE, "(Ký, họ tên, đóng dấu)") + td(64.1, NOTE, "(Ký, họ tên)") + td(64.2, NOTE, "(Ký, họ tên)")) +
+            tr(38, td(64.2, F, "") + td(64.1, F, "") + td(64.2, F, ""), "exactly") +
+            tr(13, td(64.2, NAME, "Nguyễn Thị Hồng Thủy") + td(64.1, NAME, "Lê Thị Cẩm Vân") + td(64.2, NAME, "Lê Thị Cẩm Vân")),
+            ";margin-top:4pt");
+          body += sign3;
+          /* Hai gạch Bằng số / Bằng chữ thẳng cột: cột nhãn 40mm, cột gạch
+             5mm, cột nội dung còn lại; hai gạch cùng một cột, chữ sau gạch
+             bắt đầu cùng một mốc. */
+          var nhan = tbl([40, 5, 147.5],
+            tr(14.2, td(40, F, "Đã nhận đủ số tiền:") + td(5, F, "-") +
+              td(147.5, F, "Bằng số: " + vxw(p.tien, D.bs) + " (VND)")) +
+            tr(14.2, td(40, F, "") + td(5, F, "-") +
+              td(147.5, F, "Bằng chữ: " + vxw(dt.bangchu, D.bc))),
+            ";margin-top:3pt");
+          if (p.isChi) {
+            /* Ngày tháng năm canh giữa cột ký phải (cột thứ ba của lưới ba
+               cột bằng nhau), thẳng hàng với NGƯỜI NHẬN TIỀN và tên người
+               nhận; Thủ quỹ ở cột trái cùng lưới. */
+            var lowerChi = tbl([64.2, 64.1, 64.2],
+              tr(14.2, td(64.2, F, "") + td(64.1, F, "") +
+                td(64.2, C + "font-size:12pt;line-height:14.2pt;font-style:italic;white-space:nowrap;", p.ngayC)) +
+              tr(13, td(64.2, ROLE, "Thủ quỹ") + td(64.1, F, "") + td(64.2, ROLE, "NGƯỜI NHẬN TIỀN")) +
+              tr(13, td(64.2, NOTE, "(Ký, họ tên)") + td(64.1, F, "") + td(64.2, NOTE, "(Ký, họ tên)")) +
+              tr(38, td(64.2, F, "") + td(64.1, F, "") + td(64.2, F, ""), "exactly") +
+              tr(13, td(64.2, NAME, "Trần Vĩnh Thiên Nhi") + td(64.1, F, "") +
+                td(64.2, NAME, vxw(p.nguoi, D.s2[1]))),
+              ";margin-top:2pt");
+            body += nhan + lowerChi;
+          } else {
+            /* Phiếu thu đồng bộ cùng lưới ba cột: ngày canh giữa cột phải
+               cùng hàng Đã nhận, Thủ quỹ cột phải, NGƯỜI NỘP cột trái, tên
+               canh giữa đúng cột. */
+            var lowerThu = tbl([64.2, 64.1, 64.2],
+              tr(14.2, td(128.3, F, "", 2) +
+                td(64.2, C + "font-size:12pt;line-height:14.2pt;font-style:italic;white-space:nowrap;", p.ngayC)) +
+              tr(13, td(64.2, F, "") + td(64.1, F, "") + td(64.2, ROLE, "Thủ quỹ")) +
+              tr(13, td(64.2, ROLE, "NGƯỜI NỘP") + td(64.1, F, "") + td(64.2, NOTE, "(Ký, họ tên)")) +
+              tr(38, td(64.2, F, "") + td(64.1, F, "") + td(64.2, F, ""), "exactly") +
+              tr(13, td(64.2, NAME, vxw(p.nguoi, D.s2[0])) + td(64.1, F, "") +
+                td(64.2, NAME, "Trần Vĩnh Thiên Nhi")),
+              ";margin-top:2pt");
+            body += nhan + lowerThu;
+          }
+          body += dotLine("+ Tỷ giá ngoại tệ: ", "", 145) +
+            dotLine("+ Số tiền quy đổi: ", "", 145);
+          var pageStyle = "@page Section1{size:210mm 148mm;mso-page-orientation:landscape;margin:2.5mm 7.5mm 3mm 10mm;mso-header-margin:0mm;mso-footer-margin:0mm;mso-paper-source:0}div.Section1{page:Section1}";
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>' + p.title + " " + esc(dt.so || "") + "</title>" +
             '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument>' +
             '<w:LatentStyles DefLockedState="false" LatentStyleCount="156"></w:LatentStyles></xml><![endif]-->' +
-            '<style>' + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.15;color:#000}p{margin:0;white-space:nowrap}</style></head><body>' +
+            '<style>' + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:14.2pt;color:#000;margin:0}p{margin:0}td p{margin:0}</style></head><body>' +
             '<div class="Section1">' + body + "</div>" +
             "</body></html>";
         }
@@ -4539,7 +4787,7 @@
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>' + esc(title) + "</title>" +
             '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
-            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:12.5pt;line-height:1.4;color:#000}table.dt{border-collapse:collapse;width:100%}table.dt th,table.dt td{border:1pt solid #000;padding:3px 5px;font-size:11pt}table.dt td.num{text-align:right}</style></head><body>' +
+            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:12.5pt;line-height:1.4;color:#000;margin:0}table.dt{border-collapse:collapse;width:100%;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm}table.dt th,table.dt td{border:1pt solid #000;padding:3px 5px;font-size:11pt;vertical-align:middle}table.dt td.num{text-align:right;white-space:nowrap}td p{margin:0}</style></head><body>' +
             '<div class="Section1">' + bodyInner + "</div></body></html>";
         }
         function wordHeadTable(mauSo, ttNote) {
@@ -4547,10 +4795,17 @@
             '<td style="vertical-align:top;font-weight:bold;text-transform:uppercase">ĐẢNG BỘ TIỂU HỌC TÂN HUỀ<br />CHI BỘ TIỂU HỌC TÂN BÌNH 2<br /><span style="margin-left:80pt">***</span></td>' +
             '<td style="vertical-align:top;text-align:right"><b>' + esc(mauSo) + "</b>" + (ttNote ? "<br />" + esc(ttNote) : "") + "</td></tr></table>";
         }
-        function wordSignTable(cells) {
-          return '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px"><tr>' +
+        /* Khối ký Word: các cột bằng nhau, khai bề rộng tuyệt đối (px + pt)
+           theo tổng bề ngang nội dung của mẫu để Word giữ đúng cột, tên ký
+           canh giữa đúng cột, không tự giãn lệch như bảng chỉ ghi 100%. */
+        function wordSignTable(cells, totalMm) {
+          var wMm = (totalMm || 175) / cells.length;
+          var wPx = Math.round(wMm * 3.7795), wPt = (wMm * 2.83465).toFixed(1) + "pt";
+          var cg = cells.map(function () { return '<col width="' + wPx + '" style="width:' + wPt + '" />'; }).join("");
+          return '<table width="' + Math.round((totalMm || 175) * 3.7795) + '" cellpadding="0" cellspacing="0" style="width:' +
+            ((totalMm || 175) * 2.83465).toFixed(1) + 'pt;border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm;margin-top:14px"><colgroup>' + cg + "</colgroup><tr>" +
             cells.map(function (c) {
-              return '<td style="text-align:center;vertical-align:top"><b style="text-transform:uppercase;font-size:11.5pt">' + esc(c[0]) + '</b><br /><i style="font-size:11pt">(Ký, ghi rõ họ tên)</i><br /><br /><br /><b>' + esc(c[1] || "") + "</b></td>";
+              return '<td width="' + wPx + '" style="width:' + wPt + ';padding:0;text-align:center;vertical-align:top"><b style="text-transform:uppercase;font-size:11.5pt">' + esc(c[0]) + '</b><br /><i style="font-size:11pt">(Ký, ghi rõ họ tên)</i><br /><br /><br /><b>' + esc(c[1] || "") + "</b></td>";
             }).join("") + "</tr></table>";
         }
         function buildWordC17(d) {
@@ -4565,9 +4820,9 @@
                 return "<td class='num'>" + (parseMoney(ln[k]) ? fmt(ln[k]) : "") + "</td>";
               }).join("") + "<td class='num'>" + (cong ? fmt(cong) : "") + "</td><td></td></tr>";
           }).join("");
-          var body = '<table width="100%" cellpadding="0" cellspacing="0"><tr>' +
-            '<td style="vertical-align:top">Đơn vị: Chi bộ Tiểu học Tân Bình 2<br />Bộ phận: …………………………<br />Mã đơn vị SDNS: …………………………</td>' +
-            '<td style="vertical-align:top;text-align:right"><b>Mẫu số C17-HD</b><br />(Ban hành kèm theo Thông tư số 24/2024/TT-BTC ngày 17/4/2024 của Bộ trưởng Bộ Tài chính)</td></tr></table>' +
+          var body = '<table width="1017" cellpadding="0" cellspacing="0" style="width:762.5pt;border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm"><colgroup><col width="453" style="width:340.2pt" /><col width="564" style="width:422.4pt" /></colgroup><tr>' +
+            '<td width="453" style="width:340.2pt;padding:0;vertical-align:top">Đơn vị: Chi bộ Tiểu học Tân Bình 2<br />Bộ phận: ........................................<br />Mã đơn vị SDNS: ........................................</td>' +
+            '<td width="564" style="width:422.4pt;padding:0;vertical-align:top;text-align:right"><b>Mẫu số C17-HD</b><br />(Ban hành kèm theo Thông tư số 24/2024/TT-BTC ngày 17/4/2024 của Bộ trưởng Bộ Tài chính)</td></tr></table>' +
             '<h1 style="text-align:center;font-size:16pt;text-transform:uppercase;margin:14px 0 2px">Bảng kê thanh toán chi phí</h1>' +
             '<p style="text-align:center;margin:0">Ngày ' + dp.d + " tháng " + dp.m + " năm " + dp.y + "</p>" +
             '<p style="text-align:center;margin:0 0 10px">Số: ' + esc(dt.so || "") + "</p>" +
@@ -4575,7 +4830,7 @@
             "<p>Nội dung công việc: " + esc(dt.noidung || "") + "</p>" +
             "<p>Địa điểm tổ chức thực hiện: " + esc(dt.diadiem || "") + " &nbsp; Từ ngày: " + (dt.tungay ? fmtDate(dt.tungay) : "…………") + " &nbsp; đến ngày: " + (dt.denngay ? fmtDate(dt.denngay) : "…………") + "</p>" +
             '<p style="text-align:right;margin:4px 0">Đơn vị tính: Đồng</p>' +
-            '<table class="dt" border="1"><thead><tr><th>Số TT</th><th>Họ và tên</th><th>Đơn vị</th><th>Tiền vé tàu xe</th><th>Khoán phương tiện công tác</th><th>Phụ cấp lưu trú</th><th>Tiền thuê phòng nghỉ</th><th>Nhiên liệu công tác</th><th>Bồi dưỡng kiểm tra giám sát</th><th>Cộng</th><th>Ký nhận</th></tr>' +
+            '<table class="dt" border="1" width="1017" cellpadding="0" cellspacing="0" style="width:762.5pt"><colgroup><col width="42" style="width:31.2pt" /><col width="151" style="width:113.4pt" /><col width="113" style="width:85pt" /><col width="87" style="width:65.2pt" /><col width="102" style="width:76.5pt" /><col width="87" style="width:65.2pt" /><col width="102" style="width:76.5pt" /><col width="94" style="width:70.9pt" /><col width="102" style="width:76.5pt" /><col width="83" style="width:62.4pt" /><col width="53" style="width:39.7pt" /></colgroup><thead><tr><th>Số TT</th><th>Họ và tên</th><th>Đơn vị</th><th>Tiền vé tàu xe</th><th>Khoán phương tiện công tác</th><th>Phụ cấp lưu trú</th><th>Tiền thuê phòng nghỉ</th><th>Nhiên liệu công tác</th><th>Bồi dưỡng kiểm tra giám sát</th><th>Cộng</th><th>Ký nhận</th></tr>' +
             "<tr><th>A</th><th>B</th><th>C</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>D</th></tr></thead><tbody>" +
             rows +
             '<tr><td colspan="3"><b>Cộng</b></td>' + ["ve", "khoan", "luutru", "phong", "nhienlieu", "boiduong"].map(function (k) { return '<td class="num"><b>' + (colTotW[k] ? fmt(colTotW[k]) : "") + "</b></td>"; }).join("") + '<td class="num"><b>' + fmt(tot) + "</b></td><td></td></tr>" +
@@ -4583,7 +4838,7 @@
             "<p>Tổng số tiền (viết bằng chữ): " + esc(soThanhChu(tot)) + "</p>" +
             "<p>Chứng từ kèm theo: " + esc(dt.kemtheo || "") + "</p>" +
             '<p style="text-align:right;font-style:italic;white-space:nowrap">Tân Long, ngày ' + dp.d + " tháng " + dp.m + " năm " + dp.y + "</p>" +
-            wordSignTable([["Người đề nghị thanh toán", dt.nguoi || ""], ["Trưởng Ban", ""], ["Kế toán trưởng", "Lê Thị Cẩm Vân"], ["Chủ tài khoản", "Nguyễn Thị Hồng Thủy"]]);
+            wordSignTable([["Người đề nghị thanh toán", dt.nguoi || ""], ["Trưởng Ban", ""], ["Kế toán trưởng", "Lê Thị Cẩm Vân"], ["Chủ tài khoản", "Nguyễn Thị Hồng Thủy"]], 269);
           return tableWordWrap("Bảng kê thanh toán chi phí C17-HD " + (dt.so || ""), body, true);
         }
         function excelWrapHTML(title, tableHTML, landscape, margins) {
@@ -4670,23 +4925,23 @@
           var dt = d.data, dp = dateParts(dt.ngay);
           var cl = dateParts(dt.conglanhNgay);
           var tu = dateParts(dt.tungay), den = dateParts(dt.denngay);
-          var body = '<table width="100%" cellpadding="0" cellspacing="0"><tr>' +
-            '<td style="vertical-align:top;font-weight:bold;text-transform:uppercase">ĐẢNG BỘ TIỂU HỌC TÂN HUỀ<br />CHI BỘ TIỂU HỌC TÂN BÌNH 2<br /><span style="margin-left:80pt">***</span></td>' +
-            '<td style="vertical-align:top;text-align:right"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br />Độc lập - Tự do - Hạnh phúc</td></tr></table>' +
-            '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px"><tr><td>Số: ' + esc(dt.so || "…/GĐĐ") + '</td><td style="text-align:right;font-style:italic;white-space:nowrap">Tân Long, ngày ' + dp.d + " tháng " + dp.m + " năm " + dp.y + "</td></tr></table>" +
+          var body = '<table width="661" cellpadding="0" cellspacing="0" style="width:496.1pt;border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm"><colgroup><col width="331" style="width:248pt" /><col width="331" style="width:248pt" /></colgroup><tr>' +
+            '<td width="331" style="width:248pt;padding:0;vertical-align:top;font-weight:bold;text-transform:uppercase">ĐẢNG BỘ TIỂU HỌC TÂN HUỀ<br />CHI BỘ TIỂU HỌC TÂN BÌNH 2<br /><span style="margin-left:80pt">***</span></td>' +
+            '<td width="331" style="width:248pt;padding:0;vertical-align:top;text-align:right"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br />Độc lập - Tự do - Hạnh phúc</td></tr></table>' +
+            '<table width="661" cellpadding="0" cellspacing="0" style="width:496.1pt;border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm;margin-top:8px"><colgroup><col width="227" style="width:170.1pt" /><col width="435" style="width:326pt" /></colgroup><tr><td width="227" style="width:170.1pt;padding:0">Số: ' + esc(dt.so || "…/GĐĐ") + '</td><td width="435" style="width:326pt;padding:0;text-align:right;font-style:italic;white-space:nowrap">Tân Long, ngày ' + dp.d + " tháng " + dp.m + " năm " + dp.y + "</td></tr></table>" +
             '<h1 style="text-align:center;font-size:16pt;text-transform:uppercase;margin:8px 0 6px">Giấy đi đường</h1>' +
             '<p style="margin:2px 0">Họ và tên: <b>' + esc(dt.hoten || "") + "</b></p>" +
             '<p style="margin:2px 0">Chức vụ: ' + esc(dt.chucvu || "") + "</p>" +
             '<p style="margin:2px 0">Được cử đi công tác tại: ' + esc(dt.diadiem || "") + "</p>" +
             '<p style="margin:2px 0">Theo công lệnh (hoặc giấy giới thiệu) số ' + esc(dt.conglanhSo || "........") + " ngày " + cl.d + " tháng " + cl.m + " năm " + cl.y + "</p>" +
             '<p style="margin:2px 0">Từ ngày ' + tu.d + " tháng " + tu.m + " năm " + tu.y + " đến ngày " + den.d + " tháng " + den.m + " năm " + den.y + "</p>" +
-            '<table width="100%" cellpadding="0" cellspacing="0"><tr><td></td><td style="text-align:center;width:45%"><b style="text-transform:uppercase">Thủ trưởng đơn vị</b><br /><i>(Ký, ghi rõ họ tên, đóng dấu)</i><br /><br /><br /><b>Nguyễn Thị Hồng Thủy</b></td></tr></table>' +
-            '<table class="dt" border="1" style="margin-top:10px"><thead><tr><th>Nơi đi và đến</th><th>Ngày tháng</th><th>Phương tiện sử dụng</th><th>Độ dài chặng đường (Km)</th><th>Số ngày công tác</th><th>Xác nhận của cơ quan (tổ chức) nơi đi, đến</th></tr></thead><tbody>' +
+            '<table width="661" cellpadding="0" cellspacing="0" style="width:496.1pt;border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm"><colgroup><col width="363" style="width:272.1pt" /><col width="299" style="width:224pt" /></colgroup><tr><td width="363" style="width:272.1pt;padding:0"></td><td width="299" style="width:224pt;padding:0;text-align:center"><b style="text-transform:uppercase">Thủ trưởng đơn vị</b><br /><i>(Ký, ghi rõ họ tên, đóng dấu)</i><br /><br /><br /><b>Nguyễn Thị Hồng Thủy</b></td></tr></table>' +
+            '<table class="dt" border="1" width="661" cellpadding="0" cellspacing="0" style="width:496.1pt;margin-top:10px"><colgroup><col width="121" style="width:90.7pt" /><col width="91" style="width:68pt" /><col width="113" style="width:85pt" /><col width="106" style="width:79.4pt" /><col width="83" style="width:62.4pt" /><col width="147" style="width:110.6pt" /></colgroup><thead><tr><th>Nơi đi và đến</th><th>Ngày tháng</th><th>Phương tiện sử dụng</th><th>Độ dài chặng đường (Km)</th><th>Số ngày công tác</th><th>Xác nhận của cơ quan (tổ chức) nơi đi, đến</th></tr></thead><tbody>' +
             '<tr><td style="height:28px">Đi:</td><td></td><td></td><td></td><td></td><td></td></tr>' +
-            '<tr><td colspan="6">Nội dung: …………………………………………………………</td></tr>' +
+            '<tr><td colspan="6">Nội dung: ................................................................................</td></tr>' +
             '<tr><td style="height:28px">Đến:</td><td></td><td></td><td></td><td></td><td></td></tr>' +
             '<tr><td style="height:28px">Đi:</td><td></td><td></td><td></td><td></td><td></td></tr>' +
-            '<tr><td colspan="6">Nội dung: …………………………………………………………</td></tr>' +
+            '<tr><td colspan="6">Nội dung: ................................................................................</td></tr>' +
             '<tr><td style="height:28px">Đến:</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>' +
             '<p style="margin:1px 0;line-height:1.25">1. Tiền vé tàu, xe, máy bay: ............................ đ</p>' +
             '<p style="margin:1px 0 1px 24px;line-height:1.25">- Theo mức khoán: ............................ đ</p>' +
@@ -4698,7 +4953,7 @@
             '<p style="margin:1px 0;line-height:1.25">4. Tiền phòng ở: ............................ đ</p>' +
             '<p style="margin:1px 0 1px 24px;line-height:1.25">- Theo mức khoán: ............................ đ</p>' +
             '<p style="margin:1px 0 1px 24px;line-height:1.25">- Theo thực tế: ............................ đ</p>' +
-            wordSignTable([["Người đi công tác", dt.hoten || ""], ["Chủ tài khoản", "Nguyễn Thị Hồng Thủy"], ["Kế toán trưởng", "Lê Thị Cẩm Vân"]]);
+            wordSignTable([["Người đi công tác", dt.hoten || ""], ["Chủ tài khoản", "Nguyễn Thị Hồng Thủy"], ["Kế toán trưởng", "Lê Thị Cẩm Vân"]], 175);
           return tableWordWrap("Giấy đi đường C16-HD " + (dt.so || ""), body, false);
         }
         function buildExcelC16(d) {
@@ -4747,25 +5002,27 @@
            cùng dữ liệu của giấy: người đề nghị, nội dung công việc (lý do chi),
            địa điểm / thời gian, một dòng chi (khoản chi + số tiền), kèm chứng
            từ gốc của giấy.
-           Thiết kế A4 ĐỨNG đúng ảnh mẫu cô gửi, áp dụng cho cả bản xem trước,
-           bản in, Word và Excel: khung viền quanh gần hết trang, nội dung ở
-           nửa trên, nửa dưới trống trong khung; thứ tự hàng giữ y hệt ảnh —
-           Đơn vị / Mã số QHNS bên trái, Mẫu số C41-HD đậm và ghi chú thông tư
-           nghiêng hai dòng bên phải; tiêu đề BẢNG ĐỀ NGHỊ THANH TOÁN canh
-           giữa; ngay dưới tiêu đề là “Ngày … tháng … năm …” và “Số: …” đều
-           nghiêng, canh giữa trang, Nợ/Có ở phía phải cùng vùng; Họ và tên
-           người đề nghị thanh toán; Nội dung công việc; Địa điểm tổ chức thực
-           hiện cùng hàng với Từ ngày/đến ngày; bảng STT | Nội dung chi | Số
-           tiền | Ghi chú, hàng mã A B C D, dòng chi STT 1, hàng Cộng; Kèm
-           theo chứng từ gốc; Số tiền đề nghị thanh toán (viết bằng chữ);
-           dòng “Tân Long, ngày … tháng … năm …” nghiêng phía phải trọn một
-           hàng; hàng ký 4 cột Người đề nghị TT / Trưởng Ban / Kế toán trưởng
-           / CHỦ TÀI KHOẢN; tên in sẵn: người đề nghị của giấy, Trưởng Ban để
-           trống, Kế toán trưởng Lê Thị Cẩm Vân (không dùng tên Dương Thị Mỹ
-           Duyên trong ảnh mẫu), CHỦ TÀI KHOẢN Nguyễn Thị Hồng Thủy. Mẫu
-           KHÔNG có dòng (Ký, họ tên). KHÔNG tự động xuống dòng: mọi hàng đều
-           nowrap + overflow hidden, chiều cao cố định như ảnh — nội dung dài
-           bị cắt ở mép ô, không đẩy hàng xuống. */
+           Bố cục canh đều A4 ĐỨNG một trang, dùng chung cho bản xem trước,
+           bản in, Word và Excel: lề trên / dưới / trái / phải đều 1cm tới
+           khung viền quanh trang (190 × 277mm), đệm trong khung trên 12mm,
+           trái / phải 10mm, cột nội dung rộng đúng 170mm, nội dung ở nửa
+           trên, nửa dưới trống trong khung. Thứ tự hàng: Đơn vị / Mã số
+           QHNS góc trái, Mẫu số C41-HD đậm và dòng ban hành kèm Thông tư
+           số 24/2024/TT-BTC nghiêng hai dòng canh giữa nửa phải; tiêu đề
+           BẢNG ĐỀ NGHỊ THANH TOÁN canh giữa; Ngày tháng năm và Số nghiêng
+           canh giữa trang, Nợ / Có phía phải; Họ và tên người đề nghị
+           thanh toán; Nội dung công việc; Địa điểm tổ chức thực hiện
+           (100mm) cùng hàng với Từ ngày – đến ngày (70mm); bảng 4 cột
+           STT 14 / Nội dung chi 94 / Số tiền 31 / Ghi chú 31mm, hàng mã
+           A B C D, dòng chi STT 1, hàng Cộng; Kèm theo chứng từ gốc; Số
+           tiền đề nghị thanh toán (viết bằng chữ); dòng “Tân Long, ngày
+           … tháng … năm …” nghiêng trọn một hàng ở nửa phải; khối ký đủ
+           4 cột bằng nhau Người đề nghị TT / Trưởng Ban / Kế toán trưởng
+           / CHỦ TÀI KHOẢN, tên canh giữa cột, khoảng ký 76pt; tên in sẵn:
+           người đề nghị của giấy, Trưởng Ban để trống, Kế toán trưởng Lê
+           Thị Cẩm Vân, CHỦ TÀI KHOẢN Nguyễn Thị Hồng Thủy. Mẫu KHÔNG có
+           dòng (Ký, họ tên). Nội dung dài tự xuống dòng trong ô, không
+           khóa nowrap nên không bị cắt chữ ở mép phải như bản cũ. */
         function c41xDates(thoigian) {
           var ms = String(thoigian || "").match(/\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4}/g) || [];
           return { tu: ms[0] || "", den: ms[1] || "" };
@@ -4783,125 +5040,185 @@
           var v = c41xVals(dn), dt = v.dt, dp = v.dp, D = "…………";
           var amtTxt = blank ? "" : fmt(v.amt);
           return '<div class="doc doc-a4 doc-c41x"><div class="c41x-frame">' +
-            '<table class="c41x-t"><colgroup>' +
-            '<col style="width:8%" /><col style="width:17%" /><col style="width:25%" /><col style="width:2.9%" /><col style="width:19.3%" /><col style="width:1.8%" /><col style="width:12.3%" /><col style="width:13.7%" /></colgroup>' +
-            '<tr><td colspan="4">Đơn vị: Chi bộ Tiểu học Tân Bình 2</td><td colspan="4" class="mau">Mẫu số C41-HD</td></tr>' +
-            '<tr><td colspan="4">Mã số QHNS: ….....................</td><td colspan="4" class="tt">(Ban hành kèm theo thông tư số 24/2024/TT-BTC</td></tr>' +
-            '<tr><td colspan="4"></td><td colspan="4" class="tt">ngày 17/4/2024 của Bộ trưởng Bộ Tài Chính)</td></tr>' +
-            '<tr class="hb12"><td colspan="8"></td></tr>' +
-            '<tr><td colspan="8" class="title">Bảng đề nghị thanh toán</td></tr>' +
-            '<tr><td colspan="2"></td><td colspan="4" class="itc">Ngày &nbsp;&nbsp;&nbsp;' + dp.d + " &nbsp;&nbsp;&nbsp;&nbsp;tháng &nbsp;&nbsp;&nbsp;" + dp.m + " &nbsp;&nbsp;&nbsp;&nbsp;năm " + dp.y + '</td><td></td><td>Nợ: ……</td></tr>' +
-            '<tr><td colspan="2"></td><td colspan="4" class="itc">Số: ' + esc(dt.so || "……") + '</td><td></td><td>Có: ………</td></tr>' +
-            '<tr><td colspan="8">Họ và tên người đề nghị thanh toán: ' + esc(dt.nguoi || "") + "</td></tr>" +
-            '<tr><td colspan="8">Nội dung công việc: ' + esc(dt.lydo || "") + "</td></tr>" +
-            '<tr><td colspan="4">Địa điểm tổ chức thực hiện: ' + esc(dt.diadiem || "") + '</td><td colspan="4">Từ ngày: ' + (v.tg.tu || D) + " &nbsp;&nbsp;&nbsp;đến ngày: " + (v.tg.den || D) + "</td></tr>" +
-            '<tr class="hb10"><td colspan="8"></td></tr>' +
-            '<tr><td class="bt">STT</td><td colspan="4" class="bt">Nội dung chi</td><td colspan="2" class="bt">Số tiền</td><td class="bt">Ghi chú</td></tr>' +
-            '<tr><td class="bc-c">A</td><td colspan="4" class="bc-c">B</td><td colspan="2" class="bc-c">C</td><td class="bc-c">D</td></tr>' +
-            '<tr class="hdata"><td class="bc-c">1</td><td colspan="4" class="bc">' + (blank ? "" : esc(v.ndChi)) + '</td><td colspan="2" class="bc-n">' + amtTxt + '</td><td class="bc"></td></tr>' +
-            '<tr class="hcong"><td class="bc"></td><td colspan="4" class="bt">Cộng</td><td colspan="2" class="bc-n"><b>' + amtTxt + '</b></td><td class="bc"></td></tr>' +
-            '<tr class="hb4"><td colspan="8"></td></tr>' +
-            '<tr><td colspan="8">Kèm theo chứng từ gốc: ' + esc(dt.kemtheo || "") + "</td></tr>" +
-            '<tr><td colspan="8">Số tiền đề nghị thanh toán (viết bằng chữ): ' + (blank ? "" : esc(v.bangchu)) + "</td></tr>" +
-            '<tr class="hb17"><td colspan="8"></td></tr>' +
-            '<tr><td colspan="4"></td><td colspan="4" class="it">Tân Long, ngày ' + dp.d + " &nbsp;&nbsp;tháng " + dp.m + " &nbsp;&nbsp;năm " + dp.y + "</td></tr>" +
-            '<tr><td colspan="2" class="sign">Người đề nghị TT</td><td class="sign">Trưởng Ban</td><td colspan="3" class="sign">Kế toán trưởng</td><td colspan="2" class="sign">CHỦ TÀI KHOẢN</td></tr>' +
-            '<tr class="hspace"><td colspan="8"></td></tr>' +
-            '<tr><td colspan="2" class="sname">' + esc(dt.nguoi || "") + '</td><td></td><td colspan="3" class="sname">Lê Thị Cẩm Vân</td><td colspan="2" class="sname">Nguyễn Thị Hồng Thủy</td></tr>' +
-            "</table></div></div>";
+            '<table class="c41x-t"><colgroup><col style="width:50%" /><col style="width:50%" /></colgroup>' +
+            '<tr><td>Đơn vị: Chi bộ Tiểu học Tân Bình 2</td><td class="mau">Mẫu số C41-HD</td></tr>' +
+            '<tr><td>Mã số QHNS: ….....................</td><td class="tt">(Ban hành kèm theo Thông tư số 24/2024/TT-BTC</td></tr>' +
+            '<tr><td></td><td class="tt">ngày 17/4/2024 của Bộ trưởng Bộ Tài chính)</td></tr></table>' +
+            '<p class="c41x-title">Bảng đề nghị thanh toán</p>' +
+            '<table class="c41x-t"><colgroup><col style="width:25%" /><col style="width:50%" /><col style="width:25%" /></colgroup>' +
+            '<tr><td></td><td class="itc">Ngày ' + dp.d + " tháng " + dp.m + " năm " + dp.y + '</td><td class="c41x-no">Nợ: ………</td></tr>' +
+            '<tr><td></td><td class="itc">Số: ' + esc(dt.so || "……") + '</td><td class="c41x-no">Có: ………</td></tr></table>' +
+            "<p>Họ và tên người đề nghị thanh toán: " + esc(dt.nguoi || "") + "</p>" +
+            "<p>Nội dung công việc: " + esc(dt.lydo || "") + "</p>" +
+            '<table class="c41x-t"><colgroup><col style="width:58.82%" /><col style="width:41.18%" /></colgroup>' +
+            "<tr><td>Địa điểm tổ chức thực hiện: " + esc(dt.diadiem || "") + "</td><td>Từ ngày: " + (v.tg.tu || D) + " đến ngày: " + (v.tg.den || D) + "</td></tr></table>" +
+            '<table class="c41x-t c41x-data"><colgroup><col style="width:8.24%" /><col style="width:55.29%" /><col style="width:18.24%" /><col style="width:18.24%" /></colgroup>' +
+            '<tr><td class="bt">STT</td><td class="bt">Nội dung chi</td><td class="bt">Số tiền</td><td class="bt">Ghi chú</td></tr>' +
+            '<tr><td class="bc-c">A</td><td class="bc-c">B</td><td class="bc-c">C</td><td class="bc-c">D</td></tr>' +
+            '<tr class="hdata"><td class="bc-c">1</td><td class="bc">' + (blank ? "" : esc(v.ndChi)) + '</td><td class="bc-n">' + amtTxt + '</td><td class="bc"></td></tr>' +
+            '<tr class="hcong"><td class="bc"></td><td class="bt">Cộng</td><td class="bc-n"><b>' + amtTxt + '</b></td><td class="bc"></td></tr></table>' +
+            '<p class="c41x-after">Kèm theo chứng từ gốc: ' + esc(dt.kemtheo || "") + "</p>" +
+            "<p>Số tiền đề nghị thanh toán (viết bằng chữ): " + (blank ? "" : esc(v.bangchu)) + "</p>" +
+            '<table class="c41x-t c41x-tanlong"><colgroup><col style="width:50%" /><col style="width:50%" /></colgroup>' +
+            '<tr><td></td><td class="it">Tân Long, ngày ' + dp.d + " tháng " + dp.m + " năm " + dp.y + "</td></tr></table>" +
+            '<table class="c41x-t"><colgroup><col style="width:25%" /><col style="width:25%" /><col style="width:25%" /><col style="width:25%" /></colgroup>' +
+            '<tr><td class="sign">Người đề nghị TT</td><td class="sign">Trưởng Ban</td><td class="sign">Kế toán trưởng</td><td class="sign">CHỦ TÀI KHOẢN</td></tr>' +
+            '<tr class="hspace"><td colspan="4"></td></tr>' +
+            '<tr><td class="sname">' + esc(dt.nguoi || "") + '</td><td class="sname"></td><td class="sname">Lê Thị Cẩm Vân</td><td class="sname">Nguyễn Thị Hồng Thủy</td></tr></table>' +
+            "</div></div>";
         }
-        /* Word C41-HD: A4 đứng đúng một trang như ảnh mẫu — lề trang 3mm,
-           khung viền là bảng ngoài 1 ô cao 289mm chạy quanh gần hết trang,
-           đệm trong khung trên 52pt / trái 49pt / phải 58pt; cùng lưới 8 cột,
-           thứ tự hàng, cỡ chữ (thân 11pt, ghi chú mẫu số 10pt nghiêng) và
-           chiều cao hàng như bản xem trước/in; mọi ô white-space:nowrap để
-           Word không tự xuống dòng làm vỡ hàng. */
+        /* Word C41-HD: A4 đứng đúng một trang, lề trang 10mm (1cm) cả bốn
+           phía, khung viền là bảng ngoài một ô 190 × 277mm, viền đặt trên
+           ô (Word bỏ qua viền đặt trên thẻ table), đệm trong khung trên
+           12mm, trái / phải 10mm. Bên trong là các bảng riêng cùng bề
+           ngang cố định 170mm, mỗi cột khai bề rộng tuyệt đối bằng cả
+           thuộc tính width (px) lẫn style width (pt) trên col và trên ô
+           để Word giữ đúng cột, không tự giãn bảng vượt mép phải như bản
+           cũ (bản cũ dùng một lưới 8 cột bề rộng phần trăm + nowrap nên
+           Word kéo cột Nội dung chi giãn ra, cắt mất cột Ghi chú và cột
+           CHỦ TÀI KHOẢN). Mọi ô cho xuống dòng tự nhiên, hàng cao tối
+           thiểu (mso-height-rule:atLeast) nên nội dung dài không mất chữ. */
         function buildWordC41HD(dn) {
           var v = c41xVals(dn), dt = v.dt, dp = v.dp, D = "…………";
-          var NW = "white-space:nowrap;overflow:hidden;padding:0";
-          var F = "font-size:11pt;" + NW, B = "font-weight:bold;font-size:11pt;" + NW;
-          var BC = "border:1pt solid #000;vertical-align:middle;font-size:11pt;" + NW;
-          function tr(h, cells) { return '<tr style="height:' + h + 'pt">' + cells + "</tr>"; }
-          function td(span, style, txt) { return '<td colspan="' + span + '" style="' + style + '">' + txt + "</td>"; }
-          var inner = '<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed">' +
-            '<colgroup><col width="8%" /><col width="17%" /><col width="25%" /><col width="2.9%" /><col width="19.3%" /><col width="1.8%" /><col width="12.3%" /><col width="13.7%" /></colgroup>' +
-            tr(13.5, td(4, F, "Đơn vị: Chi bộ Tiểu học Tân Bình 2") + td(4, "text-align:center;" + B, "Mẫu số C41-HD")) +
-            tr(13.5, td(4, F, "Mã số QHNS: ….....................") + td(4, "text-align:center;font-style:italic;font-size:10pt;" + NW, "(Ban hành kèm theo thông tư số 24/2024/TT-BTC")) +
-            tr(13.5, td(4, F, "") + td(4, "text-align:center;font-style:italic;font-size:10pt;" + NW, "ngày 17/4/2024 của Bộ trưởng Bộ Tài Chính)")) +
-            tr(12, td(8, F, "")) +
-            tr(13.5, td(8, "text-align:center;text-transform:uppercase;" + B, "Bảng đề nghị thanh toán")) +
-            tr(13.5, td(2, F, "") + td(4, "text-align:center;font-style:italic;" + F, "Ngày &nbsp;&nbsp;&nbsp;" + dp.d + " &nbsp;&nbsp;&nbsp;&nbsp;tháng &nbsp;&nbsp;&nbsp;" + dp.m + " &nbsp;&nbsp;&nbsp;&nbsp;năm " + dp.y) + td(1, F, "") + td(1, F, "Nợ: ……")) +
-            tr(13.5, td(2, F, "") + td(4, "text-align:center;font-style:italic;" + F, "Số: " + esc(dt.so || "……")) + td(1, F, "") + td(1, F, "Có: ………")) +
-            tr(13.5, td(8, F, "Họ và tên người đề nghị thanh toán: " + esc(dt.nguoi || ""))) +
-            tr(13.5, td(8, F, "Nội dung công việc: " + esc(dt.lydo || ""))) +
-            tr(13.5, td(4, F, "Địa điểm tổ chức thực hiện: " + esc(dt.diadiem || "")) + td(4, F, "Từ ngày: " + (v.tg.tu || D) + " &nbsp;&nbsp;&nbsp;đến ngày: " + (v.tg.den || D))) +
-            tr(10, td(8, F, "")) +
-            tr(13.5, td(1, BC + "text-align:center;font-weight:bold", "STT") + td(4, BC + "text-align:center;font-weight:bold", "Nội dung chi") + td(2, BC + "text-align:center;font-weight:bold", "Số tiền") + td(1, BC + "text-align:center;font-weight:bold", "Ghi chú")) +
-            tr(13.5, td(1, BC + "text-align:center", "A") + td(4, BC + "text-align:center", "B") + td(2, BC + "text-align:center", "C") + td(1, BC + "text-align:center", "D")) +
-            tr(39.5, td(1, BC + "text-align:center", "1") + td(4, BC, esc(v.ndChi)) + td(2, BC + "text-align:right", fmt(v.amt)) + td(1, BC, "")) +
-            tr(21.5, td(1, BC, "") + td(4, BC + "text-align:center;font-weight:bold", "Cộng") + td(2, BC + "text-align:right;font-weight:bold", fmt(v.amt)) + td(1, BC, "")) +
-            tr(4, td(8, F, "")) +
-            tr(13.5, td(8, F, "Kèm theo chứng từ gốc: " + esc(dt.kemtheo || ""))) +
-            tr(13.5, td(8, F, "Số tiền đề nghị thanh toán (viết bằng chữ): " + esc(v.bangchu))) +
-            tr(17, td(8, F, "")) +
-            tr(13.5, td(4, F, "") + td(4, "font-style:italic;" + F, "Tân Long, ngày " + dp.d + " &nbsp;&nbsp;tháng " + dp.m + " &nbsp;&nbsp;năm " + dp.y)) +
-            tr(13.5, td(2, "text-align:center;" + B, "Người đề nghị TT") + td(1, "text-align:center;" + B, "Trưởng Ban") + td(3, "text-align:center;" + B, "Kế toán trưởng") + td(2, "text-align:center;" + B, "CHỦ TÀI KHOẢN")) +
-            tr(76, td(8, F, "")) +
-            tr(13.5, td(2, "text-align:center;" + B, esc(dt.nguoi || "")) + td(1, F, "") + td(3, "text-align:center;" + B, "Lê Thị Cẩm Vân") + td(2, "text-align:center;" + B, "Nguyễn Thị Hồng Thủy")) +
-            "</table>";
-          var body = '<table width="100%" cellpadding="0" cellspacing="0" style="border:1pt solid #000;border-collapse:collapse"><tr style="height:289mm"><td style="padding:52pt 58pt 0 49pt;vertical-align:top">' + inner + "</td></tr></table>";
-          var pageStyle = "@page Section1{size:210mm 297mm;mso-page-orientation:portrait;margin:3mm;mso-header-margin:0mm;mso-footer-margin:0mm}div.Section1{page:Section1}";
+          function pt(mm) { return (mm * 2.83465).toFixed(1) + "pt"; }
+          function px(mm) { return Math.round(mm * 3.7795); }
+          function tbl(cols, rows, extra) {
+            var cg = cols.map(function (c) { return '<col width="' + px(c) + '" style="width:' + pt(c) + '" />'; }).join("");
+            var w = cols.reduce(function (a, b) { return a + b; }, 0);
+            return '<table width="' + px(w) + '" cellpadding="0" cellspacing="0" style="width:' + pt(w) +
+              ";border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm" +
+              (extra || "") + '"><colgroup>' + cg + "</colgroup>" + rows + "</table>";
+          }
+          function td(w, style, txt) {
+            return '<td width="' + px(w) + '" style="width:' + pt(w) + ";padding:0;vertical-align:top;" + style + '">' + txt + "</td>";
+          }
+          function tr(h, cells, rule) {
+            return '<tr style="height:' + h + "pt;mso-height-rule:" + (rule || "atLeast") + '">' + cells + "</tr>";
+          }
+          var F = "font-size:11pt;line-height:13.5pt;";
+          var B = "font-size:11pt;line-height:13.5pt;font-weight:bold;";
+          var C = "text-align:center;";
+          var IT = "font-size:11pt;line-height:13.5pt;font-style:italic;";
+          var TT = C + "font-size:10pt;line-height:13.5pt;font-style:italic;";
+          var BC = "border:1pt solid #000;vertical-align:middle;font-size:11pt;line-height:13.5pt;padding:0 3pt;";
+          var head = tbl([85, 85],
+            tr(13.5, td(85, F, "Đơn vị: Chi bộ Tiểu học Tân Bình 2") + td(85, C + B, "Mẫu số C41-HD")) +
+            tr(13.5, td(85, F, "Mã số QHNS: ….....................") + td(85, TT, "(Ban hành kèm theo Thông tư số 24/2024/TT-BTC")) +
+            tr(13.5, td(85, F, "") + td(85, TT, "ngày 17/4/2024 của Bộ trưởng Bộ Tài chính)")));
+          var title = '<p style="margin:12pt 0 0;text-align:center;font-size:11pt;line-height:13.5pt;font-weight:bold">BẢNG ĐỀ NGHỊ THANH TOÁN</p>';
+          var date = tbl([42.5, 85, 42.5],
+            tr(13.5, td(42.5, F, "") + td(85, C + IT, "Ngày " + dp.d + " tháng " + dp.m + " năm " + dp.y) + td(42.5, F + "padding-left:12mm;", "Nợ: ………")) +
+            tr(13.5, td(42.5, F, "") + td(85, C + IT, "Số: " + esc(dt.so || "……")) + td(42.5, F + "padding-left:12mm;", "Có: ………")));
+          var info =
+            '<p style="margin:0;font-size:11pt;line-height:13.5pt">Họ và tên người đề nghị thanh toán: ' + esc(dt.nguoi || "") + "</p>" +
+            '<p style="margin:0;font-size:11pt;line-height:13.5pt">Nội dung công việc: ' + esc(dt.lydo || "") + "</p>";
+          var place = tbl([100, 70],
+            tr(13.5, td(100, F, "Địa điểm tổ chức thực hiện: " + esc(dt.diadiem || "")) +
+              td(70, F, "Từ ngày: " + (v.tg.tu || D) + " đến ngày: " + (v.tg.den || D))));
+          var data = tbl([14, 94, 31, 31],
+            tr(13.5, td(14, BC + C + "font-weight:bold;", "STT") + td(94, BC + C + "font-weight:bold;", "Nội dung chi") +
+              td(31, BC + C + "font-weight:bold;", "Số tiền") + td(31, BC + C + "font-weight:bold;", "Ghi chú")) +
+            tr(13.5, td(14, BC + C, "A") + td(94, BC + C, "B") + td(31, BC + C, "C") + td(31, BC + C, "D")) +
+            tr(39.5, td(14, BC + C, "1") + td(94, BC, esc(v.ndChi)) +
+              td(31, BC + "text-align:right;", fmt(v.amt)) + td(31, BC, "")) +
+            tr(21.5, td(14, BC, "") + td(94, BC + C + "font-weight:bold;", "Cộng") +
+              td(31, BC + "text-align:right;font-weight:bold;", fmt(v.amt)) + td(31, BC, "")),
+            ";margin-top:10pt");
+          var after =
+            '<p style="margin:4pt 0 0;font-size:11pt;line-height:13.5pt">Kèm theo chứng từ gốc: ' + esc(dt.kemtheo || "") + "</p>" +
+            '<p style="margin:0;font-size:11pt;line-height:13.5pt">Số tiền đề nghị thanh toán (viết bằng chữ): ' + esc(v.bangchu) + "</p>";
+          var tanlong = tbl([85, 85],
+            tr(13.5, td(85, F, "") + td(85, IT, "Tân Long, ngày " + dp.d + " tháng " + dp.m + " năm " + dp.y)),
+            ";margin-top:17pt");
+          var sign = tbl([42.5, 42.5, 42.5, 42.5],
+            tr(13.5, td(42.5, C + B, "Người đề nghị TT") + td(42.5, C + B, "Trưởng Ban") +
+              td(42.5, C + B, "Kế toán trưởng") + td(42.5, C + B, "CHỦ TÀI KHOẢN")) +
+            tr(76, td(42.5, F, "") + td(42.5, F, "") + td(42.5, F, "") + td(42.5, F, ""), "exactly") +
+            tr(13.5, td(42.5, C + B, esc(dt.nguoi || "")) + td(42.5, C + B, "") +
+              td(42.5, C + B, "Lê Thị Cẩm Vân") + td(42.5, C + B, "Nguyễn Thị Hồng Thủy")));
+          var inner = head + title + date + info + place + data + after + tanlong + sign;
+          var body = '<table width="' + px(190) + '" cellpadding="0" cellspacing="0" style="width:' + pt(190) +
+            ';border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm">' +
+            '<colgroup><col width="' + px(190) + '" style="width:' + pt(190) + '" /></colgroup>' +
+            '<tr style="height:' + pt(277) + ';mso-height-rule:atLeast"><td width="' + px(190) +
+            '" style="width:' + pt(190) + ';border:1pt solid #000;padding:12mm 10mm 0 10mm;vertical-align:top">' +
+            inner + "</td></tr></table>";
+          var pageStyle = "@page Section1{size:210mm 297mm;mso-page-orientation:portrait;margin:10mm;mso-header-margin:0mm;mso-footer-margin:0mm}div.Section1{page:Section1}";
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>Bảng đề nghị thanh toán C41-HD ' + esc(dt.so || "") + "</title>" +
             '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
-            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:11pt;line-height:1.15;color:#000}p{margin:0}</style></head><body>' +
+            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:11pt;line-height:13.5pt;color:#000;margin:0}p{margin:0}td p{margin:0}</style></head><body>' +
             '<div class="Section1">' + body + "</div></body></html>";
         }
-        /* Excel C41-HD: A4 đứng, vừa đúng một trang (FitToPage 1 × 1, lề in
-           0,12 inch quanh trang) như ảnh mẫu. Khung viền quanh trang bằng
-           bảng ngoài 1 ô có viền; bên trong thêm cột đệm trái 65px / phải
-           77px, hàng đệm trên 52pt và hàng trống dưới 378pt để khung chạy
-           hết chiều cao trang, nội dung ở nửa trên như ảnh. Cùng lưới 8 cột,
-           thứ tự hàng, cỡ chữ và chiều cao hàng như bản xem trước/in/Word;
-           mọi ô white-space:nowrap, đệm ô 0 để Excel không tự xuống dòng. */
+        /* Excel C41-HD: A4 đứng một trang (FitToPage 1 × 1, lề in 0,39 inch
+           ≈ 1cm cả bốn phía như bản in / Word). Một bảng duy nhất (Excel
+           không giữ bảng lồng trong ô) với lưới cột lấy các mốc chung của
+           bố cục 170mm (0 / 14 / 42,5 / 85 / 100 / 108 / 127,5 / 139 /
+           170mm) cộng cột đệm 10mm hai bên, nên mọi hàng — đầu trang,
+           Địa điểm / Từ ngày, bảng chi, khối ký 4 cột — thẳng cột với bản
+           in và Word. Khung viền quanh trang kẻ bằng viền ngoài của chính
+           bảng: viền trên hàng đệm đầu, viền dưới hàng trống cuối, viền
+           trái / phải hai cột đệm. Hàng đệm trên 34pt (12mm) và hàng trống
+           dưới 350pt để khung chạy hết chiều cao trang, nội dung ở nửa
+           trên. Mọi ô cho xuống dòng, đệm ô 0, không cắt chữ ở mép phải. */
         function buildExcelC41HD(dn) {
           var v = c41xVals(dn), dt = v.dt, dp = v.dp, D = "…………";
-          var NW = "white-space:nowrap;padding:0";
-          var F = "font-size:11pt;" + NW, B = "font-weight:bold;font-size:11pt;" + NW;
-          var BD = "border:1px solid #000;vertical-align:middle;font-size:11pt;" + NW;
+          var F = "font-size:11pt;line-height:13.5pt;padding:0;vertical-align:top;white-space:normal;";
+          var B = "font-size:11pt;line-height:13.5pt;font-weight:bold;padding:0;vertical-align:top;white-space:normal;";
+          var C = "text-align:center;";
+          var IT = "font-size:11pt;line-height:13.5pt;font-style:italic;padding:0;vertical-align:top;white-space:normal;";
+          var TT = C + "font-size:10pt;line-height:13.5pt;font-style:italic;padding:0;vertical-align:top;white-space:normal;";
+          var BD = "border:1px solid #000;vertical-align:middle;font-size:11pt;line-height:13.5pt;padding:0 3pt;white-space:normal;";
+          var FL = F + "border-left:1px solid #000;";
+          var FR = F + "border-right:1px solid #000;";
           function td(span, style, txt) { return '<td colspan="' + span + '" style="' + style + '">' + txt + "</td>"; }
-          function tr(h, cells) { return '<tr style="height:' + h + 'pt">' + td(1, NW, "") + cells + td(1, NW, "") + "</tr>"; }
+          function tr(h, cells) {
+            return '<tr style="height:' + h + 'pt">' + td(1, FL, "") + cells + td(1, FR, "") + "</tr>";
+          }
+          var topRow = '<tr style="height:34pt">' +
+            td(1, FL + "border-top:1px solid #000;", "") +
+            td(8, F + "border-top:1px solid #000;", "") +
+            td(1, FR + "border-top:1px solid #000;", "") + "</tr>";
+          var botRow = '<tr style="height:350pt">' +
+            td(1, FL + "border-bottom:1px solid #000;", "") +
+            td(8, F + "border-bottom:1px solid #000;", "") +
+            td(1, FR + "border-bottom:1px solid #000;", "") + "</tr>";
           var inner = '<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed">' +
-            '<colgroup><col width="65" /><col width="50" /><col width="106" /><col width="156" /><col width="18" /><col width="120" /><col width="11" /><col width="77" /><col width="86" /><col width="77" /></colgroup>' +
-            '<tr style="height:52pt">' + td(10, NW, "") + "</tr>" +
-            tr(13.5, td(4, F, "Đơn vị: Chi bộ Tiểu học Tân Bình 2") + td(4, "text-align:center;" + B, "Mẫu số C41-HD")) +
-            tr(13.5, td(4, F, "Mã số QHNS: ….....................") + td(4, "text-align:center;font-style:italic;font-size:10pt;" + NW, "(Ban hành kèm theo thông tư số 24/2024/TT-BTC")) +
-            tr(13.5, td(4, F, "") + td(4, "text-align:center;font-style:italic;font-size:10pt;" + NW, "ngày 17/4/2024 của Bộ trưởng Bộ Tài Chính)")) +
+            '<colgroup><col width="38" /><col width="53" /><col width="108" /><col width="161" /><col width="57" /><col width="30" /><col width="74" /><col width="43" /><col width="117" /><col width="38" /></colgroup>' +
+            topRow +
+            tr(13.5, td(3, F, "Đơn vị: Chi bộ Tiểu học Tân Bình 2") + td(5, C + B, "Mẫu số C41-HD")) +
+            tr(13.5, td(3, F, "Mã số QHNS: ….....................") + td(5, TT, "(Ban hành kèm theo Thông tư số 24/2024/TT-BTC")) +
+            tr(13.5, td(3, F, "") + td(5, TT, "ngày 17/4/2024 của Bộ trưởng Bộ Tài chính)")) +
             tr(12, td(8, F, "")) +
-            tr(13.5, td(8, "text-align:center;" + B, "BẢNG ĐỀ NGHỊ THANH TOÁN")) +
-            tr(13.5, td(2, F, "") + td(4, "text-align:center;font-style:italic;" + F, "Ngày &nbsp;&nbsp;&nbsp;" + dp.d + " &nbsp;&nbsp;&nbsp;&nbsp;tháng &nbsp;&nbsp;&nbsp;" + dp.m + " &nbsp;&nbsp;&nbsp;&nbsp;năm " + dp.y) + td(1, F, "") + td(1, F, "Nợ: ……")) +
-            tr(13.5, td(2, F, "") + td(4, "text-align:center;font-style:italic;" + F, "Số: " + esc(dt.so || "……")) + td(1, F, "") + td(1, F, "Có: ………")) +
+            tr(13.5, td(8, C + B, "BẢNG ĐỀ NGHỊ THANH TOÁN")) +
+            tr(13.5, td(2, F, "") + td(4, C + IT, "Ngày " + dp.d + " tháng " + dp.m + " năm " + dp.y) + td(2, F + "padding-left:34pt;", "Nợ: ………")) +
+            tr(13.5, td(2, F, "") + td(4, C + IT, "Số: " + esc(dt.so || "……")) + td(2, F + "padding-left:34pt;", "Có: ………")) +
             tr(13.5, td(8, F, "Họ và tên người đề nghị thanh toán: " + esc(dt.nguoi || ""))) +
             tr(13.5, td(8, F, "Nội dung công việc: " + esc(dt.lydo || ""))) +
-            tr(13.5, td(4, F, "Địa điểm tổ chức thực hiện: " + esc(dt.diadiem || "")) + td(4, F, "Từ ngày: " + (v.tg.tu || D) + " &nbsp;&nbsp;&nbsp;đến ngày: " + (v.tg.den || D))) +
+            tr(13.5, td(4, F, "Địa điểm tổ chức thực hiện: " + esc(dt.diadiem || "")) +
+              td(4, F, "Từ ngày: " + (v.tg.tu || D) + " đến ngày: " + (v.tg.den || D))) +
             tr(10, td(8, F, "")) +
-            tr(13.5, td(1, BD + "text-align:center;font-weight:bold", "STT") + td(4, BD + "text-align:center;font-weight:bold", "Nội dung chi") + td(2, BD + "text-align:center;font-weight:bold", "Số tiền") + td(1, BD + "text-align:center;font-weight:bold", "Ghi chú")) +
-            tr(13.5, td(1, BD + "text-align:center", "A") + td(4, BD + "text-align:center", "B") + td(2, BD + "text-align:center", "C") + td(1, BD + "text-align:center", "D")) +
-            tr(39.5, td(1, BD + "text-align:center", "1") + td(4, BD, esc(v.ndChi)) + td(2, BD + "text-align:right", fmt(v.amt)) + td(1, BD, "")) +
-            tr(21.5, td(1, BD, "") + td(4, BD + "text-align:center;font-weight:bold", "Cộng") + td(2, BD + "text-align:right;font-weight:bold", fmt(v.amt)) + td(1, BD, "")) +
+            tr(13.5, td(1, BD + C + "font-weight:bold;", "STT") + td(4, BD + C + "font-weight:bold;", "Nội dung chi") +
+              td(2, BD + C + "font-weight:bold;", "Số tiền") + td(1, BD + C + "font-weight:bold;", "Ghi chú")) +
+            tr(13.5, td(1, BD + C, "A") + td(4, BD + C, "B") + td(2, BD + C, "C") + td(1, BD + C, "D")) +
+            tr(39.5, td(1, BD + C, "1") + td(4, BD, esc(v.ndChi)) +
+              td(2, BD + "text-align:right;", fmt(v.amt)) + td(1, BD, "")) +
+            tr(21.5, td(1, BD, "") + td(4, BD + C + "font-weight:bold;", "Cộng") +
+              td(2, BD + "text-align:right;font-weight:bold;", fmt(v.amt)) + td(1, BD, "")) +
             tr(4, td(8, F, "")) +
             tr(13.5, td(8, F, "Kèm theo chứng từ gốc: " + esc(dt.kemtheo || ""))) +
             tr(13.5, td(8, F, "Số tiền đề nghị thanh toán (viết bằng chữ): " + esc(v.bangchu))) +
             tr(17, td(8, F, "")) +
-            tr(13.5, td(4, F, "") + td(4, "font-style:italic;" + F, "Tân Long, ngày " + dp.d + " &nbsp;&nbsp;tháng " + dp.m + " &nbsp;&nbsp;năm " + dp.y)) +
-            tr(13.5, td(2, "text-align:center;" + B, "Người đề nghị TT") + td(1, "text-align:center;" + B, "Trưởng Ban") + td(3, "text-align:center;" + B, "Kế toán trưởng") + td(2, "text-align:center;" + B, "CHỦ TÀI KHOẢN")) +
+            tr(13.5, td(4, F, "") + td(4, IT, "Tân Long, ngày " + dp.d + " tháng " + dp.m + " năm " + dp.y)) +
+            tr(13.5, td(2, C + B, "Người đề nghị TT") + td(2, C + B, "Trưởng Ban") +
+              td(2, C + B, "Kế toán trưởng") + td(2, C + B, "CHỦ TÀI KHOẢN")) +
             tr(76, td(8, F, "")) +
-            tr(13.5, td(2, "text-align:center;" + B, esc(dt.nguoi || "")) + td(1, F, "") + td(3, "text-align:center;" + B, "Lê Thị Cẩm Vân") + td(2, "text-align:center;" + B, "Nguyễn Thị Hồng Thủy")) +
-            '<tr style="height:378pt">' + td(10, NW, "") + "</tr>" +
+            tr(13.5, td(2, C + B, esc(dt.nguoi || "")) + td(2, C + B, "") +
+              td(2, C + B, "Lê Thị Cẩm Vân") + td(2, C + B, "Nguyễn Thị Hồng Thủy")) +
+            botRow +
             "</table>";
-          var framed = '<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td style="border:1px solid #000;padding:0;vertical-align:top">' + inner + "</td></tr></table>";
-          return excelWrapHTML("Bang de nghi thanh toan C41-HD", framed, false,
-            '<x:PageMargins x:Left="0.12" x:Right="0.12" x:Top="0.12" x:Bottom="0.12" x:Header="0" x:Footer="0" />');
+          return excelWrapHTML("Bang de nghi thanh toan C41-HD", inner, false,
+            '<x:PageMargins x:Left="0.39" x:Right="0.39" x:Top="0.39" x:Bottom="0.39" x:Header="0" x:Footer="0" />');
         }
         /* Khối xem trước C41-HD: hiện ngay trong mục Chứng từ khi bấm nút
            “Mẫu C41-HD” trên thẻ Giấy đề nghị chi hoặc nút trong hộp thoại xuất. */
@@ -5029,7 +5346,7 @@
           var created = false;
           if (found) { found.data = data; }
           else {
-            found = { id: "ct" + Date.now().toString(36), type: "c44", data: data };
+            found = { id: "ct" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), type: "c44", data: data };
             docs.unshift(found);
             created = true;
           }
@@ -5039,9 +5356,9 @@
         };
 
         /* Điểm móc cho đồng bộ Google Drive: nạp lại danh sách chứng từ từ
-           localStorage, bổ sung / cấp số Phiếu chi tự tạo còn thiếu, đồng bộ
-           lại hai sổ theo số PC mới cấp rồi vẽ lại mục Chứng từ — KHÔNG tải
-           lại trang. */
+           localStorage, bổ sung cặp còn thiếu, đánh số lại toàn bộ cặp
+           Giấy – Phiếu theo ngày, đồng bộ lại hai sổ theo số PC mới rồi
+           vẽ lại mục Chứng từ — KHÔNG tải lại trang. */
         window.__chiboReloadChungtu = function () {
           try {
             var r = window.localStorage.getItem(KEY);
@@ -5055,13 +5372,16 @@
           renderAll();
         };
 
-        /* Mở trang: rà soát toàn bộ cặp Giấy đề nghị chi – Phiếu chi đã lưu
-           từ trước — cặp đã liên kết thì đồng bộ số Giấy theo số Phiếu và
-           ngày Phiếu theo ngày Giấy (không tạo chứng từ mới, không đổi nội
-           dung/số tiền/người nhận); Giấy chưa có Phiếu hoặc Phiếu chưa có
-           Giấy thì bổ sung bên còn thiếu cùng số, cùng ngày, cùng nội dung,
-           người nhận, số tiền. Mục sổ sách chạy sau sẽ ghi đúng số PC vào
-           cột Số hiệu của đúng một dòng chi ở mỗi sổ. */
+        /* Mở trang: rà soát và tự chỉnh toàn bộ cặp Giấy đề nghị chi –
+           Phiếu chi đã lưu từ trước cho đúng, khoa học, nhất quán — cặp
+           đã liên kết thì ngày Phiếu theo ngày Giấy rồi đánh số lại đồng
+           thời cả hai bên theo thứ tự ngày tăng dần trong năm (không tạo
+           chứng từ mới, không đổi ngày/nội dung/số tiền/người nhận);
+           Giấy chưa có Phiếu hoặc Phiếu chưa có Giấy thì bổ sung bên còn
+           thiếu cùng ngày, cùng nội dung, người nhận, số tiền. Mục sổ
+           sách chạy sau sẽ ghi đúng số PC mới vào cột Số hiệu của đúng
+           một dòng chi ở mỗi sổ và rà soát toàn bộ dữ liệu, chỗ mâu thuẫn
+           không tự quyết được thì hiện cảnh báo để cô quyết. */
         ensureDnPcPairs();
         renderAll();
       })();
@@ -7098,6 +7418,7 @@
           fillDoiChieu();
           if (typeof fillBC01Cells === "function") fillBC01Cells();
           renderBaocaoPeriod();
+          renderDataHealth();
         }
 
         /* ---------- Sự kiện: nút Thêm, Sửa, Xóa ---------- */
@@ -8707,34 +9028,217 @@
         if (migrateDuaRows()) persist();
         if (migrateMemberRoles()) persist();
 
-        /* Mở trang: đồng bộ lại mọi nhóm chứng từ (Giấy đề nghị chi / Phiếu
-           chi) vào cả hai sổ — khoản chi nào có chứng từ mà chưa có dòng sổ
-           (kể cả Phiếu chi vừa được mục Chứng từ tự tạo bổ sung và cấp số cho
-           giấy đề nghị lưu từ trước) thì có đúng một dòng ghi số PC ở cột Số
-           hiệu; phiếu tự tạo dùng chung dòng với giấy đề nghị của nó, không
-           sinh dòng thứ hai. Mục Chứng từ cũng gọi lại hàm này sau khi nạp
-           dữ liệu đồng bộ để dòng sổ theo đúng số PC vừa cấp. */
+        /* Rà soát toàn bộ dữ liệu và hiện kết quả ở Tổng quan (cảnh báo
+           hiện thêm ở mục Chứng từ): cặp Giấy đề nghị – Phiếu chi đủ hai
+           bên, cùng số, cùng ngày, số thứ tự tăng dần liên tục theo ngày
+           trong năm, số tiền hai bên giống nhau; mỗi cặp có đúng một
+           dòng ở Sổ quỹ và một dòng ở Sổ thu – chi, đúng số PC, ngày, số
+           tiền chi; không dòng chi trùng số phiếu, không dòng chi trống
+           số phiếu, không dòng chi ghi số PC không có chứng từ; Đối
+           chiếu Cổng mỗi tháng một hàng, đã đóng + chưa đóng = tổng số
+           đảng viên; tổng thu, tổng chi, tồn hai sổ bằng nhau.
+           Phần tự chỉnh được (đánh số lại theo ngày, bổ sung cặp/dòng
+           còn thiếu, cập nhật số PC/ngày/số tiền dòng sổ theo chứng từ,
+           chuẩn hoá Đối chiếu Cổng mỗi tháng một hàng) đã chạy trước
+           bước này; chỗ nào còn mâu thuẫn không tự quyết được thì liệt
+           kê rõ ở đây để cô quyết — trang không tự sửa số tiền, không tự
+           xóa chứng từ gốc hay dòng sổ cô gõ tay. */
+        function renderDataHealth() {
+          var el = document.getElementById("data-health");
+          var elCt = document.getElementById("ct-data-health");
+          if (!el && !elCt) return;
+          try {
+            var warns = [];
+            var docsAll = ctReadDocs();
+            var dns = docsAll.filter(function (d) { return d.type === "denghi"; });
+            var pcs = docsAll.filter(function (d) { return d.type === "phieuchi"; });
+            if (dns.length !== pcs.length) {
+              warns.push("Số Giấy đề nghị chi (" + dns.length + ") chưa bằng số Phiếu chi (" + pcs.length + ") — cô kiểm tra chứng từ trùng hoặc thiếu cặp giúp em, trang không tự xóa chứng từ của cô.");
+            }
+            var pcByDn = {};
+            pcs.forEach(function (pc) {
+              var dnId = pc._pairId || pc._autoFromDn || "";
+              if (dnId) {
+                if (!pcByDn[dnId]) pcByDn[dnId] = [];
+                pcByDn[dnId].push(pc);
+              }
+            });
+            var pairList = [];
+            dns.forEach(function (dn) {
+              var linked = pcByDn[dn.id] || [];
+              if (!linked.length && dn._linkedPcId) {
+                linked = pcs.filter(function (pc) { return pc.id === dn._linkedPcId; });
+              }
+              var dnSo = String((dn.data && dn.data.so) || "").trim() || "(chưa có số)";
+              if (linked.length !== 1) {
+                warns.push("Giấy đề nghị chi " + dnSo + " đang có " + linked.length + " Phiếu chi liên kết (đúng phải là 1) — cô kiểm tra giúp em, trang không tự xóa chứng từ của cô.");
+                return;
+              }
+              var pc = linked[0];
+              pairList.push({ dn: dn, pc: pc });
+              var pcSo = String((pc.data && pc.data.so) || "").trim() || "(chưa có số)";
+              if (ctNormSo(dnSo.replace(/đn/i, "PC")) !== ctNormSo(pcSo)) {
+                warns.push("Cặp Giấy " + dnSo + " và Phiếu " + pcSo + " chưa cùng số thứ tự — cô kiểm tra giúp em.");
+              }
+              var dnNgay = String((dn.data && dn.data.ngay) || "");
+              var pcNgay = String((pc.data && pc.data.ngay) || "");
+              if (!/^\d{4}-\d{2}-\d{2}$/.test(dnNgay)) {
+                warns.push("Giấy đề nghị chi " + dnSo + " chưa ghi ngày hợp lệ nên chưa xếp được số thứ tự theo ngày — cô bổ sung ngày giúp em.");
+              } else if (dnNgay !== pcNgay) {
+                warns.push("Cặp Giấy " + dnSo + " (ngày " + fmtDate(dnNgay) + ") và Phiếu " + pcSo + " (ngày " + fmtDate(pcNgay) + ") chưa cùng ngày — cô kiểm tra giúp em.");
+              }
+              if (parseMoney(dn.data && dn.data.sotien) !== parseMoney(pc.data && pc.data.sotien)) {
+                warns.push("Số tiền Giấy " + dnSo + " (" + fmt(dn.data && dn.data.sotien) + " đ) chưa giống Phiếu " + pcSo + " (" + fmt(pc.data && pc.data.sotien) + " đ) — trang không tự sửa số tiền, cô quyết giúp em số đúng rồi sửa ở chứng từ.");
+              }
+            });
+            /* Số thứ tự trong từng năm phải là 01, 02, 03… theo ngày tăng dần */
+            var byYear = {};
+            pairList.forEach(function (pr) {
+              var ngay = String((pr.pc.data && pr.pc.data.ngay) || "");
+              if (!/^\d{4}-\d{2}-\d{2}$/.test(ngay)) return;
+              var y = ngay.slice(0, 4);
+              if (!byYear[y]) byYear[y] = [];
+              byYear[y].push({ ngay: ngay, num: ctSoNum(pr.pc.data && pr.pc.data.so), so: String((pr.pc.data && pr.pc.data.so) || "") });
+            });
+            Object.keys(byYear).forEach(function (y) {
+              var list = byYear[y].slice().sort(function (a, b) {
+                if (a.ngay !== b.ngay) return a.ngay < b.ngay ? -1 : 1;
+                return a.num - b.num;
+              });
+              var badOrder = list.some(function (it, i) { return it.num !== i + 1; });
+              if (badOrder) {
+                warns.push("Số thứ tự Giấy đề nghị / Phiếu chi năm " + y + " chưa tăng dần liên tục theo ngày (theo ngày đang là: " + list.map(function (it) { return it.so; }).join(", ") + ") — cô kiểm tra giúp em.");
+              }
+            });
+            var pcSoSet = {};
+            pcs.forEach(function (pc) { pcSoSet[ctNormSo(pc.data && pc.data.so)] = pc; });
+            [["soquy", "Sổ quỹ"], ["sothuchi", "Sổ thu – chi"]].forEach(function (book) {
+              var key = book[0], label = book[1];
+              var rows = DB[key] || [];
+              pairList.forEach(function (pr) {
+                var gk = "g:pair:" + pr.dn.id;
+                var linkedRows = rows.filter(function (r) { return r._ctGroup === gk; });
+                var pcSo = String((pr.pc.data && pr.pc.data.so) || "");
+                if (linkedRows.length !== 1) {
+                  warns.push(label + " đang có " + linkedRows.length + " dòng cho Phiếu " + pcSo + " (đúng phải là 1 dòng) — cô kiểm tra dòng trùng hoặc dòng thiếu giúp em, trang không tự xóa dòng sổ của cô.");
+                } else {
+                  var r = linkedRows[0];
+                  if (ctNormSo(r.sophieu) !== ctNormSo(pcSo) ||
+                      String(r.ngay || "") !== String((pr.pc.data && pr.pc.data.ngay) || "") ||
+                      parseMoney(r.chi) !== parseMoney(pr.pc.data && pr.pc.data.sotien)) {
+                    warns.push("Dòng " + label + " của Phiếu " + pcSo + " chưa khớp chứng từ (số phiếu, ngày hoặc số tiền chi) — cô kiểm tra giúp em.");
+                  }
+                }
+              });
+              var seenSo = {};
+              rows.forEach(function (r) {
+                var chi = parseMoney(r.chi), thu = parseMoney(r.thu);
+                var so = String(r.sophieu || "").trim();
+                var content = key === "soquy" ? r.diengiai : r.noidung;
+                if (chi > 0 && !so) {
+                  warns.push(label + " có dòng chi ngày " + fmtDate(r.ngay) + " “" + String(content || "") + "” " + fmt(chi) + " đ chưa ghi số phiếu — cô bổ sung số phiếu hoặc quyết giúp em, trang không tự xóa dòng này.");
+                }
+                if (so && (chi > 0 || thu > 0)) {
+                  var k2 = (chi > 0 ? "chi:" : "thu:") + ctNormSo(so);
+                  seenSo[k2] = (seenSo[k2] || 0) + 1;
+                  if (seenSo[k2] === 2) {
+                    warns.push(label + " có số phiếu " + so + " xuất hiện ở nhiều dòng — cô kiểm tra dòng trùng giúp em, trang không tự xóa dòng sổ của cô.");
+                  }
+                }
+                if (chi > 0 && /^pc[- ]?\d/i.test(so) && !pcSoSet[ctNormSo(so)]) {
+                  warns.push(label + " có dòng chi ghi số " + so + " nhưng không có Phiếu chi " + so + " trong mục Chứng từ — cô kiểm tra giúp em.");
+                }
+              });
+            });
+            dcTongRows().forEach(function (r) {
+              if ((Number(r.paid) || 0) + (Number(r.unpaid) || 0) !== (Number(r.total) || 0)) {
+                warns.push("Đối chiếu Cổng tháng " + dcMonthLabel(r.month) + ": đã đóng (" + (Number(r.paid) || 0) + ") + chưa đóng (" + (Number(r.unpaid) || 0) + ") chưa bằng tổng số đảng viên (" + (Number(r.total) || 0) + ") — cô kiểm tra số liệu trên Cổng giúp em.");
+              }
+              if ((Number(r.money) || 0) < 0) {
+                warns.push("Đối chiếu Cổng tháng " + dcMonthLabel(r.month) + " đang ghi số tiền giữ lại âm (" + fmt(r.money) + " đ) — cô kiểm tra giúp em.");
+              }
+            });
+            var sq = ledgerTotals("soquy");
+            var stc = ledgerTotals("sothuchi");
+            var hasData = docsAll.length > 0 || (DB.soquy || []).length > 0 || (DB.sothuchi || []).length > 0 ||
+              dcTongRows().length > 0 || sq.hasOpen || stc.hasOpen;
+            if (hasData && (sq.tongThu !== stc.tongThu || sq.chi !== stc.chi || sq.ton !== stc.ton)) {
+              warns.push("Hai sổ chưa bằng nhau: Sổ quỹ thu " + fmt(sq.tongThu) + " đ, chi " + fmt(sq.chi) + " đ, tồn " + fmt(sq.ton) + " đ; Sổ thu – chi thu " + fmt(stc.tongThu) + " đ, chi " + fmt(stc.chi) + " đ, tồn " + fmt(stc.ton) + " đ. Trang không tự sửa số tiền — cô kiểm tra dòng lệch giúp em.");
+            }
+            var warnHTML = "<strong>Cần cô kiểm tra — dữ liệu còn chỗ chưa nhất quán:</strong><ul>" +
+              warns.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>";
+            if (el) {
+              el.style.display = "block";
+              if (warns.length) {
+                el.className = "data-health warn";
+                el.innerHTML = warnHTML;
+              } else if (hasData) {
+                el.className = "data-health ok";
+                el.innerHTML = "<strong>Đã rà soát toàn bộ dữ liệu:</strong> Giấy đề nghị chi và Phiếu chi đủ cặp hai bên, cùng số, cùng ngày, số thứ tự tăng dần theo ngày; Sổ quỹ và Sổ thu – chi khớp từng chứng từ, không phát hiện dòng trùng số phiếu hay dòng chi trống số phiếu; Đối chiếu Cổng mỗi tháng một hàng; tổng thu, tổng chi và tồn hai sổ bằng nhau (tồn " + fmt(sq.ton) + " đ).";
+              } else {
+                el.className = "data-health ok";
+                el.innerHTML = "Chưa có dữ liệu để rà soát. Lập chứng từ hoặc nhập số liệu, trang sẽ tự kiểm tra tính nhất quán và hiện cảnh báo ở đây nếu có chỗ mâu thuẫn.";
+              }
+            }
+            if (elCt) {
+              if (warns.length) {
+                elCt.style.display = "block";
+                elCt.innerHTML = warnHTML;
+              } else {
+                elCt.style.display = "none";
+                elCt.innerHTML = "";
+              }
+            }
+          } catch (e) {
+            if (el) el.style.display = "none";
+            if (elCt) elCt.style.display = "none";
+          }
+        }
+        /* Mở trang: rà soát và tự chỉnh toàn bộ dữ liệu cho đúng, khoa
+           học, nhất quán — chuẩn hoá Đối chiếu Cổng mỗi tháng một hàng,
+           đồng bộ lại mọi nhóm chứng từ (Giấy đề nghị chi / Phiếu chi,
+           đã đánh số lại theo ngày ở mục Chứng từ) vào cả hai sổ: khoản
+           chi nào có chứng từ mà chưa có dòng sổ thì có đúng một dòng
+           ghi số PC mới ở cột Số hiệu, dòng đã có thì cập nhật số PC,
+           ngày, nội dung, số tiền theo chứng từ; phiếu tự tạo dùng
+           chung dòng với giấy đề nghị của nó, không sinh dòng thứ hai.
+           Mục Chứng từ cũng gọi lại hàm này sau khi lưu chứng từ / nạp
+           dữ liệu đồng bộ để dòng sổ theo đúng số PC mới. Cuối cùng rà
+           soát toàn bộ dữ liệu (renderDataHealth), chỗ mâu thuẫn không
+           tự quyết được thì hiện cảnh báo rõ để cô quyết. */
         function syncAllDocGroups() {
+          try {
+            var dcBefore = JSON.stringify(DB.dcTongThang || {}) + "|" + JSON.stringify(DB.dcTong || null) + "|" + String(DB.dcTongSel || "");
+            DB.dcTongThang = dcNormalizeTong(DB);
+            dcSyncTongMirror();
+            var dcAfter = JSON.stringify(DB.dcTongThang || {}) + "|" + JSON.stringify(DB.dcTong || null) + "|" + String(DB.dcTongSel || "");
+            if (dcBefore !== dcAfter) persist();
+          } catch (e) {}
           var seen = {};
-          var docIds = {};
           ctReadDocs().forEach(function (d) {
-            docIds[d.id] = true;
             var gk = ctGroupKey(d);
             if (gk && !seen[gk]) { seen[gk] = true; ctSyncGroup(gk); }
           });
-          /* Dòng sổ tự tạo mà cặp chứng từ không còn tồn tại (đã xóa chứng
-             từ) thì gỡ khỏi sổ; dòng gõ tay được gắn vào vẫn giữ nguyên */
+          /* Dòng sổ gắn với cặp chứng từ không còn tồn tại (đã xóa chứng
+             từ): dòng do trang tự tạo thì gỡ khỏi sổ; dòng gõ tay được
+             gắn vào thì chỉ gỡ dấu gắn, giữ nguyên dòng của cô (nếu dòng
+             đó trùng số phiếu với dòng khác, thanh rà soát sẽ cảnh báo) */
           var cleaned = false;
           ["soquy", "sothuchi"].forEach(function (key) {
-            var before = DB[key].length;
             DB[key] = DB[key].filter(function (r) {
-              if (r._ctGroup && r._ctAuto && !r._ctAttached && r._ctDocs && r._ctDocs.length &&
-                  !r._ctDocs.some(function (id) { return docIds[id]; })) return false;
+              if (r._ctGroup && !seen[r._ctGroup]) {
+                if (r._ctAuto && !r._ctAttached) { cleaned = true; return false; }
+                delete r._ctGroup;
+                delete r._ctAttached;
+                delete r._ctDocs;
+                delete r._ctManual;
+                cleaned = true;
+              }
               return true;
             });
-            if (DB[key].length !== before) cleaned = true;
           });
           if (cleaned) { persist(); renderAll2(); }
+          renderDataHealth();
         }
         window.__chiboLedgerSyncAllGroups = syncAllDocGroups;
         syncAllDocGroups();
@@ -9205,13 +9709,13 @@
           var pageStyle = "@page Section1{size:21cm 29.7cm;mso-page-orientation:portrait;margin:10mm 6.4mm 10mm 6.4mm;mso-header-margin:0mm;mso-footer-margin:0mm;mso-paper-source:0}div.Section1{page:Section1}";
           var body =
             '<p style="text-align:right;margin:0"><b>Mẫu số: C44-HD</b></p>' +
-            '<table width="100%" cellpadding="0" cellspacing="0" style="font-size:11.5pt"><tr><td style="font-weight:bold;text-transform:uppercase">ĐẢNG BỘ TIỂU HỌC TÂN HUỀ<br />CHI BỘ TIỂU HỌC TÂN BÌNH 2<br /><span style="margin-left:76pt">***</span></td><td style="text-align:right;vertical-align:top"><b>ĐẢNG CỘNG SẢN VIỆT NAM</b></td></tr></table>' +
+            '<table width="745" cellpadding="0" cellspacing="0" style="width:559pt;border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm;font-size:11.5pt"><colgroup><col width="373" style="width:279.5pt" /><col width="373" style="width:279.5pt" /></colgroup><tr><td width="373" style="width:279.5pt;padding:0;font-weight:bold;text-transform:uppercase">ĐẢNG BỘ TIỂU HỌC TÂN HUỀ<br />CHI BỘ TIỂU HỌC TÂN BÌNH 2<br /><span style="margin-left:76pt">***</span></td><td width="373" style="width:279.5pt;padding:0;text-align:right;vertical-align:top"><b>ĐẢNG CỘNG SẢN VIỆT NAM</b></td></tr></table>' +
             '<h1 style="text-align:center;font-size:15pt;text-transform:uppercase;margin:6pt 0 2pt">Bảng kê chi tiền</h1>' +
             '<p style="margin:1pt 0 1pt 8mm">- Nội dung: ' + esc(c.noidungText) + "</p>" +
             '<p style="margin:1pt 0 1pt 8mm">- Địa điểm: ' + esc(c.diadiem || "") + "</p>" +
             '<p style="margin:1pt 0 1pt 8mm">- Thời gian: ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</p>" +
             '<p style="text-align:right;margin:2pt 0">Đơn vị tính: Đồng</p>' +
-            '<table class="dt44" width="100%" border="1" cellpadding="0" cellspacing="0"><colgroup><col width="4%" /><col width="22%" /><col width="13%" /><col width="18%" /><col width="6%" /><col width="8%" /><col width="10%" /><col width="19%" /></colgroup><thead><tr><th>Số TT</th><th>Họ và tên</th><th>Chức vụ</th><th>Đơn vị công tác</th><th>Số lượng</th><th>Định mức</th><th>Số tiền</th><th>Ký nhận</th></tr>' +
+            '<table class="dt44" width="745" border="1" cellpadding="0" cellspacing="0" style="width:559pt"><colgroup><col width="30" style="width:22.4pt" /><col width="164" style="width:123pt" /><col width="97" style="width:72.6pt" /><col width="134" style="width:100.6pt" /><col width="45" style="width:33.4pt" /><col width="60" style="width:44.8pt" /><col width="74" style="width:55.8pt" /><col width="142" style="width:106.3pt" /></colgroup><thead><tr><th>Số TT</th><th>Họ và tên</th><th>Chức vụ</th><th>Đơn vị công tác</th><th>Số lượng</th><th>Định mức</th><th>Số tiền</th><th>Ký nhận</th></tr>' +
             '<tr><th>1</th><th>2</th><th>3</th><th>5</th><th>6</th><th>7</th><th>9</th><th>10</th></tr></thead><tbody>' +
             rows +
             '<tr><td></td><td style="font-weight:bold">Tổng cộng</td><td></td><td></td><td style="text-align:center;font-weight:bold">' + c.members.length + '</td><td></td><td style="text-align:right;font-weight:bold">' + fmt(c.total) + "</td><td></td></tr>" +
@@ -9219,15 +9723,15 @@
             '<p style="margin:3pt 0 0">Tổng số người: ' + c.members.length + " người.</p>" +
             '<p style="margin:1pt 0 0">Tổng số tiền bằng chữ: <b>' + esc(soThanhChu(c.total)) + "</b></p>" +
             '<p style="text-align:right;font-style:italic;white-space:nowrap;margin:4pt 0 0">Tân Long, ngày ' + pad2(c.dp.d) + " tháng " + c.dp.m + " năm " + c.dp.y + "</p>" +
-            '<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:4pt"><tr>' +
-            '<td style="text-align:center;vertical-align:top;width:33.33%"><b style="font-size:12pt">Người lập</b><br /><br /><br /><b>Trần Vĩnh Thiên Nhi</b></td>' +
-            '<td style="text-align:center;vertical-align:top;width:33.33%"><b style="font-size:12pt">Bí thư Chi bộ</b><br /><br /><br /><b>Nguyễn Thị Hồng Thủy</b></td>' +
-            '<td style="text-align:center;vertical-align:top;width:33.34%"><b style="font-size:12pt">Kế toán trưởng</b><br /><br /><br /><b>Lê Thị Cẩm Vân</b></td>' +
+            '<table width="745" cellpadding="0" cellspacing="0" style="width:559pt;border-collapse:collapse;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm;margin-top:4pt"><colgroup><col width="248" style="width:186.2pt" /><col width="248" style="width:186.2pt" /><col width="248" style="width:186.2pt" /></colgroup><tr>' +
+            '<td width="248" style="width:186.2pt;padding:0;text-align:center;vertical-align:top"><b style="font-size:12pt">Người lập</b><br /><br /><br /><b>Trần Vĩnh Thiên Nhi</b></td>' +
+            '<td width="248" style="width:186.2pt;padding:0;text-align:center;vertical-align:top"><b style="font-size:12pt">Bí thư Chi bộ</b><br /><br /><br /><b>Nguyễn Thị Hồng Thủy</b></td>' +
+            '<td width="248" style="width:186.2pt;padding:0;text-align:center;vertical-align:top"><b style="font-size:12pt">Kế toán trưởng</b><br /><br /><br /><b>Lê Thị Cẩm Vân</b></td>' +
             "</tr></table>";
           return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
             '<head><meta charset="utf-8" /><title>Bảng kê chi tiền C44-HD tháng ' + c.mp.m + "/" + c.mp.y + "</title>" +
             '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
-            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.3;color:#000}td.num{text-align:right}table.dt44{border-collapse:collapse;width:100%;table-layout:fixed}table.dt44 th,table.dt44 td{border:1pt solid #000;padding:1.5pt 3pt;font-size:10.5pt;line-height:1.12}table.dt44 th{text-align:center}table.dt44 td.dv{font-size:9.5pt}table.dt44 tr.c44-row{height:0.5cm;mso-height-rule:exactly}table.dt44 tr.c44-row td{height:0.5cm;padding-top:0;padding-bottom:0;vertical-align:middle}</style></head><body>' +
+            "<style>" + pageStyle + 'body{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.3;color:#000;margin:0}td.num{text-align:right;white-space:nowrap}td p{margin:0}table.dt44{border-collapse:collapse;width:559pt;table-layout:fixed;mso-table-layout-alt:fixed;mso-table-lspace:0pt;mso-table-rspace:0pt;mso-cellspacing:0;mso-padding-alt:0cm 0cm 0cm 0cm}table.dt44 th,table.dt44 td{border:1pt solid #000;padding:1.5pt 3pt;font-size:10.5pt;line-height:1.12}table.dt44 th{text-align:center}table.dt44 td.dv{font-size:9.5pt}table.dt44 tr.c44-row{height:0.5cm;mso-height-rule:exactly}table.dt44 tr.c44-row td{height:0.5cm;padding-top:0;padding-bottom:0;vertical-align:middle}</style></head><body>' +
             '<div class="Section1">' + body + "</div></body></html>";
         }
         function c44ExcelHTML() { return c44ExcelHTMLV(c44LiveView()); }
