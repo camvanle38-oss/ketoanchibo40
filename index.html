@@ -609,6 +609,19 @@
       .btn-create:hover{background:var(--gold-soft);border-color:#d9c48d}
       .btn-create.solid{background:var(--red);border-color:var(--red-dark);color:#fff;box-shadow:0 4px 12px rgba(158,27,27,.22)}
       .btn-create.solid:hover{background:var(--red-dark)}
+      /* Thanh kiểm tra đủ cặp Giấy đề nghị chi – Phiếu chi: tổng số hai bên
+         luôn hiện rõ ở mục Chứng từ để cô đối chiếu đủ chứng từ hai bên */
+      .pair-counts{
+        display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:20px;
+        border:1px solid #e7d6a8;border-radius:14px;background:#fffdf6;padding:14px 18px;
+      }
+      .pair-count{font-size:15px;font-weight:700;color:var(--ink)}
+      .pair-count strong{font-size:19px;font-weight:800}
+      .pair-count.pc-dn strong{color:var(--amber)}
+      .pair-count.pc-pc strong{color:var(--red-dark)}
+      .pair-status{font-size:14px;font-weight:700;line-height:1.5}
+      .pair-status.ok{color:var(--green)}
+      .pair-status.warn{color:#8c1d1d}
       .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
       .chip{
         border:1px solid var(--line);background:var(--surface);color:var(--ink);
@@ -1571,7 +1584,7 @@
               <li>Mỗi lần thu hoặc chi tiền mặt đều ghi ngay một dòng, kèm số Phiếu thu / Phiếu chi tương ứng.</li>
               <li>Cột Tồn là số tiền mặt Thủ quỹ đang giữ sau giao dịch đó; cuối tháng đối chiếu số tồn với tiền mặt thực tế.</li>
               <li>Chỉ ghi khoản chi đã có Giấy đề nghị chi được Bí thư duyệt và Phiếu chi kèm theo.</li>
-              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ — ví dụ thêm số Phiếu chi vào dòng mới có Giấy đề nghị chi; số phiếu cô gõ tay vào được giữ nguyên, không bị lần đồng bộ sau từ Giấy đề nghị chi ghi đè. Sửa ở chứng từ gốc thì sổ vẫn tự cập nhật theo các ô cô chưa sửa tay.</li>
+              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Mỗi Giấy đề nghị chi đi với đúng một Phiếu chi liên kết cùng số, cùng ngày; sửa số, ngày hoặc số tiền ở chứng từ thì dòng sổ này cập nhật đúng số Phiếu, ngày và số tiền mới, không sinh dòng trùng. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ; các ô khác cô sửa tay trong sổ vẫn được giữ nguyên khi sổ đồng bộ lại từ chứng từ.</li>
               <li>In hoặc xuất file: nút In, Tải Word và Tải Excel đều chỉ xuất đúng tháng đang chọn, mỗi tháng một file riêng, tên file ghi rõ tháng năm (ví dụ So-quy-tien-mat-thang-11-2026) để dễ in, dễ lưu. Cần sổ giấy để điền tay cũng chọn tháng rồi bấm nút xuất Excel Sổ quỹ S11-H ở dưới.</li>
             </ul>
           </div>
@@ -1638,7 +1651,7 @@
               <li>Thu đảng phí tự hiện theo từng tháng đã lưu ở mục Đối chiếu Cổng: mỗi tháng một dòng “Thu đảng phí tháng …” với số tiền Chi bộ giữ lại của tháng đó, xếp đúng thứ tự thời gian trong sổ; tháng chưa lưu số liệu thì không có dòng thu của tháng đó.</li>
               <li>Mỗi khoản chi ghi kèm số Phiếu chi và khoản chi theo bảng Tra cứu khoản chi để cuối kỳ lập báo cáo.</li>
               <li>Khoản chi vượt định mức của Quy chế chỉ ghi khi đã có ý kiến đồng ý của Bí thư trên Giấy đề nghị chi.</li>
-              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ; ô cô đã sửa tay trong sổ được giữ nguyên khi sổ đồng bộ lại từ chứng từ. Sửa ở chứng từ gốc thì sổ vẫn tự cập nhật theo các ô cô chưa sửa tay.</li>
+              <li>Khoản chi lập từ Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ sẽ tự điền vào sổ này (dòng có ghi chú “Tự điền từ chứng từ”) — mỗi khoản chi chỉ có một dòng, cô không cần gõ thêm. Mỗi Giấy đề nghị chi đi với đúng một Phiếu chi liên kết cùng số, cùng ngày; sửa số, ngày hoặc số tiền ở chứng từ thì dòng sổ này cập nhật đúng số Phiếu, ngày và số tiền mới, không sinh dòng trùng. Dòng này có nút Sửa như dòng gõ tay để cô sửa ngay trong sổ; các ô khác cô sửa tay trong sổ vẫn được giữ nguyên khi sổ đồng bộ lại từ chứng từ.</li>
               <li>Cần sổ giấy để điền tay: bấm nút “Xuất Excel Sổ thu – chi S01-TCĐ (A4 ngang)” ở dưới để tải file Excel đúng mẫu Sổ thu, chi tài chính S01-TCĐ, in ra rồi ghi tay.</li>
             </ul>
           </div>
@@ -1787,6 +1800,8 @@
             <button class="btn-create" data-create="c17">+ Bảng kê thanh toán chi phí (C17-HD)</button>
             <button class="btn-create" data-create="c16">+ Giấy đi đường (C16-HD)</button>
           </div>
+
+          <div class="pair-counts" id="ct-pair-counts" role="status" aria-label="Tổng số Giấy đề nghị chi và Phiếu chi"></div>
 
           <div id="ct-form-wrap"></div>
           <div id="c41hd-wrap"></div>
@@ -2496,10 +2511,10 @@
               "Người đề nghị là người trực tiếp phụ trách việc cần chi (Thủ quỹ, Kế toán hoặc Chi ủy viên được phân công việc đó) — ghi họ tên và chức vụ.",
               "Chọn đúng khoản chi để trang đối chiếu với định mức Quy chế; số tiền vượt định mức phải có ý kiến đồng ý của Bí thư mới được chi (Điều 8).",
               "Phần duyệt ở cuối form chỉ điền khi đã có ý kiến thật của Kế toán và Bí thư; chưa duyệt thì để trống.",
-              "Lưu Giấy đề nghị chi xong, trang tự tạo sẵn một Phiếu chi gắn với giấy này: tự cấp số Phiếu chi tiếp theo trong năm (ví dụ sau PC-03/2026 là PC-04/2026) và điền sẵn ngày, người nhận, nội dung chi, khoản chi, số tiền, chứng từ gốc kèm theo đúng như giấy đề nghị — cô không cần đối chiếu lại. Sửa Giấy đề nghị thì Phiếu chi tự cập nhật theo; số Phiếu chi cô tự sửa tay thì trang giữ nguyên."
+              "Mỗi Giấy đề nghị chi đi với đúng một Phiếu chi liên kết CÙNG SỐ, CÙNG NGÀY (ví dụ ĐN-10/2026 đi với PC-10/2026): lưu Giấy xong, trang tự tạo sẵn Phiếu chi liên kết, điền sẵn ngày, người nhận, nội dung chi, khoản chi, số tiền, chứng từ gốc kèm theo đúng như giấy đề nghị — tổng số Giấy và tổng số Phiếu luôn bằng nhau. Sửa số hoặc ngày của Giấy thì Phiếu liên kết tự đổi theo cho giống; sửa số hoặc ngày của Phiếu chi thì Giấy liên kết cũng tự theo. Sửa lại Giấy bao nhiêu lần cũng chỉ cập nhật đúng Phiếu liên kết đó, không tạo thêm phiếu mới."
             ],
             fields: [
-              { k: "so", label: "Số Giấy đề nghị chi", req: 1, hint: "Đánh số liên tục trong năm, ví dụ: ĐN-01, ĐN-02…" },
+              { k: "so", label: "Số Giấy đề nghị chi", hint: "Trang tự cấp số tiếp theo, ví dụ ĐN-10/2026 đi với Phiếu chi PC-10/2026 cùng số, cùng ngày. Cô sửa số Giấy thì Phiếu chi liên kết tự đổi số theo cho giống." },
               { k: "ngay", label: "Ngày lập", type: "date", req: 1 },
               { k: "nguoi", label: "Người đề nghị", req: 1, hint: "Người trực tiếp phụ trách việc cần chi: Thủ quỹ, Kế toán hoặc Chi ủy viên được phân công." },
               { k: "chucvu", label: "Chức vụ", hint: "Ví dụ: Thủ quỹ Chi bộ, Kế toán Chi bộ, Chi ủy viên." },
@@ -2522,12 +2537,14 @@
           },
           phieuchi: {
             guide: [
-              "Phiếu chi chỉ lập sau khi Giấy đề nghị chi đã được Bí thư duyệt — ghi số Giấy đề nghị chi vào ô căn cứ.",
+              "Phiếu chi chỉ lập sau khi Giấy đề nghị chi đã được Bí thư duyệt. Mỗi Phiếu chi đi với đúng một Giấy đề nghị chi liên kết CÙNG SỐ, CÙNG NGÀY (ví dụ PC-10/2026 đi với ĐN-10/2026) — tổng số Phiếu và tổng số Giấy luôn bằng nhau.",
+              "Lập Phiếu chi mới ở đây, trang tự tạo Giấy đề nghị chi liên kết cùng số, cùng ngày, cùng nội dung, người nhận và số tiền. Giấy đã có sẵn thì bấm Sửa đúng Phiếu chi liên kết của giấy đó, không lập thêm phiếu mới cho cùng một khoản chi.",
+              "Sửa số hoặc ngày của Phiếu chi thì Giấy đề nghị liên kết tự đổi theo cho giống; sửa số hoặc ngày của Giấy thì Phiếu cũng tự theo.",
               "Sau khi chi, thu lại chứng từ gốc (hóa đơn, giấy biên nhận…); nếu chưa thu đủ, chọn “Chưa đủ chứng từ gốc” để Sổ theo dõi chứng từ chi nhắc số tiền còn thiếu.",
               "Số tiền trên Phiếu chi phải khớp số tiền thực chi và chứng từ gốc kèm theo."
             ],
             fields: [
-              { k: "so", label: "Số Phiếu chi", req: 1, hint: "Đánh số liên tục trong năm, ví dụ: PC-01, PC-02…" },
+              { k: "so", label: "Số Phiếu chi", hint: "Trang tự cấp số tiếp theo, ví dụ PC-10/2026 đi với Giấy đề nghị ĐN-10/2026 cùng số, cùng ngày. Cô sửa số Phiếu thì Giấy liên kết tự đổi số theo cho giống." },
               { k: "maqhns", label: "Mã QHNS", hint: "Mã quan hệ ngân sách của đơn vị theo mẫu C41-BB — chưa có thì để trống." },
               { k: "quyenso", label: "Quyển số", hint: "Số quyển phiếu chi đang dùng theo mẫu C41-BB — chưa có thì để trống." },
               { k: "notk", label: "Nợ", hint: "Tài khoản ghi Nợ theo mẫu C41-BB — chưa hạch toán thì để trống." },
@@ -2537,7 +2554,7 @@
               { k: "diachi", label: "Địa chỉ", hint: "Địa chỉ của người nhận tiền — in ở dòng Địa chỉ trên Phiếu chi (mẫu C41-BB); chưa rõ thì để trống." },
               { k: "khoan", label: "Khoản chi", type: "khoan", req: 1 },
               { k: "noidung", label: "Nội dung chi", type: "textarea", req: 1, hint: "Chọn Khoản chi ở trên thì ô này tự điền sẵn nội dung tương ứng — sửa lại cho khớp với Giấy đề nghị chi và hóa đơn kèm theo trước khi lưu." },
-              { k: "cancu", label: "Căn cứ Giấy đề nghị chi số", hint: "Số của Giấy đề nghị chi đã được Bí thư duyệt cho khoản chi này." },
+              { k: "cancu", label: "Căn cứ Giấy đề nghị chi số", hint: "Trang tự ghi số Giấy đề nghị chi liên kết (cùng số với Phiếu chi này, ví dụ PC-10/2026 thì căn cứ ĐN-10/2026)." },
               { k: "sotien", label: "Số tiền chi (đ)", type: "money", req: 1, hint: "Chỉ ghi số, trang tự thêm dấu chấm ngăn nghìn." },
               { k: "bangchu", label: "Bằng chữ", full: 1, hint: "Trang tự viết bằng chữ theo số tiền — kiểm tra lại cho khớp trước khi lưu." },
               { k: "kemtheo", label: "Kèm theo (chứng từ gốc)", hint: "Trang tự điền số chứng từ gốc: 1 (Giấy đề nghị chi ghi ở ô Căn cứ) + số chứng từ kèm theo ghi trên Giấy đề nghị chi đó — cô sửa tay lại được nếu cần." },
@@ -2728,6 +2745,15 @@
           if (pv) pv.innerHTML = "";
           c41Doc = null;
           var vals = doc ? doc.data : {};
+          /* Lập mới Giấy đề nghị chi / Phiếu chi: trang tự cấp số tiếp theo
+             trong năm (tính cả số Giấy lẫn số Phiếu đã có để không trùng),
+             ví dụ ĐN-10/2026 đi với PC-10/2026 — chứng từ liên kết còn lại
+             được tạo cùng số, cùng ngày khi bấm Lưu. */
+          if (!doc && (type === "denghi" || type === "phieuchi")) {
+            var autoNum = nextPairNum(new Date().getFullYear());
+            vals = { so: formatSoCt(type === "denghi" ? "ĐN" : "PC", autoNum, new Date().getFullYear()) };
+            if (type === "phieuchi") vals.cancu = formatSoCt("ĐN", autoNum, new Date().getFullYear());
+          }
           var guide = cfg.guide.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("");
           var fields = cfg.fields.map(function (f) { return fieldHTML(f, vals[f.k]); }).join("");
           var approve = "";
@@ -2832,6 +2858,31 @@
             }
           }
           refreshMoney();
+
+          if (!doc && (type === "denghi" || type === "phieuchi")) {
+            var soInpAuto = form.querySelector('[data-k="so"]');
+            var ngayInpAuto = form.querySelector('[data-k="ngay"]');
+            var cancuInpAuto = form.querySelector('[data-k="cancu"]');
+            var autoSoVal = soInpAuto ? soInpAuto.value : "";
+            if (ngayInpAuto && soInpAuto) {
+              ngayInpAuto.addEventListener("change", function () {
+                var yy = parseInt(String(ngayInpAuto.value || "").slice(0, 4), 10);
+                if (!yy || soInpAuto.value !== autoSoVal) return;
+                autoSoVal = nextPairSo(type === "denghi" ? "ĐN" : "PC", yy);
+                soInpAuto.value = autoSoVal;
+                if (cancuInpAuto) {
+                  var pp = soPartsCt(autoSoVal, ngayInpAuto.value);
+                  if (pp) cancuInpAuto.value = formatSoCt("ĐN", pp.num, pp.year);
+                }
+              });
+            }
+            if (type === "phieuchi" && soInpAuto && cancuInpAuto) {
+              soInpAuto.addEventListener("input", function () {
+                var pp2 = soPartsCt(soInpAuto.value, ngayInpAuto ? ngayInpAuto.value : "");
+                if (pp2) cancuInpAuto.value = formatSoCt("ĐN", pp2.num, pp2.year);
+              });
+            }
+          }
 
           /* Bảng kê C17-HD: nút Thêm dòng / Xóa dòng của bảng nhập nhiều dòng */
           if (type === "c17") {
@@ -2941,6 +2992,24 @@
               }
             }
           }
+          /* Số Giấy đề nghị / Phiếu chi: trang tự cấp khi lập mới và chuẩn
+             hóa dạng ĐN-10/2026 / PC-10/2026. Cô xóa trắng ô số khi sửa thì
+             giữ số cũ; lập mới mà xóa trắng thì cấp số tiếp theo. Số của
+             chứng từ liên kết còn lại tự đổi theo cho cùng số khi lưu. */
+          if (type === "denghi" || type === "phieuchi") {
+            var soPrefix = type === "denghi" ? "ĐN" : "PC";
+            var ngayYear = /^\d{4}-/.test(String(data.ngay || "")) ? parseInt(String(data.ngay).slice(0, 4), 10) : new Date().getFullYear();
+            var soPartsNow = soPartsCt(data.so, data.ngay);
+            if (soPartsNow && soPartsNow.num > 0) {
+              data.so = formatSoCt(soPrefix, soPartsNow.num, soPartsNow.year || ngayYear);
+            } else if (editingId) {
+              var oldDocSo = findDocById(editingId);
+              var oldPartsSo = oldDocSo ? soPartsCt(oldDocSo.data.so, data.ngay) : null;
+              data.so = oldPartsSo ? formatSoCt(soPrefix, oldPartsSo.num, oldPartsSo.year || ngayYear) : nextPairSo(soPrefix, ngayYear);
+            } else {
+              data.so = nextPairSo(soPrefix, ngayYear);
+            }
+          }
           if (!ok) {
             if (firstBad) { firstBad.focus(); firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); }
             return;
@@ -2959,214 +3028,433 @@
             docs.unshift(saved);
           }
           persist();
-          /* Sau mỗi lần lưu Giấy đề nghị chi (mới lập hay sửa lại): quét tạo
-             Phiếu chi cho mọi giấy chưa có Phiếu chi ghi Căn cứ là số giấy đó,
-             tự cấp số PC tiếp theo trong năm và điền sẵn ngày lập, người đề
-             nghị làm người nhận, nội dung chi, khoản chi, số tiền, chứng từ
-             gốc kèm theo đúng như giấy — cô không cần đối chiếu lại. Giấy đã
-             có Phiếu chi tự tạo liên kết thì phiếu tự cập nhật ngày, người
-             nhận, nội dung, số tiền theo giấy vừa sửa (số PC giữ nguyên, kể
-             cả số cô đã sửa tay). Giấy đã bị cô xóa phiếu tự tạo (dấu
-             _noAutoPc) thì không tạo lại. Phiếu tự tạo dùng chung đúng một
-             dòng sổ với giấy đề nghị theo khóa nhóm của mục sổ sách, không
-             sinh dòng sổ thứ hai; dòng sổ ghi số PC ở cột Số hiệu. */
+          /* Cặp Giấy đề nghị chi – Phiếu chi liên kết bền theo id chứng từ
+             (không theo số giấy ghi ở ô Căn cứ): lưu sửa Giấy đã có Phiếu
+             liên kết thì CHỈ cập nhật đúng Phiếu đó — kể cả khi cô đổi số
+             Giấy, đổi ngày, đổi số tiền — tuyệt đối không tạo Phiếu mới,
+             không tạo dòng sổ mới. Số và ngày hai bên luôn giống nhau:
+             sửa Giấy thì Phiếu đổi số/ngày theo Giấy; sửa Phiếu thì Giấy
+             đổi số/ngày theo Phiếu. Lập mới một bên thì trang tạo bên còn
+             lại cùng số, cùng ngày, cùng nội dung, người nhận, số tiền để
+             tổng số Giấy và tổng số Phiếu luôn bằng nhau. Sau đó rà soát
+             toàn bộ cặp còn thiếu (ensureDnPcPairs) cho dữ liệu cũ. */
           if (type === "denghi" && saved) {
-            sweepAutoPcs();
             syncAutoPcFromDn(saved);
+            ensureDnPcPairs();
             persist();
           }
-          /* Cô sửa tay số của Phiếu chi tự tạo: ghi số mới vào ô “Thủ quỹ: số
-             Phiếu chi” của Giấy đề nghị gốc để hai chứng từ luôn khớp nhau;
-             trang không tự cấp số đè lên số cô đã sửa. */
-          if (type === "phieuchi" && saved && saved._autoFromDn) {
-            docs.forEach(function (d) {
-              if (d.id === saved._autoFromDn && d.type === "denghi") {
-                d.data.tqSoPhieu = String(saved.data.so || "").trim();
-              }
-            });
+          if (type === "phieuchi" && saved) {
+            syncDnFromPc(saved);
+            ensureDnPcPairs();
             persist();
           }
           /* Phiếu chi / Giấy đề nghị chi vừa lưu: mục sổ sách tự điền (hoặc cập nhật)
-             dòng Chi tương ứng vào Sổ quỹ và Sổ thu – chi qua điểm móc do mục đó
-             đăng ký — một khoản chi chỉ có đúng một dòng ở mỗi sổ. Phiếu thu không
-             tự điền vào sổ. */
+             đúng một dòng Chi của cặp chứng từ vào Sổ quỹ và Sổ thu – chi qua
+             điểm móc do mục đó đăng ký (khóa dòng sổ theo cặp chứng từ nên
+             đổi số/ngày vẫn cập nhật đúng dòng cũ, không trùng dòng).
+             Phiếu thu không tự điền vào sổ. */
           if ((type === "phieuchi" || type === "denghi") && saved && typeof window.__chiboLedgerDocSaved === "function") {
             try { window.__chiboLedgerDocSaved(saved, prevDoc); } catch (e) {}
+          }
+          if ((type === "phieuchi" || type === "denghi") && saved && typeof window.__chiboLedgerSyncAllGroups === "function") {
+            try { window.__chiboLedgerSyncAllGroups(); } catch (e) {}
           }
           closeCtForm();
           renderAll();
           if (alsoPrint && saved) openExportDialog(saved);
         }
 
-        /* ---------- Tự tạo Phiếu chi từ Giấy đề nghị chi ----------
-           Chuẩn hóa số chứng từ để so khớp Căn cứ của Phiếu chi với số Giấy
-           đề nghị chi (không phân biệt hoa/thường, khoảng trắng, dấu đ). */
+        /* ---------- Cặp Giấy đề nghị chi – Phiếu chi liên kết ----------
+           Mỗi Giấy đề nghị chi đi với ĐÚNG MỘT Phiếu chi liên kết, mỗi Phiếu
+           chi đi với ĐÚNG MỘT Giấy đề nghị chi; hai bên CÙNG SỐ thứ tự,
+           CÙNG NGÀY (ĐN-10/2026 đi với PC-10/2026) nên tổng số Giấy và tổng
+           số Phiếu luôn bằng nhau.
+           Liên kết bền theo id chứng từ (Phiếu giữ _autoFromDn = id của Giấy,
+           Giấy giữ _linkedPcId = id của Phiếu, cả hai giữ _pairId = id của
+           Giấy), KHÔNG dựa vào số giấy ghi ở ô Căn cứ — vì vậy sửa Giấy đổi
+           số, đổi ngày hay đổi số tiền bao nhiêu lần cũng chỉ cập nhật đúng
+           Phiếu liên kết cũ, tuyệt đối không tạo Phiếu mới, không tạo dòng
+           sổ mới. (Lỗi cũ: quét tạo phiếu theo Căn cứ trước khi cập nhật
+           phiếu liên kết, đổi số Giấy là sinh thêm phiếu trùng số PC tiếp
+           theo.)
+           Đồng bộ số/ngày hai chiều: sửa Giấy thì Phiếu đổi số/ngày theo
+           Giấy; sửa Phiếu thì Giấy đổi số/ngày theo Phiếu. Dữ liệu cũ khi mở
+           trang: số Giấy đồng bộ theo số Phiếu, ngày Phiếu đồng bộ theo
+           ngày Giấy; Giấy chưa có Phiếu hoặc Phiếu chưa có Giấy thì tự bổ
+           sung bên còn thiếu đúng số, ngày, nội dung, người nhận, số tiền
+           từ chứng từ đã có — không tạo trùng, không xóa chứng từ gốc.
+           Phiếu trùng đã lỡ phát sinh từ trước (một Giấy có thêm Phiếu thứ
+           hai cùng liên kết) được giữ nguyên để cô tự xóa phiếu trùng; trang
+           không tự tạo thêm Giấy cho phiếu trùng đó và thanh tổng số ở mục
+           Chứng từ hiện rõ hai bên đang lệch bao nhiêu. */
         function normSoCt(s) {
           return String(s == null ? "" : s).trim().toLowerCase().replace(/đ/g, "d").replace(/\s+/g, "");
         }
-        /* Tạo Phiếu chi tự động cho một Giấy đề nghị chi: Căn cứ là số giấy đề
-           nghị; ngày bằng ngày giấy đề nghị, người nhận lấy người đề nghị,
-           nội dung chi lấy lý do chi, khoản chi, số tiền và số chứng từ gốc
-           kèm theo lấy đúng từ giấy đề nghị. Số phiếu tạm để trống trong lúc
-           tạo, ngay sau đó sweepAutoPcs tự cấp số PC tiếp theo trong năm theo
-           thứ tự ngày (assignBlankAutoPcNumbers). Chứng từ được đánh dấu
-           _autoFromDn = id của giấy đề nghị để hiện ghi chú nguồn trên thẻ,
-           để sửa giấy thì phiếu cập nhật theo và xóa giấy thì phiếu xóa theo.
-           Đã có Phiếu chi nào ghi Căn cứ là số giấy này thì không tạo thêm,
-           tránh trùng khi lưu lại giấy nhiều lần. Trả về phiếu vừa tạo hoặc null. */
-        function autoCreatePcForDn(dnDoc) {
-          if (!dnDoc || dnDoc.type !== "denghi") return null;
-          /* Phiếu chi tự tạo của giấy này đã bị cô bấm Xóa: không tự tạo lại
-             nữa, muốn có lại thì cô bấm “+ Phiếu chi” lập tay. */
-          if (dnDoc._noAutoPc) return null;
-          var dnSo = String(dnDoc.data.so || "").trim();
-          if (!dnSo) return null;
-          var key = normSoCt(dnSo);
-          for (var i = 0; i < docs.length; i++) {
-            if (docs[i].type === "phieuchi" && normSoCt(docs[i].data.cancu) === key) return null;
+        /* Tách số thứ tự + năm từ số chứng từ: đọc được ĐN-10/2026, DN-10,
+           PC-04/2026, 04/2026… Năm thiếu thì lấy năm của ngày chứng từ. */
+        function soPartsCt(so, ngay) {
+          var s = String(so == null ? "" : so).trim();
+          if (!s) return null;
+          var m = /(?:pc|đn|dn)[-\s]*0*(\d+)/i.exec(s) || /^0*(\d+)/.exec(s) || /0*(\d+)/.exec(s);
+          if (!m) return null;
+          var num = parseInt(m[1], 10);
+          if (!num) return null;
+          var mYear = /(?:19|20)\d{2}/.exec(s);
+          var year = mYear ? parseInt(mYear[0], 10) : 0;
+          if (year && year === num) year = 0;
+          if (!year && /^\d{4}-\d{2}-\d{2}$/.test(String(ngay || ""))) year = parseInt(String(ngay).slice(0, 4), 10);
+          return { num: num, year: year };
+        }
+        function pcSoParts(so, ngay) { return soPartsCt(so, ngay); }
+        function formatSoCt(prefix, num, year) {
+          return prefix + "-" + (num < 10 ? "0" : "") + num + (year ? "/" + year : "");
+        }
+        function findDocById(id) {
+          var found = null;
+          docs.forEach(function (d) { if (d.id === id) found = d; });
+          return found;
+        }
+        /* Số thứ tự tiếp theo trong năm, tính cả số Giấy lẫn số Phiếu đã có
+           (kể cả số cô sửa tay) để cặp mới ĐN-n/PC-n không trùng bên nào. */
+        function nextPairNum(year) {
+          var max = 0;
+          docs.forEach(function (d) {
+            if (d.type !== "denghi" && d.type !== "phieuchi") return;
+            var p = soPartsCt(d.data && d.data.so, d.data && d.data.ngay);
+            if (p && (!p.year || p.year === year) && p.num > max) max = p.num;
+          });
+          return max + 1;
+        }
+        function nextPairSo(prefix, year) {
+          return formatSoCt(prefix, nextPairNum(year), year);
+        }
+        function nextPcSo(year) { return nextPairSo("PC", year); }
+        /* Mọi Phiếu chi đang liên kết với một Giấy (phiếu chính + phiếu
+           trùng lỡ phát sinh nếu có), xếp số nhỏ trước — phiếu gốc luôn là
+           phiếu số nhỏ hơn phiếu trùng tạo sau. */
+        function pcsLinkedToDn(dnId) {
+          var dn = findDocById(dnId);
+          var list = docs.filter(function (d) {
+            return d.type === "phieuchi" && (d._autoFromDn === dnId || d._pairId === dnId || (dn && dn._linkedPcId === d.id));
+          });
+          list.sort(function (a, b) {
+            var pa = soPartsCt(a.data.so, a.data.ngay), pb = soPartsCt(b.data.so, b.data.ngay);
+            var na = pa ? pa.num : 999999, nb = pb ? pb.num : 999999;
+            if (na !== nb) return na - nb;
+            return 0;
+          });
+          return list;
+        }
+        function pairDnPc(dn, pc) {
+          if (!dn || !pc) return;
+          pc._autoFromDn = dn.id;
+          pc._pairId = dn.id;
+          dn._linkedPcId = pc.id;
+          dn._pairId = dn.id;
+          if (dn._noAutoPc) delete dn._noAutoPc;
+        }
+        /* Phiếu chính của một Giấy: ưu tiên liên kết bền theo id; dữ liệu cũ
+           chưa có dấu liên kết thì khớp theo Căn cứ, theo ô Thủ quỹ: số
+           Phiếu chi, rồi theo cùng số thứ tự với Phiếu chưa thuộc Giấy nào
+           khác — khớp được thì gắn liên kết bền ngay, không tạo phiếu mới. */
+        function primaryPcForDn(dn) {
+          if (!dn || dn.type !== "denghi") return null;
+          var linked = pcsLinkedToDn(dn.id);
+          if (linked.length) { pairDnPc(dn, linked[0]); return linked[0]; }
+          var dnKey = normSoCt(dn.data.so);
+          var byCancu = docs.filter(function (d) {
+            return d.type === "phieuchi" && dnKey && normSoCt(d.data.cancu) === dnKey &&
+              (!d._autoFromDn || d._autoFromDn === dn.id);
+          });
+          if (byCancu.length) {
+            byCancu.sort(function (a, b) {
+              var pa = soPartsCt(a.data.so, a.data.ngay), pb = soPartsCt(b.data.so, b.data.ngay);
+              return (pa ? pa.num : 999999) - (pb ? pb.num : 999999);
+            });
+            pairDnPc(dn, byCancu[0]);
+            return byCancu[0];
           }
-          var dt = dnDoc.data;
+          var tqKey = normSoCt(dn.data.tqSoPhieu);
+          if (tqKey) {
+            var byTq = null;
+            docs.forEach(function (d) {
+              if (!byTq && d.type === "phieuchi" && normSoCt(d.data.so) === tqKey && !d._autoFromDn) byTq = d;
+            });
+            if (byTq) { pairDnPc(dn, byTq); return byTq; }
+          }
+          var dp = soPartsCt(dn.data.so, dn.data.ngay);
+          if (dp) {
+            var byNum = null;
+            docs.forEach(function (d) {
+              if (byNum || d.type !== "phieuchi" || d._autoFromDn) return;
+              var pp = soPartsCt(d.data.so, d.data.ngay);
+              if (pp && pp.num === dp.num && (!pp.year || !dp.year || pp.year === dp.year)) byNum = d;
+            });
+            if (byNum) { pairDnPc(dn, byNum); return byNum; }
+          }
+          return null;
+        }
+        function linkedAutoPc(dnId) {
+          var dn = findDocById(dnId);
+          return dn ? primaryPcForDn(dn) : null;
+        }
+        /* Giấy liên kết của một Phiếu: ưu tiên liên kết bền theo id, sau đó
+           khớp Căn cứ với số Giấy, rồi cùng số thứ tự với Giấy chưa có
+           Phiếu chính nào khác. */
+        function dnForPc(pc) {
+          if (!pc || pc.type !== "phieuchi") return null;
+          var dn = null;
+          if (pc._autoFromDn) dn = findDocById(pc._autoFromDn);
+          if (!dn && pc._pairId) dn = findDocById(pc._pairId);
+          if (dn && dn.type === "denghi") return dn;
+          var ccKey = normSoCt(pc.data.cancu);
+          if (ccKey) {
+            docs.forEach(function (d) {
+              if (!dn && d.type === "denghi" && normSoCt(d.data.so) === ccKey) dn = d;
+            });
+            if (dn) return dn;
+          }
+          var pp = soPartsCt(pc.data.so, pc.data.ngay);
+          if (pp) {
+            docs.forEach(function (d) {
+              if (dn || d.type !== "denghi") return;
+              var dp = soPartsCt(d.data.so, d.data.ngay);
+              if (dp && dp.num === pp.num && (!dp.year || !pp.year || dp.year === pp.year) &&
+                  !pcsLinkedToDn(d.id).length) dn = d;
+            });
+          }
+          return dn;
+        }
+        /* Đồng bộ số + ngày của một cặp cho giống nhau.
+           mode "dn": Giấy vừa sửa — số/ngày Phiếu theo Giấy.
+           mode "pc": Phiếu vừa sửa — số/ngày Giấy theo Phiếu.
+           mode "load": dữ liệu cũ khi mở trang — số Giấy theo số Phiếu,
+           ngày Phiếu theo ngày Giấy. Bên nào trống số/ngày thì lấy bên kia;
+           cả hai trống số thì cấp số tiếp theo cho cả cặp. */
+        function syncPairNumberDate(dn, pc, mode) {
+          var dp = soPartsCt(dn.data.so, dn.data.ngay);
+          var pp = soPartsCt(pc.data.so, pc.data.ngay);
+          var num, year, ngay;
+          if (mode === "dn") {
+            num = dp ? dp.num : (pp ? pp.num : 0);
+            year = (dp && dp.year) || (pp && pp.year) || 0;
+            ngay = dn.data.ngay || pc.data.ngay || "";
+          } else if (mode === "pc") {
+            num = pp ? pp.num : (dp ? dp.num : 0);
+            year = (pp && pp.year) || (dp && dp.year) || 0;
+            ngay = pc.data.ngay || dn.data.ngay || "";
+          } else {
+            num = pp ? pp.num : (dp ? dp.num : 0);
+            year = (pp && pp.year) || (dp && dp.year) || 0;
+            ngay = dn.data.ngay || pc.data.ngay || "";
+          }
+          if (!year && /^\d{4}-/.test(String(ngay))) year = parseInt(String(ngay).slice(0, 4), 10);
+          if (!year) year = new Date().getFullYear();
+          if (!num) num = nextPairNum(year);
+          dn.data.so = formatSoCt("ĐN", num, year);
+          pc.data.so = formatSoCt("PC", num, year);
+          if (ngay) { dn.data.ngay = ngay; pc.data.ngay = ngay; }
+          pc.data.cancu = dn.data.so;
+          dn.data.tqSoPhieu = pc.data.so;
+          pairDnPc(dn, pc);
+        }
+        /* Tạo Phiếu chi liên kết cho Giấy chưa có Phiếu: cùng số, cùng ngày,
+           người nhận lấy người đề nghị, nội dung lấy lý do chi, khoản chi,
+           số tiền, bằng chữ, chứng từ gốc kèm theo đúng như Giấy. Chỉ gọi
+           khi Giấy thật sự chưa có Phiếu chính nào. */
+        function createPcForDn(dn) {
+          var dt = dn.data;
           var amt = parseMoney(dt.sotien);
           var pc = {
             id: "ct" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
             type: "phieuchi",
-            _autoFromDn: dnDoc.id,
+            _autoFromDn: dn.id,
+            _pairId: dn.id,
             data: {
               so: "",
               ngay: dt.ngay || "",
               nguoiNhan: dt.nguoi || "",
               khoan: dt.khoan,
               noidung: String(dt.lydo || "").trim() || khoanName(dt.khoan),
-              cancu: dnSo,
+              cancu: String(dt.so || "").trim(),
               sotien: String(amt),
               bangchu: String(dt.bangchu || "").trim() || soThanhChu(amt),
-              kemtheo: autoKemTheoPC(dnSo),
+              kemtheo: "",
               ctStatus: "du"
             }
           };
           docs.unshift(pc);
+          pairDnPc(dn, pc);
+          syncPairNumberDate(dn, pc, "dn");
+          var kem = autoKemTheoPC(pc.data.cancu);
+          if (kem) pc.data.kemtheo = kem;
           return pc;
         }
-
-        /* ---------- Tự cấp số Phiếu chi ----------
-           Số tự cấp dạng PC-04/2026: số thứ tự tiếp theo trong năm của ngày
-           phiếu, tính từ số PC lớn nhất hiện có trong năm đó (kể cả số cô sửa
-           tay) để không bao giờ trùng hay ghi đè số đã có. Đọc được các dạng
-           số đã lưu như PC-01/2026, PC-03, 03/2026. */
-        function pcSoParts(so, ngay) {
-          var s = String(so || "").trim();
-          if (!s) return null;
-          var mPc = /pc[-\s]*0*(\d+)/i.exec(s);
-          var mNum = mPc || /0*(\d+)/.exec(s);
-          if (!mNum) return null;
-          var mYear = /(\d{4})/.exec(s);
-          var year = mYear ? parseInt(mYear[1], 10) : 0;
-          if (!year && /^\d{4}-\d{2}-\d{2}$/.test(String(ngay || ""))) year = parseInt(String(ngay).slice(0, 4), 10);
-          return { num: parseInt(mNum[1], 10), year: year };
-        }
-        function pcDocYear(d) {
-          var ngay = String((d && d.data && d.data.ngay) || "");
-          if (/^\d{4}-\d{2}-\d{2}$/.test(ngay)) return parseInt(ngay.slice(0, 4), 10);
-          var p = pcSoParts(d && d.data && d.data.cancu, "");
-          if (p && p.year) return p.year;
-          var dn = null;
-          docs.forEach(function (x) { if (d && x.id === d._autoFromDn) dn = x; });
-          if (dn && /^\d{4}-\d{2}-\d{2}$/.test(String(dn.data.ngay || ""))) return parseInt(String(dn.data.ngay).slice(0, 4), 10);
-          return new Date().getFullYear();
-        }
-        function nextPcSo(year) {
-          var max = 0;
-          docs.forEach(function (d) {
-            if (d.type !== "phieuchi") return;
-            var p = pcSoParts(d.data.so, d.data.ngay);
-            if (p && p.year === year && p.num > max) max = p.num;
-          });
-          var n = max + 1;
-          return "PC-" + (n < 10 ? "0" : "") + n + "/" + year;
-        }
-        /* Điền số cho mọi Phiếu chi tự tạo đang trống số (phiếu mới tạo và
-           phiếu trống số đã lưu từ trước, ví dụ các phiếu tháng 12/2026):
-           xếp theo ngày tăng dần — cùng ngày theo số Giấy đề nghị ở ô Căn cứ —
-           rồi cấp số tiếp nối từ số lớn nhất hiện có trong năm. Phiếu đã có
-           số, kể cả số cô sửa tay, giữ nguyên không đổi. Đồng thời ghi số PC
-           vào ô “Thủ quỹ: số Phiếu chi” của Giấy đề nghị gốc. Trả về số phiếu
-           vừa được cấp số. */
-        function assignBlankAutoPcNumbers() {
-          var blanks = docs.map(function (d, i) { return { d: d, i: i }; }).filter(function (x) {
-            return x.d.type === "phieuchi" && x.d._autoFromDn && !String(x.d.data.so || "").trim();
-          });
-          blanks.sort(function (a, b) {
-            var ka = String(a.d.data.ngay || ""), kb = String(b.d.data.ngay || "");
-            if (ka && kb && ka !== kb) return ka < kb ? -1 : 1;
-            if (ka && !kb) return -1;
-            if (!ka && kb) return 1;
-            var ca = String(a.d.data.cancu || ""), cb = String(b.d.data.cancu || "");
-            var pa = pcSoParts(ca, ""), pb = pcSoParts(cb, "");
-            if (pa && pb && pa.num !== pb.num) return pa.num - pb.num;
-            var c = ca.localeCompare(cb, "vi");
-            if (c) return c;
-            return a.i - b.i;
-          });
-          blanks.forEach(function (x) {
-            x.d.data.so = nextPcSo(pcDocYear(x.d));
-            docs.forEach(function (dn) {
-              if (dn.id === x.d._autoFromDn && dn.type === "denghi") dn.data.tqSoPhieu = x.d.data.so;
-            });
-          });
-          return blanks.length;
-        }
-        /* Phiếu chi tự tạo liên kết với một Giấy đề nghị chi (theo dấu
-           _autoFromDn), hoặc null nếu giấy chưa có phiếu tự tạo. */
-        function linkedAutoPc(dnId) {
-          var found = null;
-          docs.forEach(function (d) {
-            if (d.type === "phieuchi" && d._autoFromDn === dnId && !found) found = d;
-          });
-          return found;
-        }
-        /* Sửa Giấy đề nghị chi thì Phiếu chi liên kết tự cập nhật theo giấy:
-           ngày, người nhận, nội dung chi, khoản chi, số tiền, bằng chữ, Căn
-           cứ và số chứng từ gốc kèm theo. Số PC giữ nguyên (kể cả số cô sửa
-           tay); phiếu còn trống số thì được cấp số tiếp theo. Ô “Thủ quỹ: số
-           Phiếu chi” của giấy ghi đúng số PC liên kết. */
-        function syncAutoPcFromDn(dnDoc) {
-          if (!dnDoc || dnDoc.type !== "denghi") return null;
-          var pc = linkedAutoPc(dnDoc.id);
-          if (!pc) return null;
-          var dt = dnDoc.data;
+        /* Tạo Giấy đề nghị chi liên kết cho Phiếu chưa có Giấy: cùng số,
+           cùng ngày, người đề nghị lấy người nhận, lý do chi lấy nội dung
+           chi, khoản chi, số tiền, bằng chữ đúng như Phiếu. */
+        function createDnForPc(pc) {
+          var dt = pc.data;
           var amt = parseMoney(dt.sotien);
-          pc.data.ngay = dt.ngay || "";
+          var dn = {
+            id: "ct" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            type: "denghi",
+            _autoFromPc: pc.id,
+            data: {
+              so: "",
+              ngay: dt.ngay || "",
+              nguoi: dt.nguoiNhan || "",
+              chucvu: "",
+              khoan: dt.khoan,
+              sotien: String(amt),
+              bangchu: String(dt.bangchu || "").trim() || soThanhChu(amt),
+              lydo: String(dt.noidung || "").trim() || khoanName(dt.khoan),
+              kemtheo: "",
+              tqThucChi: String(amt),
+              tqSoPhieu: String(dt.so || "").trim()
+            }
+          };
+          docs.unshift(dn);
+          pairDnPc(dn, pc);
+          syncPairNumberDate(dn, pc, "pc");
+          return dn;
+        }
+        /* Lưu sửa Giấy: cập nhật đúng Phiếu chính liên kết (ngày, người
+           nhận, nội dung, khoản chi, số tiền, bằng chữ, Căn cứ, chứng từ
+           gốc kèm theo và số Phiếu theo số Giấy); Giấy chưa có Phiếu thì
+           tạo đúng một Phiếu liên kết. Phiếu trùng lỡ phát sinh (nếu có)
+           chỉ cập nhật Căn cứ theo số Giấy mới, không đổi số của nó để cô
+           còn nhận ra phiếu trùng mà xóa. */
+        function syncAutoPcFromDn(dn) {
+          if (!dn || dn.type !== "denghi") return null;
+          var pc = primaryPcForDn(dn);
+          if (!pc) return createPcForDn(dn);
+          var dt = dn.data;
+          var amt = parseMoney(dt.sotien);
           pc.data.nguoiNhan = dt.nguoi || "";
           pc.data.khoan = dt.khoan;
           pc.data.noidung = String(dt.lydo || "").trim() || khoanName(dt.khoan);
-          pc.data.cancu = String(dt.so || "").trim();
           pc.data.sotien = String(amt);
           pc.data.bangchu = String(dt.bangchu || "").trim() || soThanhChu(amt);
+          syncPairNumberDate(dn, pc, "dn");
           var kem = autoKemTheoPC(pc.data.cancu);
           if (kem) pc.data.kemtheo = kem;
-          if (!String(pc.data.so || "").trim()) assignBlankAutoPcNumbers();
-          if (String(pc.data.so || "").trim()) dnDoc.data.tqSoPhieu = String(pc.data.so).trim();
+          pcsLinkedToDn(dn.id).forEach(function (extra) {
+            if (extra.id !== pc.id) extra.data.cancu = dn.data.so;
+          });
           return pc;
         }
-
-        /* Quét toàn bộ Giấy đề nghị chi: giấy nào chưa có Phiếu chi ghi Căn cứ
-           là số giấy đó thì tự tạo Phiếu chi (trừ giấy đã bị cô xóa phiếu tự
-           tạo — dấu _noAutoPc), rồi cấp số PC cho mọi phiếu tự tạo đang trống
-           số theo thứ tự ngày. Chạy khi mở trang, sau mỗi lần lưu Giấy đề
-           nghị và sau khi nạp lại dữ liệu đồng bộ, nên cả giấy đề nghị và
-           phiếu trống số lưu từ trước cũng được bổ sung / cấp số, và mở trang
-           nhiều lần không tạo trùng, không đổi số đã cấp. Trả về danh sách
-           phiếu vừa tạo. */
-        function sweepAutoPcs() {
+        /* Lưu sửa Phiếu: Giấy liên kết đổi số/ngày theo Phiếu; Phiếu chưa
+           có Giấy thì tạo đúng một Giấy liên kết cùng số, cùng ngày, cùng
+           nội dung, người nhận, số tiền. Phiếu trùng của một Giấy đã có
+           Phiếu chính thì không tạo thêm Giấy — giữ nguyên để cô xóa phiếu
+           trùng, tổng số hai bên hiện rõ ở thanh kiểm tra. */
+        function syncDnFromPc(pc) {
+          if (!pc || pc.type !== "phieuchi") return null;
+          var dn = dnForPc(pc);
+          if (!dn) return createDnForPc(pc);
+          var primary = primaryPcForDn(dn);
+          if (primary && primary.id !== pc.id) {
+            pc._autoFromDn = dn.id;
+            pc._pairId = dn.id;
+            pc.data.cancu = dn.data.so;
+            return dn;
+          }
+          syncPairNumberDate(dn, pc, "pc");
+          return dn;
+        }
+        /* Rà soát toàn bộ cặp Giấy – Phiếu (mở trang, nạp dữ liệu đồng bộ,
+           sau mỗi lần lưu/xóa): gắn liên kết bền cho cặp cũ khớp theo Căn
+           cứ/cùng số, bổ sung bên còn thiếu cho Giấy/Phiếu mồ côi, đồng bộ
+           số Giấy theo số Phiếu và ngày Phiếu theo ngày Giấy. Không tạo
+           trùng, không xóa chứng từ gốc; mở trang nhiều lần kết quả như cũ.
+           Trả về danh sách chứng từ vừa bổ sung. */
+        function ensureDnPcPairs() {
           var created = [];
-          docs.filter(function (d) { return d.type === "denghi"; }).forEach(function (dn) {
-            var pc = autoCreatePcForDn(dn);
-            if (pc) created.push(pc);
+          docs.forEach(function (d) {
+            if (!d.data) d.data = {};
+            if (d._noAutoPc) delete d._noAutoPc;
           });
-          var numbered = assignBlankAutoPcNumbers();
-          if (created.length || numbered) persist();
+          /* Gỡ dấu liên kết trỏ tới chứng từ không còn tồn tại */
+          docs.forEach(function (d) {
+            if (d.type === "phieuchi") {
+              if (d._autoFromDn && !findDocById(d._autoFromDn)) delete d._autoFromDn;
+              if (d._pairId && !findDocById(d._pairId)) delete d._pairId;
+            }
+            if (d.type === "denghi" && d._linkedPcId && !findDocById(d._linkedPcId)) delete d._linkedPcId;
+          });
+          var dns = docs.filter(function (d) { return d.type === "denghi"; });
+          var pcs = docs.filter(function (d) { return d.type === "phieuchi"; });
+          var dnPrimary = {}, pcHasDn = {};
+          function setPrimary(dn, pc) {
+            if (dnPrimary[dn.id] || pcHasDn[pc.id]) return false;
+            dnPrimary[dn.id] = pc;
+            pcHasDn[pc.id] = dn;
+            pairDnPc(dn, pc);
+            return true;
+          }
+          /* 1. Liên kết bền đã có: phiếu số nhỏ nhất là phiếu chính, phiếu
+                liên kết thêm (trùng lỡ phát sinh) giữ nguyên chờ cô xóa */
+          dns.forEach(function (dn) {
+            var linked = pcsLinkedToDn(dn.id);
+            if (!linked.length) return;
+            setPrimary(dn, linked[0]);
+            linked.slice(1).forEach(function (extra) {
+              pcHasDn[extra.id] = dn;
+              extra._autoFromDn = dn.id;
+              extra._pairId = dn.id;
+            });
+            dn._linkedPcId = linked[0].id;
+          });
+          /* 2. Khớp theo Căn cứ của Phiếu với số Giấy */
+          pcs.forEach(function (pc) {
+            if (pcHasDn[pc.id]) return;
+            var ccKey = normSoCt(pc.data.cancu);
+            if (!ccKey) return;
+            var dn = null;
+            dns.forEach(function (d) { if (!dn && normSoCt(d.data.so) === ccKey) dn = d; });
+            if (!dn) return;
+            if (!setPrimary(dn, pc)) {
+              pcHasDn[pc.id] = dn;
+              pc._autoFromDn = dn.id;
+              pc._pairId = dn.id;
+            }
+          });
+          /* 3. Khớp theo ô Thủ quỹ: số Phiếu chi trên Giấy, rồi cùng số */
+          dns.forEach(function (dn) {
+            if (dnPrimary[dn.id]) return;
+            var pc = primaryPcForDn(dn);
+            if (pc) setPrimary(dn, pc);
+          });
+          /* 4. Giấy chưa có Phiếu: bổ sung đúng một Phiếu cùng số, cùng ngày */
+          dns.forEach(function (dn) {
+            if (dnPrimary[dn.id]) return;
+            var pc = createPcForDn(dn);
+            created.push(pc);
+            dnPrimary[dn.id] = pc;
+            pcHasDn[pc.id] = dn;
+          });
+          /* 5. Phiếu chưa có Giấy: bổ sung đúng một Giấy cùng số, cùng ngày */
+          pcs.forEach(function (pc) {
+            if (pcHasDn[pc.id]) return;
+            var dn = createDnForPc(pc);
+            created.push(dn);
+            dnPrimary[dn.id] = pc;
+            pcHasDn[pc.id] = dn;
+          });
+          /* 6. Đồng bộ số/ngày từng cặp chính; phiếu trùng chỉ theo Căn cứ */
+          Object.keys(dnPrimary).forEach(function (dnId) {
+            var dn = findDocById(dnId), pc = dnPrimary[dnId];
+            if (dn && pc) syncPairNumberDate(dn, pc, "load");
+          });
+          pcs.forEach(function (pc) {
+            var dn = pcHasDn[pc.id];
+            if (dn && dnPrimary[dn.id] && dnPrimary[dn.id].id !== pc.id) pc.data.cancu = dn.data.so;
+          });
+          persist();
           return created;
         }
+        function sweepAutoPcs() { return ensureDnPcPairs(); }
 
         /* ---------- Cửa sổ xác nhận dùng chung ----------
            Mục sổ sách (Sổ quỹ / Sổ thu – chi) cũng gọi qua window.__chiboConfirm
@@ -3202,36 +3490,39 @@
         /* ---------- Xóa chứng từ (dùng chung cho thẻ chứng từ, Sổ theo dõi
            chứng từ chi và — qua window.__chiboDeleteGroupDocs — nút Xóa ở dòng
            sổ tự điền) ----------
-           Xóa Giấy đề nghị chi (thẻ chứng từ hỏi xác nhận trước, ghi rõ phiếu
-           liên kết): Phiếu chi tự tạo liên kết với giấy đó xóa theo luôn, dù
-           phiếu đã có số PC, không để phiếu mồ côi; dòng sổ tự điền của khoản
-           chi cũng biến mất theo qua điểm móc sổ sách.
-           Xóa Phiếu chi tự tạo: đánh dấu _noAutoPc lên Giấy đề nghị chi gốc để
-           lần quét sau không tự tạo lại phiếu nữa, và gỡ số PC đó khỏi ô “Thủ
-           quỹ: số Phiếu chi” của giấy.
+           Cặp Giấy – Phiếu luôn đủ hai bên nên xóa một bên của cặp duy nhất
+           thì bên liên kết xóa theo, không để chứng từ mồ côi, tổng số Giấy
+           và Phiếu vẫn bằng nhau; dòng sổ tự điền của khoản chi biến mất
+           theo qua điểm móc sổ sách.
+           Riêng Phiếu trùng lỡ phát sinh (Giấy còn Phiếu chính khác): xóa
+           phiếu trùng chỉ xóa đúng phiếu đó, Giấy và Phiếu chính giữ nguyên.
            Mỗi chứng từ bị xóa đều báo cho mục sổ sách để dòng sổ tự điền của
            khoản chi đó cập nhật / biến mất theo. */
         function deleteDocById(id) {
-          var doc = null;
-          docs.forEach(function (d) { if (d.id === id) doc = d; });
+          var doc = findDocById(id);
           if (!doc) return false;
           var removed = [doc];
           if (doc.type === "denghi") {
+            var dnKeyDel = normSoCt(doc.data.so);
             docs.forEach(function (d) {
-              if (d.type === "phieuchi" && d._autoFromDn === doc.id) removed.push(d);
+              if (d.type !== "phieuchi") return;
+              if (d._autoFromDn === doc.id || d._pairId === doc.id ||
+                  (dnKeyDel && normSoCt(d.data.cancu) === dnKeyDel)) removed.push(d);
             });
           }
-          if (doc.type === "phieuchi" && doc._autoFromDn) {
-            docs.forEach(function (d) {
-              if (d.id === doc._autoFromDn && d.type === "denghi") {
-                d._noAutoPc = true;
-                if (normSoCt(d.data.tqSoPhieu) === normSoCt(doc.data.so)) d.data.tqSoPhieu = "";
-              }
-            });
+          if (doc.type === "phieuchi") {
+            var dnDel = dnForPc(doc);
+            if (dnDel) {
+              var others = pcsLinkedToDn(dnDel.id).filter(function (d) { return d.id !== doc.id; });
+              if (!others.length) removed.push(dnDel);
+            }
           }
           var removedIds = {};
           removed.forEach(function (d) { removedIds[d.id] = true; });
           docs = docs.filter(function (d) { return !removedIds[d.id]; });
+          /* Sau khi xóa phiếu trùng, cặp còn lại đồng bộ lại số/ngày; sau
+             khi xóa cả cặp không còn gì để bổ sung */
+          ensureDnPcPairs();
           persist();
           renderAll();
           removed.forEach(function (d) {
@@ -3239,19 +3530,18 @@
               try { window.__chiboLedgerDocDeleted(d); } catch (e) {}
             }
           });
+          if (typeof window.__chiboLedgerSyncAllGroups === "function") {
+            try { window.__chiboLedgerSyncAllGroups(); } catch (e) {}
+          }
           return true;
         }
         /* Khóa nhóm của một chứng từ — khớp với khóa nhóm bên mục sổ sách:
-           Giấy đề nghị chi theo số giấy; Phiếu chi theo Căn cứ (số giấy đề
-           nghị), không có Căn cứ thì theo số phiếu của chính nó. */
+           theo cặp Giấy – Phiếu liên kết (id của Giấy), không theo số chứng
+           từ, nên đổi số/ngày vẫn đúng một dòng sổ ở mỗi sổ. */
         function docGroupKey(d) {
           if (!d || !d.data) return "";
-          if (d.type === "denghi") return "g:" + normSoCt(d.data.so);
-          if (d.type === "phieuchi") {
-            var cc = normSoCt(d.data.cancu);
-            if (cc) return "g:" + cc;
-            return "g:pc:" + normSoCt(d.data.so);
-          }
+          if (d.type === "denghi") return "g:pair:" + d.id;
+          if (d.type === "phieuchi") return "g:pair:" + (d._pairId || d._autoFromDn || ("pc:" + d.id));
           return "";
         }
         /* Xóa toàn bộ chứng từ thuộc một nhóm khoản chi (Giấy đề nghị chi và
@@ -3340,6 +3630,26 @@
           }).map(function (x) { return x.d; });
         }
         function renderAll() {
+          /* Tổng số Giấy đề nghị chi và Phiếu chi luôn hiện rõ để cô kiểm
+             tra đủ chứng từ hai bên; lệch nhau (thường do phiếu trùng lỡ
+             phát sinh) thì ghi rõ thừa bên nào, bao nhiêu. */
+          var pairCountsEl = document.getElementById("ct-pair-counts");
+          if (pairCountsEl) {
+            var dnCount = docs.filter(function (d) { return d.type === "denghi"; }).length;
+            var pcCount = docs.filter(function (d) { return d.type === "phieuchi"; }).length;
+            var pairStatus;
+            if (dnCount === pcCount) {
+              pairStatus = '<span class="pair-status ok">Đủ cặp hai bên — mỗi Giấy đề nghị chi có đúng một Phiếu chi liên kết cùng số, cùng ngày.</span>';
+            } else if (pcCount > dnCount) {
+              pairStatus = '<span class="pair-status warn">Chưa bằng nhau — thừa ' + (pcCount - dnCount) + ' Phiếu chi so với Giấy đề nghị chi, cô kiểm tra phiếu trùng giúp em.</span>';
+            } else {
+              pairStatus = '<span class="pair-status warn">Chưa bằng nhau — thừa ' + (dnCount - pcCount) + ' Giấy đề nghị chi so với Phiếu chi, cô kiểm tra giúp em.</span>';
+            }
+            pairCountsEl.innerHTML =
+              '<span class="pair-count pc-dn">Giấy đề nghị chi: <strong>' + dnCount + '</strong></span>' +
+              '<span class="pair-count pc-pc">Phiếu chi: <strong>' + pcCount + '</strong></span>' +
+              pairStatus;
+          }
           // Chips
           document.querySelectorAll(".chip").forEach(function (c) {
             c.classList.toggle("active", c.getAttribute("data-filter") === currentFilter);
@@ -3374,7 +3684,8 @@
                   ? "Bảng kê tháng " + esc(d.data.thangLabel || "—") + (d.data.ngay ? " · Họp ngày " + fmtDate(d.data.ngay) : "")
                   : "Số " + esc(d.data.so || "—") + (d.data.ngay ? " · " + fmtDate(d.data.ngay) : "")) + "</strong>" +
                 "<span>" + esc(docTitle(d)) + " — " + esc(docPerson(d)) + "</span>" +
-                (d._autoFromDn ? '<span class="ct-auto-note">Tự tạo từ Giấy đề nghị chi' + (String(d.data.cancu || "").trim() ? " số " + esc(String(d.data.cancu).trim()) : "") + "</span>" : "") + "</div>" +
+                (d._autoFromDn ? '<span class="ct-auto-note">Phiếu chi liên kết với Giấy đề nghị chi' + (String(d.data.cancu || "").trim() ? " số " + esc(String(d.data.cancu).trim()) : "") + " — cùng số, cùng ngày</span>" : "") +
+                (d._autoFromPc ? '<span class="ct-auto-note">Giấy đề nghị chi liên kết với Phiếu chi' + (String(d.data.tqSoPhieu || "").trim() ? " số " + esc(String(d.data.tqSoPhieu).trim()) : "") + " — cùng số, cùng ngày</span>" : "") + "</div>" +
                 '<div class="ct-amount">' + (d.type === "c16" ? "—" : fmt(d.data.sotien) + " đ") + "</div>" +
                 '<div class="ct-actions">' +
                 '<button class="primary" data-act="print" data-id="' + d.id + '">Xuất chứng từ để in</button>' +
@@ -3460,6 +3771,37 @@
         }
         window.addEventListener("resize", fitCtListHeight);
 
+        /* Câu xác nhận xóa một Phiếu chi: phiếu là phiếu duy nhất của cặp
+           thì Giấy liên kết xóa theo; phiếu trùng (Giấy còn phiếu chính
+           khác) thì chỉ xóa đúng phiếu trùng, chứng từ gốc giữ nguyên. */
+        function pcDeleteConfirmText(doc) {
+          var soTxt = String(doc.data.so || "").trim();
+          var label = soTxt ? ("Phiếu chi " + soTxt) : "Phiếu chi chưa có số";
+          var dn = dnForPc(doc);
+          var others = dn ? pcsLinkedToDn(dn.id).filter(function (d) { return d.id !== doc.id; }) : [];
+          if (dn && others.length) {
+            return {
+              title: "Xóa Phiếu chi trùng?",
+              desc: "Xóa " + label + " — " + docTitle(doc) + ", " + fmt(doc.data.sotien) + " đ. Giấy đề nghị chi " +
+                (String(dn.data.so || "").trim() || "chưa có số") + " còn Phiếu chi " +
+                (String(others[0].data.so || "").trim() || "chưa có số") + " liên kết nên chỉ xóa đúng phiếu này, chứng từ gốc giữ nguyên.",
+              ok: "Xóa phiếu trùng"
+            };
+          }
+          if (dn) {
+            return {
+              title: "Xóa Phiếu chi?",
+              desc: "Xóa " + label + " — " + docTitle(doc) + ", " + fmt(doc.data.sotien) + " đ. Giấy đề nghị chi " +
+                (String(dn.data.so || "").trim() || "chưa có số") + " liên kết cùng số, cùng ngày cũng bị xóa theo để đủ cặp hai bên. Dòng chi tự điền ở Sổ quỹ và Sổ thu – chi cũng biến mất theo.",
+              ok: "Xóa phiếu chi"
+            };
+          }
+          return {
+            title: "Xóa Phiếu chi?",
+            desc: "Xóa " + label + " — " + docTitle(doc) + ", " + fmt(doc.data.sotien) + " đ. Dòng chi tự điền ở Sổ quỹ và Sổ thu – chi cũng biến mất theo.",
+            ok: "Xóa phiếu chi"
+          };
+        }
         listEl.addEventListener("click", function (ev) {
           var btn = ev.target.closest("button[data-act]");
           if (!btn) return;
@@ -3475,12 +3817,13 @@
           else if (act === "edit") { openForm(doc.type, doc); if (currentFilter !== doc.type) { currentFilter = doc.type; renderAll(); } window.scrollTo({ top: 0, behavior: "smooth" }); }
           else if (act === "del") {
             if (doc.type === "denghi") {
-              /* Xóa Giấy đề nghị chi: hỏi xác nhận, ghi rõ Phiếu chi tự tạo
-                 liên kết và dòng sổ tự điền sẽ xóa theo, không để phiếu mồ côi. */
-              var linkedPc = linkedAutoPc(doc.id);
+              /* Xóa Giấy đề nghị chi: hỏi xác nhận, ghi rõ Phiếu chi liên
+                 kết (cùng số, cùng ngày) và dòng sổ tự điền sẽ xóa theo,
+                 không để phiếu mồ côi, tổng hai bên vẫn bằng nhau. */
+              var linkedPcs = pcsLinkedToDn(doc.id);
               var dnLabel = "Giấy đề nghị chi " + (String(doc.data.so || "").trim() || "chưa có số");
-              var pcPart = linkedPc
-                ? " Phiếu chi " + (String(linkedPc.data.so || "").trim() || "chưa có số") + " tự tạo từ giấy này cũng bị xóa theo."
+              var pcPart = linkedPcs.length
+                ? " Phiếu chi " + linkedPcs.map(function (x) { return String(x.data.so || "").trim() || "chưa có số"; }).join(", ") + " liên kết với giấy này cũng bị xóa theo."
                 : "";
               showConfirm(
                 "Xóa Giấy đề nghị chi?",
@@ -3489,9 +3832,10 @@
                 "Xóa giấy đề nghị",
                 function () { deleteDocById(id); }
               );
+            } else if (doc.type === "phieuchi") {
+              var pcConfirm = pcDeleteConfirmText(doc);
+              showConfirm(pcConfirm.title, pcConfirm.desc, pcConfirm.ok, function () { deleteDocById(id); });
             } else if (btn.getAttribute("data-armed") === "1") {
-              /* Xóa qua hàm dùng chung: xóa Phiếu chi tự tạo thì đánh dấu để
-                 không tự tạo lại; dòng sổ tự điền cập nhật qua điểm móc. */
               deleteDocById(id);
             } else {
               btn.setAttribute("data-armed", "1");
@@ -3521,14 +3865,8 @@
             if (currentFilter !== doc.type) { currentFilter = doc.type; renderAll(); }
             window.scrollTo({ top: 0, behavior: "smooth" });
           } else if (btn.getAttribute("data-trackact") === "del") {
-            var soTxt = String(doc.data.so || "").trim();
-            var label = soTxt ? ("Phiếu chi " + soTxt) : "Phiếu chi chưa có số (tự tạo từ Giấy đề nghị chi)";
-            showConfirm(
-              "Xóa Phiếu chi?",
-              "Xóa " + label + " — " + docTitle(doc) + ", " + fmt(doc.data.sotien) + " đ. Dòng theo dõi này biến mất; dòng sổ của phiếu ở Sổ quỹ và Sổ thu – chi cũng mất theo (nếu khoản chi không còn chứng từ nào khác).",
-              "Xóa phiếu chi",
-              function () { deleteDocById(id); }
-            );
+            var trackConfirm = pcDeleteConfirmText(doc);
+            showConfirm(trackConfirm.title, trackConfirm.desc, trackConfirm.ok, function () { deleteDocById(id); });
           }
         });
 
@@ -4710,19 +5048,21 @@
             var p = r ? JSON.parse(r) : [];
             docs = Object.prototype.toString.call(p) === "[object Array]" ? p : [];
           } catch (e) { docs = []; }
-          sweepAutoPcs();
+          ensureDnPcPairs();
           if (typeof window.__chiboLedgerSyncAllGroups === "function") {
             try { window.__chiboLedgerSyncAllGroups(); } catch (e) {}
           }
           renderAll();
         };
 
-        /* Mở trang: bổ sung Phiếu chi cho mọi Giấy đề nghị chi đã lưu từ trước
-           mà chưa có phiếu chi, và cấp số PC tiếp nối theo thứ tự ngày cho
-           các Phiếu chi tự tạo đang trống số (như các phiếu tháng 12/2026) —
-           thẻ Phiếu chi hiện đủ số ngay khi mở trang, mục sổ sách chạy sau sẽ
-           ghi đúng số PC đó vào cột Số hiệu của dòng chi. */
-        sweepAutoPcs();
+        /* Mở trang: rà soát toàn bộ cặp Giấy đề nghị chi – Phiếu chi đã lưu
+           từ trước — cặp đã liên kết thì đồng bộ số Giấy theo số Phiếu và
+           ngày Phiếu theo ngày Giấy (không tạo chứng từ mới, không đổi nội
+           dung/số tiền/người nhận); Giấy chưa có Phiếu hoặc Phiếu chưa có
+           Giấy thì bổ sung bên còn thiếu cùng số, cùng ngày, cùng nội dung,
+           người nhận, số tiền. Mục sổ sách chạy sau sẽ ghi đúng số PC vào
+           cột Số hiệu của đúng một dòng chi ở mỗi sổ. */
+        ensureDnPcPairs();
         renderAll();
       })();
     </script>
@@ -5677,31 +6017,25 @@
            Khi cô lưu một Phiếu chi hoặc Giấy đề nghị chi ở mục Chứng từ, khoản chi
            đó tự hiện thành MỘT dòng Chi trong Sổ quỹ và MỘT dòng Chi trong Sổ
            thu – chi — cô không phải vào hai thẻ sổ gõ lại. Sửa chứng từ thì hai
-           dòng sổ tự cập nhật theo; xóa chứng từ thì hai dòng sổ tự xóa theo
-           (nếu khoản chi còn Giấy đề nghị chi thì dòng quay về số liệu của giấy
-           đề nghị). Phiếu thu KHÔNG tự điền vào sổ.
-           Gộp nhóm một khoản chi: Giấy đề nghị chi và Phiếu chi ghi “Căn cứ” là số
-           của giấy đề nghị đó thuộc cùng một nhóm (khóa nhóm = số giấy đề nghị đã
-           chuẩn hóa). Nhóm có Phiếu chi thì dòng sổ lấy theo Phiếu chi (ngày chi,
-           số phiếu, nội dung, số tiền thực chi); nhóm mới có Giấy đề nghị chi thì
-           lấy theo giấy đề nghị (ngày lập, lý do chi, số tiền đề nghị, số Phiếu
-           chi ghi ở phần Thủ quỹ của giấy — phiếu tự tạo từ giấy đã được trang
-           cấp số PC và ghi vào ô đó); khi Phiếu chi đến sau, nó gắn vào đúng
-           dòng đã có và điền thêm số phiếu chi, không tạo dòng thứ hai. Cột Số
-           hiệu của cả hai sổ đều ghi số PC này.
+           dòng sổ tự cập nhật theo; xóa cả cặp chứng từ thì hai dòng sổ tự xóa
+           theo. Phiếu thu KHÔNG tự điền vào sổ.
+           Gộp nhóm một khoản chi theo CẶP Giấy đề nghị chi – Phiếu chi liên
+           kết bền theo id (khóa nhóm = id của Giấy, không theo số chứng từ):
+           mỗi cặp cùng số, cùng ngày và chỉ có đúng một dòng ở mỗi sổ; đổi
+           số, đổi ngày hay đổi số tiền ở Giấy/Phiếu bao nhiêu lần cũng cập
+           nhật đúng dòng cũ, không sinh dòng trùng. Dòng sổ lấy theo Phiếu
+           chính của cặp (ngày, số phiếu, nội dung, số tiền); cột Số hiệu của
+           cả hai sổ đều ghi số PC này. Dòng sổ lưu từ trước theo khóa số cũ
+           được nhận diện qua _ctDocs và chuyển sang khóa cặp.
            Dòng tự điền là dòng thật trong DB của hai sổ (gắn thêm _ctGroup để biết
            thuộc khoản chi nào, _ctAuto = true nếu do trang tự tạo) nên được tính
            vào cột Tồn, dòng Tổng cộng, thẻ tồn ở Tổng quan, nút “Lấy dữ liệu hệ
            thống” của Báo cáo và các file Excel xuất ra như dòng thường. Trên bảng,
            dòng này có ghi chú “Tự điền từ chứng từ” và nút Sửa giống hệt dòng gõ
-           tay (không có nút Xóa — xóa dòng này thì xóa ở chứng từ gốc). Bấm Sửa
-           mở đúng form sửa dòng sổ như dòng gõ tay, sửa được mọi ô; ô nào cô sửa
-           tay trong form được đánh dấu _ctManual và các lần đồng bộ sau KHÔNG ghi
-           đè ô đó — nhất là Số hiệu: nhóm chưa có Phiếu chi có số thì không được
-           xóa số hiệu cô đã gõ tay vào dòng; riêng khi Phiếu chi ĐÃ CÓ số (kể cả
-           số trang tự cấp từ Giấy đề nghị chi) thì số hiệu ở cả hai sổ lấy theo
-           Phiếu chi và dấu _ctManual của ô Số hiệu được gỡ (Phiếu chi là căn cứ
-           gốc của số phiếu).
+           tay. Bấm Sửa mở đúng form sửa dòng sổ như dòng gõ tay, sửa được mọi
+           ô; ô cô sửa tay trong form được đánh dấu _ctManual và các lần đồng
+           bộ sau không ghi đè ô đó — trừ Ngày, Số hiệu và Số tiền chi luôn
+           theo cặp Giấy – Phiếu để sổ khớp chứng từ, tổng chi và tồn đúng.
            Việc tự điền chạy khi cô lưu / xóa một chứng từ (qua hai điểm móc
            __chiboLedgerDocSaved / __chiboLedgerDocDeleted do mục Chứng từ gọi)
            và đồng bộ lại mọi nhóm khi mở trang / nạp dữ liệu đồng bộ. Khi tự điền mà
@@ -5724,15 +6058,18 @@
         function ctNormSo(s) {
           return String(s == null ? "" : s).trim().toLowerCase().replace(/đ/g, "d").replace(/\s+/g, "");
         }
+        /* Khóa dòng sổ theo cặp Giấy – Phiếu liên kết (id của Giấy), không
+           theo số chứng từ: đổi số Giấy/Phiếu, đổi ngày, đổi số tiền vẫn
+           cập nhật đúng một dòng cũ ở mỗi sổ, không sinh dòng trùng. */
         function ctGroupKey(doc) {
           if (!doc || !doc.data) return "";
-          if (doc.type === "denghi") return "g:" + ctNormSo(doc.data.so);
-          if (doc.type === "phieuchi") {
-            var cc = ctNormSo(doc.data.cancu);
-            if (cc) return "g:" + cc;
-            return "g:pc:" + ctNormSo(doc.data.so);
-          }
+          if (doc.type === "denghi") return "g:pair:" + doc.id;
+          if (doc.type === "phieuchi") return "g:pair:" + (doc._pairId || doc._autoFromDn || ("pc:" + doc.id));
           return "";
+        }
+        function ctSoNum(so) {
+          var m = /(?:pc|đn|dn)[-\s]*0*(\d+)/i.exec(String(so || "")) || /0*(\d+)/.exec(String(so || ""));
+          return m ? parseInt(m[1], 10) : 999999;
         }
         function ctKhoanName(v) {
           if (v === "khac" || v === "" || v == null) return "Khoản khác";
@@ -5744,8 +6081,8 @@
         function ctCanonical(members) {
           var pc = null, dn = null;
           members.forEach(function (d) {
-            if (d.type === "phieuchi" && !pc) pc = d;
             if (d.type === "denghi" && !dn) dn = d;
+            if (d.type === "phieuchi" && (!pc || ctSoNum(d.data.so) < ctSoNum(pc.data.so))) pc = d;
           });
           var src = pc || dn;
           if (!src) return null;
@@ -5805,9 +6142,15 @@
            tay trong sổ thì không chạm vào. */
         function ctApplyCanon(key, row, canon) {
           var man = row._ctManual || {};
-          if (!man.ngay) row.ngay = canon.ngay;
+          /* Ngày, số hiệu và số tiền chi luôn theo cặp Giấy – Phiếu: sửa
+             số/ngày/số tiền ở chứng từ thì dòng sổ cập nhật đúng theo, tổng
+             chi và tồn không lệch; các ô còn lại cô sửa tay trong sổ vẫn
+             được giữ nguyên. */
+          row.ngay = canon.ngay;
+          if (man.ngay) delete man.ngay;
           if (!man.thu) row.thu = "0";
-          if (!man.chi) row.chi = String(canon.amount);
+          row.chi = String(canon.amount);
+          if (man.chi) delete man.chi;
           if (canon.sophieuFromPc) {
             row.sophieu = canon.sophieu;
             if (man.sophieu) {
@@ -5830,12 +6173,35 @@
           var members = all.filter(function (d) {
             return (d.type === "denghi" || d.type === "phieuchi") && ctGroupKey(d) === gkey;
           });
+          var memberIds = {};
+          members.forEach(function (d) { memberIds[d.id] = true; });
+          /* Khóa nhóm kiểu cũ (theo số Giấy/Căn cứ) để nhận diện dòng sổ đã
+             lưu từ trước và chuyển sang khóa cặp, không tạo dòng thứ hai */
+          var oldKeys = {};
+          members.forEach(function (d) {
+            if (d.type === "denghi" && d.data.so) oldKeys["g:" + ctNormSo(d.data.so)] = true;
+            if (d.type === "phieuchi") {
+              if (d.data.cancu) oldKeys["g:" + ctNormSo(d.data.cancu)] = true;
+              if (d.data.so) oldKeys["g:pc:" + ctNormSo(d.data.so)] = true;
+            }
+          });
+          function candidateRows(key) {
+            return DB[key].filter(function (r) {
+              if (r._ctGroup === gkey) return true;
+              if (r._ctDocs && r._ctDocs.length) {
+                return r._ctDocs.some(function (id) { return memberIds[id]; });
+              }
+              return !!(r._ctGroup && oldKeys[r._ctGroup]);
+            });
+          }
           var changed = false;
           ["soquy", "sothuchi"].forEach(function (key) {
-            var linked = ctFindLinked(key, gkey);
+            var cands = candidateRows(key);
             if (!members.length) {
-              if (linked) {
-                if (linked._ctAuto) {
+              /* Cặp chứng từ đã xóa hết: dòng tự tạo biến mất theo, dòng gõ
+                 tay vốn được gắn vào thì chỉ gỡ dấu gắn, giữ lại trong sổ */
+              cands.forEach(function (linked) {
+                if (linked._ctAuto && !linked._ctAttached) {
                   DB[key] = DB[key].filter(function (r) { return r !== linked; });
                 } else {
                   delete linked._ctGroup;
@@ -5844,12 +6210,30 @@
                   delete linked._ctManual;
                 }
                 changed = true;
-              }
+              });
               return;
             }
             var canon = ctCanonical(members);
             if (!canon) return;
-            if (linked) {
+            if (cands.length) {
+              /* Nhiều dòng cùng thuộc một cặp (trùng lỡ phát sinh từ trước):
+                 giữ một dòng — ưu tiên dòng gõ tay được gắn vào / dòng cô đã
+                 sửa tay, rồi dòng sớm nhất — gỡ các dòng tự tạo trùng còn
+                 lại để mỗi sổ chỉ còn đúng một dòng cho khoản chi */
+              cands.sort(function (a, b) {
+                var sa = (a._ctAttached ? 0 : 2) + (a._ctManual ? 0 : 1);
+                var sb = (b._ctAttached ? 0 : 2) + (b._ctManual ? 0 : 1);
+                if (sa !== sb) return sa - sb;
+                return (a._seq || 0) - (b._seq || 0);
+              });
+              var linked = cands[0];
+              cands.slice(1).forEach(function (extra) {
+                if (extra._ctAuto && !extra._ctAttached) {
+                  DB[key] = DB[key].filter(function (r) { return r !== extra; });
+                  changed = true;
+                }
+              });
+              linked._ctGroup = gkey;
               ctApplyCanon(key, linked, canon);
               linked._ctDocs = canon.ids;
               changed = true;
@@ -5863,6 +6247,7 @@
                 changed = true;
               } else {
                 var row = { id: newId(), _ctGroup: gkey, _ctAuto: true, _ctDocs: canon.ids };
+                seq += 1;
                 row._seq = seq;
                 ctApplyCanon(key, row, canon);
                 DB[key].push(row);
@@ -8331,10 +8716,25 @@
            dữ liệu đồng bộ để dòng sổ theo đúng số PC vừa cấp. */
         function syncAllDocGroups() {
           var seen = {};
+          var docIds = {};
           ctReadDocs().forEach(function (d) {
+            docIds[d.id] = true;
             var gk = ctGroupKey(d);
             if (gk && !seen[gk]) { seen[gk] = true; ctSyncGroup(gk); }
           });
+          /* Dòng sổ tự tạo mà cặp chứng từ không còn tồn tại (đã xóa chứng
+             từ) thì gỡ khỏi sổ; dòng gõ tay được gắn vào vẫn giữ nguyên */
+          var cleaned = false;
+          ["soquy", "sothuchi"].forEach(function (key) {
+            var before = DB[key].length;
+            DB[key] = DB[key].filter(function (r) {
+              if (r._ctGroup && r._ctAuto && !r._ctAttached && r._ctDocs && r._ctDocs.length &&
+                  !r._ctDocs.some(function (id) { return docIds[id]; })) return false;
+              return true;
+            });
+            if (DB[key].length !== before) cleaned = true;
+          });
+          if (cleaned) { persist(); renderAll2(); }
         }
         window.__chiboLedgerSyncAllGroups = syncAllDocGroups;
         syncAllDocGroups();
@@ -8385,6 +8785,7 @@
           DB.roleFixPhucDong = fresh.roleFixPhucDong;
           DB.s11 = fresh.s11;
           DB.baocaoKy = fresh.baocaoKy;
+          syncAllDocGroups();
           renderAll2();
         };
 
